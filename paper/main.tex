@@ -1,0 +1,261 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\La}{\Lambda}\newcommand{\Ric}{\mathrm{Ric}}\newcommand{\half}{\tfrac12}\newcommand{\g}{\mathfrak g}
+\newcommand{\vol}{\mathrm{vol}}\newcommand{\rk}{\mathrm{rk}}\newcommand{\slr}{\mathfrak{sl}(2,\mathbb R)}\newcommand{\PSL}{\mathrm{PSL}(2,\mathbb R)}
+\newcommand{\Ad}{\mathrm{Ad}}\newcommand{\hyp}{\mathbb H}\newcommand{\US}{T^1\!S}
+\title{\bf De Sitter solutions of the smeared type II equations\\ with two intersecting sets of orientifold planes}
+\author{Arhan Canli\\ Quantavane\\ \texttt{arhan@quantavane.com}}
+\date{Preprint, December 2026. Version 1.0, 23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Andriot, Horer and Marconnet conjectured that type II supergravity has no classical de Sitter solution in four dimensions with only two intersecting sets of orientifold planes and D-branes. We study the equations of the ansatz in which this was stated: compact quotients of six-dimensional Lie groups, constant fluxes and dilaton, smeared sources.
+They have solutions with positive cosmological constant and exactly two source sets, both with positive O-plane charge: a point with O5-planes along $12$ and O7-planes along $2456$, and a one-parameter family with O6-planes along $123$ and $145$. The proof is computer-assisted; the first point solves a short system that can be checked with a calculator.
+The Lie algebra is $\slr\oplus\slr$. Recent papers on this ansatz say that $\slr$ gives no compact manifold. This needs a correction: SL$(2,\mathbb R)$ has cocompact lattices (Borel), and we give an explicit one that both orientifold involutions preserve. With such quotients admitted, the conjecture is false as a statement about the smeared equations.
+For two sets of O5-planes, and for O4- with O6-planes, we prove that there is no de Sitter solution. Five classes with one set of O-planes and one set of D-branes stay open.
+\emph{Limits.} Both solutions are unstable. Flux quantisation, the number of O-planes, volume, string coupling, twisted sectors and backreaction are not checked, and generic leaves of some source planes are not closed. We do not claim a controlled string vacuum.
+\end{abstract}
+
+\section{Introduction}
+\paragraph{The conjecture.} In \cite{chart}, Section 4, one reads: ``\textbf{Conjecture 4} There is no classical de Sitter solution with 2 intersecting source sets.'' The authors add: ``We believe again that this is true within our solution ansatz, and maybe beyond it''.
+The review \cite{review} (Section 4.1.3) states it as ``De Sitter solutions require at least 3 intersecting sets of D$p$/O$p$ sources'' and derives ``De Sitter solutions do not exist in theories with more than 4 supercharges''. A source set is the collection of all parallel O$p$-planes and D$p$-branes along the same internal directions.
+
+\paragraph{Compactness.} Both solutions below live on quotients of $\PSL\times\PSL$. In \cite{alg} a lattice is defined as follows: ``Let us consider a discrete subgroup $\Gamma$ of the group $G$ associated to $\g$. This $\Gamma$ is a lattice if the quotient $G/\Gamma$ is compact.'' On the next page, about the three-dimensional algebras: ``Of those, only $\mathfrak{so}(2,1)$ does not lead to a compact group manifold'', and Table 1 there marks $\mathfrak{so}(2,1)\oplus\mathfrak{so}(2,1)$ as not compact.
+The review \cite{review} (p.~100) says of the non-solvable algebras: ``only 6 actually allow for a compact $\mathcal M$; the 10 others contain $\mathfrak{so}(2,1)$ or $\mathfrak{so}(3,1)$, preventing the corresponding group to admit a lattice.'' In \cite{tach} (p.~23) the same reason ``invalidates the solution'' with number 18.
+With the definition just quoted these remarks need a correction. Every connected semisimple Lie group has a cocompact lattice (Borel \cite{Bo}). For $\PSL$ this is classical: if $S$ is a closed hyperbolic surface with fundamental group $\Gamma_0$, then $\Gamma_0\backslash\PSL$ is the unit tangent bundle $\US$, a closed three-manifold.
+The simply connected cover also has cocompact lattices: take the preimage of $\Gamma_0$, which gives the same quotient. Section \ref{lat} contains an elementary explicit $\Gamma_0$.
+
+\paragraph{Result.} \emph{The equations of appendix B of \cite{chart} (smeared sources, constant fluxes, left-invariant metric on a six-dimensional unimodular group) have solutions with positive cosmological constant and exactly two intersecting source sets, both with positive O-plane charge: O5 along $12$ with O7 along $2456$, and O6 along $123$ with O6 along $145$.
+The algebra is $\slr\oplus\slr$, which has compact quotients compatible with both orientifold involutions. With such quotients admitted, Conjecture 4 of \cite{chart} is false as a statement about these smeared equations.}
+For a reader who does not admit them, our two examples are outside the ansatz; the same then holds for six of the de Sitter points listed in \cite{chart}, whose algebra is the same (Table 5 of \cite{alg}).
+
+\begin{theorem}\label{m57} The equations of Section \ref{setting} have a solution with $\La=1$ whose sources are exactly two sets, O5-planes along $e_1,e_2$ and O7-planes along $e_2,e_4,e_5,e_6$, both with positive charge. It exists on a compact quotient of $\PSL\times\PSL$ on which both orientifold involutions act.\end{theorem}
+\begin{theorem}\label{s66} The same holds for two sets of O6-planes, along $e_1,e_2,e_3$ and along $e_1,e_4,e_5$. The solutions with $\La=1$ contain a one-parameter family.\end{theorem}
+\begin{theorem}\label{s55} There is no solution with $\La>0$ whose sources are two sets along $e_1,e_2$ and $e_3,e_4$ with O5-planes in both. The charges may have any sign.\end{theorem}
+\begin{theorem}\label{m46} There is no solution with $\La>0$ whose sources are one set along $e_4$ with O4-planes and one set along $e_1,e_2,e_3$ with O6-planes. The charges may have any sign.\end{theorem}
+\noindent Theorems \ref{m57} and \ref{s66} use a computer-assisted existence test (interval Newton). Theorems \ref{s55} and \ref{m46} are proved by hand; the polynomial identities in them were checked in exact arithmetic.
+Proposition \ref{m4} is a partial result for O4-planes with D6-branes. The classes with one set of O-planes and one set of D-branes stay open (Section \ref{open}).
+
+\paragraph{Relation to earlier work.}
+Conjecture 4 extends Conjecture 1 of \cite{conj}, which concerns one source set; it holds in this ansatz for O4- and O5-planes and, for O6-planes, for all algebras except three \cite{one}. That sources with $p=3$ and $p=7$ alone give no de Sitter solution was shown in \cite{int}. Our Theorems \ref{m57}, \ref{s66} say nothing about one source set.
+The O6/O6 point has a predecessor. De Sitter extrema of massive IIA on $\mathfrak{so}(2,2)=\slr\oplus\slr$ were found numerically by Danielsson et al.\ \cite{hunt} (Section 5) with a $\mathbb Z_2\times\mathbb Z_2$ orbifold and four intersecting O6 directions; the algebra already appears in \cite{univ} (Section 4.2). The non-zero components of our point are among those of that model.
+What is new here is that the charges of two of the four directions vanish, so that only two source sets remain and the orbifold projection is not needed; the existence proof; and the compact quotient. The authors of \cite{hunt} wrote of the three non-compact semisimple algebras that ``it is not clear whether there are points in the moduli space of these groups that allow a discrete subgroup $L$ that makes $G/L$ a smooth compact space''. For $\mathfrak{so}(2,2)$ the answer is yes, for every left-invariant metric.
+For the O5/O7 point we know no earlier occurrence; Table 8 of \cite{chart} has a question mark for this class (``we have searched for solutions without finding any'').
+Reference \cite{AH} uses Conjectures 1 and 4 to argue against de Sitter solutions in $d\ge5$. That argument loses this support, but we show nothing about $d\geq5$; the no-go results of \cite{AH} and \cite{one} for $d\ge5$ do not depend on it.
+Sterckx \cite{St} recently found $dS_4$ solutions of type IIB from an $\mathcal N=4$ gauged supergravity on compact but non-geometric (S-fold) spaces without O-planes. They are outside the present ansatz, but they also bear on the wider statement about supersymmetry. The question of parametric control for solutions of this ansatz is studied in \cite{param}; we do not address it.
+
+To our knowledge the results are new. On 22--23 December 2026 we read the titles of the papers that INSPIRE lists as citing \cite{chart} (40), \cite{alg} (39), \cite{AH} (48) and \cite{param} (16), opened six of them, and made two web searches. This is not a proof of novelty. If you know an earlier source, please tell us and it will be credited.
+
+\section{Setting, equations, and the possible pairs}\label{setting}
+\paragraph{Ansatz.} $M=\Gamma\backslash G$ is a compact quotient of a six-dimensional Lie group with a left-invariant orthonormal coframe $e^a$, $[e_b,e_c]=f^a{}_{bc}e_a$, $de^a=-\half f^a{}_{bc}e^{bc}$, $f^a{}_{ab}=0$. The fluxes $H$, $F_q$ are internal with constant components, the dilaton is constant ($g_s$ is absorbed in $F_q$), there is no warp factor. The sources fill four-dimensional space and lie along frame directions;
+$t_I=g_sT_{10}^{I}/(p_I+1)$ in the notation of \cite{chart}, positive for O-planes and negative for D-branes. $\La$ is defined by $R_{\mu\nu}=\La g_{\mu\nu}$, so $R_4=4\La$. All equations are homogeneous: multiplying $f,H,F_q$ by $\lambda$ and $t_I,\La$ by $\lambda^2$ maps solutions to solutions, so $\La=1$ is no restriction.
+An O$p$-plane projects: under the reflection of its transverse directions $f$ is even, $H$ is odd and $F_{8-p-2j}$ has parity $(-1)^{9-p+j}$.
+\paragraph{Equations.} The dilaton, four-dimensional and internal Einstein equations are equivalent to
+\begin{gather}4\La=\sum_It_I-\sum_q|F_q|^2,\qquad 0=\sum_I(p_I-3)t_I+2|H|^2-\sum_q(5-q)|F_q|^2,\label{tr}\\
+\Ric(X,X)=\half|\iota_XH|^2+\half\sum_q|\iota_XF_q|^2+\half\sum_It_I|X_{\parallel I}|^2-\tfrac14\Big(\sum_It_I+\sum_q|F_q|^2\Big)\label{Ein}\end{gather}
+for unit vectors $X$ (and polarised). The Bianchi identities are $dH=0$ and
+\begin{equation}dF_{8-p}-H\wedge F_{6-p}=\sum_{I:p_I=p}\pm t_I\,\vol_{\perp_I};\label{BI}\end{equation}
+components without a source set must vanish. The flux equations are, for all left-invariant forms $B$ and $C$ of degree $2$ and $q-1$,
+\begin{equation}\langle dB,H\rangle+\sum_q\langle B\wedge F_q,F_{q+2}\rangle=0,\qquad \langle dC,F_q\rangle-\langle H\wedge C,F_{q+2}\rangle=0 .\label{flux}\end{equation}
+These are the equations of appendix B of \cite{chart} in the notation of \cite{one}.
+
+\paragraph{Which pairs of sets are possible.} By (\ref{tr}) some $t_I>0$, so an O-plane is present. Tables 2--4 of \cite{chart} list the sets that its projection allows. In every case the number of directions along exactly one of the two sets is four. So the two sets are mutually BPS and preserve 8 supercharges, $\mathcal N=2$ in four dimensions. The pairs are, with the class names of \cite{chart}:
+\begin{center}\small\begin{tabular}{lll}
+class & two sets (internal directions) & de Sitter solution \\\hline
+$s_7,s_{77},m_7,m_{77}$ & only $p=3$ and $p=7$ & none \cite{int} \\
+$m_7$ & O7 $1234$, D5 $15$ & none (below) \\
+$s_{55}$ & O5 $12$, O5 $34$ & none, Theorem \ref{s55} \\
+$m_{46}$ & O4 $4$, O6 $123$ & none, Theorem \ref{m46} \\
+$m_{57}$ & O5 $12$, O7 $2456$ & \textbf{exists}, Theorem \ref{m57} \\
+$s_{66}$ & O6 $123$, O6 $145$ & \textbf{exists}, Theorem \ref{s66} \\
+$m_4$ & O4 $4$, D6 $123$ & open, Proposition \ref{m4} \\
+$s_5,\ s_6$ & O5 $12$, D5 $34$; \ O6 $123$, D6 $145$ & open \\
+$m_5,\ m_6$ & O5 $12$, D7 $2456$; \ O6 $123$, D4 $4$ & open
+\end{tabular}\end{center}
+\noindent\emph{Only $p=3,7$.} In this ansatz (\ref{tr}) gives $4\La=t^{(3)}-\half|H|^2-\half|F_3|^2-|F_5|^2$, and $t^{(3)}\le|H||F_3|$ by (\ref{BI}), since a unimodular group has $d(\text{5-form})=0$. So $\La\le0$.
+\emph{O7 with D5.} With 5- and 7-branes (\ref{tr}) gives $\sum t^{(5)}=8\La+|H|^2+|F_3|^2+2|F_5|^2>0$, so an O5 is needed.
+
+\section{The solution with O5- and O7-planes}\label{point}
+\paragraph{The point.} The Lie algebra is the orthogonal sum of two three-dimensional ideals,
+\begin{gather*}[e_1,e_4]=P\,e_3,\ [e_4,e_3]=R\,e_1,\ [e_3,e_1]=Q\,e_4;\qquad[e_5,e_6]=b\,e_2,\ [e_2,e_5]=k\,e_6,\ [e_6,e_2]=k\,e_5,\\
+H=h_1e^{124}+h_2e^{356},\qquad F_1=\varphi\,e^4,\qquad F_3=a\,e^{156}+c\,e^{234},\qquad F_5=0,\end{gather*}
+\begin{center}\small\begin{tabular}{lll}
+$P=-1.546207539945$&$Q=\phantom{-}1.287301010675$&$R=-4.502956890457$\\ $b=-4.240549304606$&$k=\phantom{-}0.471637011070$&$\varphi=\phantom{-}5.782827260561$\\
+$h_1=-1.606646697505$&$h_2=-4.406306632295$&$a=-3.887258136187$\\ $c=\phantom{-}3.660730091989$&$t_5=58.508572372156$&$t_7=\phantom{0}7.444239377079$\end{tabular}\end{center}
+with $\La=1$. In the normalisation of \cite{chart}: $R_4=4$, $R_6=-25.97798$, $g_sT_{10}^{\rm O5}=351.0514$, $g_sT_{10}^{\rm O7}=59.5539$.
+
+\paragraph{Check with a calculator.} For a three-dimensional unimodular algebra $[x_1,x_2]=\lambda_3x_3$ and cyclic, the Ricci tensor is diagonal with $\Ric(x_3,x_3)=\half(\lambda_3^2-(\lambda_1-\lambda_2)^2)$ and cyclic (Milnor \cite{Mi}). With
+$B=\tfrac14(t_5+t_7+\varphi^2+a^2+c^2)=31.976406$ the equations are the twelve lines below; every other component of (\ref{tr})--(\ref{flux}) and of the Jacobi identity vanishes identically.
+\begin{center}\small\renewcommand{\arraystretch}{1.12}\begin{tabular}{llr}
+equation & & value of both sides\\\hline
+$4\La$ & $4=t_5+t_7-\varphi^2-a^2-c^2$ & $4.000000$\\
+dilaton & $4\varphi^2+2(a^2+c^2)=2t_5+4t_7+2(h_1^2+h_2^2)$ & $190.787806$\\
+$dH=0$, component $1456$ & $b\,h_1=P\,h_2$ & $6.813065$\\
+$F_3$ equation, $C=e^{12}$ & $b\,a=-R\,c$ & $16.484110$\\
+$H$ equation, $B=e^{23}$ & $\varphi\,c=b\,h_2+P\,h_1$ & $21.169370$\\
+$dF_1$, component $13$ & $t_7=\varphi\,Q$ & $7.444239$\\
+$dF_3-H\wedge F_1$, component $3456$ & $t_5=a\,R-b\,c-h_2\varphi$ & $58.508572$\\
+Einstein $e_1$ & $\half(R^2-(P-Q)^2)=\half(h_1^2+a^2+t_5)-B$ & $6.123925$\\
+Einstein $e_2$ & $\half b^2=\half(h_1^2+c^2+t_5+t_7)-B$ & $8.991129$\\
+Einstein $e_3$ & $\half(P^2-(Q-R)^2)=\half(h_2^2+c^2)-B$ & $-15.568164$\\
+Einstein $e_4$ & $\half(Q^2-(P-R)^2)=\half(h_1^2+\varphi^2+c^2+t_7)-B$ & $-3.542611$\\
+Einstein $e_5$ and $e_6$ & $b\,k-\half b^2=\half(h_2^2+a^2+t_7)-B$ & $-10.991129$
+\end{tabular}\end{center}
+For example $de^4=-Q\,e^{31}=Q\,e^{13}$, so $dF_1=\varphi Q\,e^{13}$. And $d(e^{23})=-b\,e^{356}-P\,e^{124}$, $e^{23}\wedge F_1=\varphi\,e^{234}$, which gives the $H$ equation.
+
+\emph{Shorter form.} Put $h_1=sP$, $h_2=sb$, $a=uR$, $c=-ub$; this solves lines 3 and 4. The rest is equivalent to $bk=-2$, $t_7=\varphi Q$ and
+\begin{equation}\begin{gathered}b^2(1-u^2)=2+P^2s^2,\qquad R\big(R(1-u^2)-P-Q\big)=4,\qquad Q+R=P(1+s^2),\\ Q(Q-P-R)=2+\varphi Q,\qquad\varphi^2=4+(P^2+b^2)s^2+\varphi Q,\qquad -\varphi ub=s(P^2+b^2),\\
+u(R^2+b^2)-sb\varphi=8+(P^2+b^2)s^2+(R^2+b^2)u^2,\end{gathered}\label{short}\end{equation}
+seven equations for $P,Q,R,b,\varphi,s,u$, with $s=1.0390886450$ and $u=0.8632678995$.
+
+\paragraph{Existence of an exact solution near these numbers.} The residuals of all equations, as polynomials in the twelve unknowns, span a space of dimension 12 over $\mathbb Q$. So it suffices to solve twelve of them. A Krawczyk (interval Newton) test for such a basis, in 300-bit ball arithmetic, proves that there is exactly one zero within $2^{-80}$ of the computed centre, and that $t_5,t_7>0$ there.
+This was done with three programs for the equations (Section \ref{comp}). All signs are those of appendix B of \cite{chart}; for exactly two sets the relative orientation is a convention, since the reflection of $e_1$ reverses it.
+
+Both source forms are closed: $d\,e^{3456}=0$ and $d\,e^{13}=0$. The planes $\langle e_1,e_2\rangle$ and $\langle e_2,e_4,e_5,e_6\rangle$ are subalgebras.
+
+\section{An explicit compact quotient}\label{lat}
+\paragraph{The surface.} Let $\hyp$ be the hyperbolic plane. There is a regular pentagon in $\hyp$ with five right angles, because $\frac{\pi}{2}<\frac{3\pi}{5}$, the angle of a flat regular pentagon. Let $r_1,\dots,r_5$ be the reflections in the lines through its sides, in cyclic order, and $W$ the group they generate.
+Explicitly, in $\mathbb R^{1,2}$ with the form $-x_0^2+x_1^2+x_2^2$, $r_j(x)=x-2\langle x,n_j\rangle n_j$ with
+\[n_j=\Big(\sinh\rho,\ \cosh\rho\cos\tfrac{2\pi j}5,\ \cosh\rho\sin\tfrac{2\pi j}5\Big),\qquad \tanh^2\rho=\cos\tfrac{2\pi}5 .\]
+Then $\langle n_j,n_j\rangle=1$, $\langle n_j,n_{j+1}\rangle=0$ and $\langle n_j,n_{j+2}\rangle=-\frac{1+\sqrt5}2$.
+By Poincar\'e's polygon theorem \cite{Be}, $W$ is discrete, the pentagon is a fundamental domain, and $W$ has the presentation $r_j^2=1$, $(r_jr_{j+1})^2=1$ ($j$ mod 5).
+\begin{lemma}\label{pent} The commutator subgroup $\Gamma_0=[W,W]$ has index $32$ in $W$, has no elements of finite order, and lies in $\PSL$. $S=\Gamma_0\backslash\hyp$ is a closed orientable surface of genus $5$, and $\Gamma_0\backslash\PSL=\US$ is a closed three-manifold. For every $w\in W$, $w\Gamma_0w^{-1}=\Gamma_0$.\end{lemma}
+\begin{proof} Every generator occurs an even number of times in every relation, so $r_j\mapsto$ ($j$-th basis vector) defines a surjection $W\to(\mathbb Z/2)^5$. Its kernel is $[W,W]$, as $W/[W,W]$ is generated by five commuting involutions.
+An element of finite order fixes a point of $\hyp$, so it is conjugate into the stabiliser of a point of the pentagon, that is into $1$, $\langle r_j\rangle$ or $\langle r_j,r_{j+1}\rangle\cong(\mathbb Z/2)^2$. These inject into $(\mathbb Z/2)^5$, so the kernel contains no such element except $1$.
+Elements of the kernel are products of an even number of reflections, so they preserve the orientation. $S$ is tiled by $32$ pentagons with $80$ sides and $40$ vertices, so $\chi(S)=-8$. $\PSL$ acts simply transitively on unit tangent vectors of $\hyp$, which gives $\Gamma_0\backslash\PSL=\US$. The last statement holds because a commutator subgroup is normal.\end{proof}
+
+\paragraph{Involutions of one factor.} Let $p$ be the common point of the first two lines, $v_0$ the unit vector at $p$ along the first line, and identify $g\in\PSL$ with $gv_0$. Let $X_1,X_2$ be the generators of the translations along the two lines and $X_0$ the generator of the rotations about $p$, normalised by
+$[X_0,X_1]=X_2$, $[X_0,X_2]=-X_1$, $[X_1,X_2]=-X_0$; in matrices $X_1=\half\begin{pmatrix}1&0\\0&-1\end{pmatrix}$, $X_2=\half\begin{pmatrix}0&1\\1&0\end{pmatrix}$, $X_0=\half\begin{pmatrix}0&-1\\1&0\end{pmatrix}$. Conjugation by $w\in W$ is an automorphism of $\PSL$ that preserves $\Gamma_0$, so it acts on $\US$. On the Lie algebra
+\[\Ad(r_1):\ (X_1,X_2,X_0)\mapsto(X_1,-X_2,-X_0),\qquad \Ad(r_1r_2):\ (X_1,X_2,X_0)\mapsto(-X_1,-X_2,X_0).\]
+On $\US$ the first is the differential $\rho=dr_1$ of the reflection; its fixed points are the unit tangent vectors of the closed geodesics of $S$ fixed by $r_1$. There are $4$ such geodesics, so $8$ circles, each an orbit of $\exp(\mathbb RX_1)$.
+The second is $v\mapsto-d(r_1r_2)v$; its fixed points are the fibres of $\US$ over the $8$ fixed points of the half-turn $r_1r_2$ of $S$, each an orbit of $\exp(\mathbb RX_0)$.
+
+\paragraph{The O5/O7 point.} Put
+\begin{align*}&e_1=\sqrt{-PQ}\,X_1,\quad e_3=\sqrt{-QR}\,X_2,\quad e_4=\sqrt{PR}\,X_0&&\text{in the first factor},\\ &e_2=k\,X_0,\quad e_5=\sqrt2\,X_1,\quad e_6=\sqrt2\,X_2&&\text{in the second factor}.\end{align*}
+With the signs $P,R,b<0<Q,k$ and $bk=-2$ these vectors satisfy the brackets of Section \ref{point}. The O5 involution fixes $e_1,e_2$ and the O7 involution fixes $e_2,e_4,e_5,e_6$. So they are
+\[\sigma_5=\big(\Ad(r_1),\Ad(r_1r_2)\big),\qquad\sigma_7=\big(\Ad(r_1r_2),1\big).\]
+Hence $\Gamma=\Gamma_0\times\Gamma_0$ is a cocompact lattice in $G=\PSL\times\PSL$ preserved by both, $M=\Gamma\backslash G=\US\times\US$ is compact, all left-invariant forms exist on $M$, and $\sigma_5,\sigma_7$ act on it with the parities required by the O-plane projections.
+At \emph{every} fixed point, not only at the class of the identity, the tangent space of the fixed set is the $+1$ eigenspace, because $\sigma$ maps $\Gamma g\exp(sX)$ to $\Gamma g\exp(s\,\sigma X)$ when $\Gamma\sigma(g)=\Gamma g$. So all O5-planes lie along $e_1,e_2$ and all O7-planes along $e_2,e_4,e_5,e_6$. In this quotient there are $64$ two-tori fixed by $\sigma_5$ and $8$ four-dimensional loci, each a circle times $\US$, fixed by $\sigma_7$.
+This proves Theorem \ref{m57}. Other $\Gamma_0$, for instance characteristic subgroups of finite index in the one above, give other quotients. \qed
+
+\section{The solutions with two sets of O6-planes}\label{sixsix}
+With parameters $\alpha,\beta,\kappa_1,\kappa_2,p_1,p_2$ the Jacobi identity is solved by
+\begin{gather*}[e_2,e_3]=\alpha e_1,\quad [e_4,e_5]=\beta e_1,\quad [e_2,e_4]=p_1e_6,\quad [e_3,e_5]=p_2e_6,\\ [e_6,e_2]=\alpha\kappa_1e_4,\quad [e_6,e_3]=\alpha\kappa_2e_5,\quad
+[e_4,e_6]=\beta\kappa_2e_2,\quad [e_5,e_6]=\beta\kappa_1e_3,\\ [e_1,e_2]=p_1\kappa_1e_3,\quad [e_1,e_3]=-p_2\kappa_2e_2,\quad [e_1,e_4]=p_1\kappa_2e_5,\quad [e_1,e_5]=-p_2\kappa_1e_4 .\end{gather*}
+Put $\mathsf b=u\,e^{25}+v\,e^{34}+w\,e^{16}$, $F_2=F_0\,\mathsf b$, $H=d\mathsf b-s_1e^{456}-s_2e^{236}$, $F_4=\half F_0\,\mathsf b\wedge\mathsf b+Y e^{2345}+W_1e^{1256}+W_2e^{1346}$, $F_6=f\,e^{123456}$, $t_1=F_0s_1$, $t_2=F_0s_2$. Then all Bianchi identities hold, with sources exactly along $e_1,e_2,e_3$ (charge $t_1$) and $e_1,e_4,e_5$ (charge $t_2$). A solution with $\La=1$ is
+\begin{center}\small\begin{tabular}{llll}
+$\alpha=-2.068266433037$&$\beta=5.128891504979$&$\kappa_1=-1.246782137061$&$\kappa_2=-0.229499390358$\\ $p_1=-0.467270754532$&$p_2=0.152829724247$&$F_0=6.325770506549$&$u=-0.024293311357$\\ $v=1.029$ (exact)&$w=-0.671935208245$&$Y=-0.222660675410$&$W_1=-0.091677885138$\\ $W_2=7.465080413688$&$f=-0.566708109188$&$s_1=12.898752465413$&$s_2=5.201524876550$\end{tabular}\end{center}
+so $t_1=81.594548$, $t_2=32.903653$; $R_4=4$, $R_6=-49.41323$, $g_sT_{10}=571.1618$ and $230.3256$.
+
+\emph{Existence.} The residuals of all equations span a space of dimension 15 in the 16 unknowns. With $v=1029/1000$ fixed, the Krawczyk test proves a unique zero within $2^{-80}$ of the centre, with $t_1,t_2>0$. The Jacobian for the other 15 unknowns is invertible there, so the implicit function theorem gives a one-parameter family, with $v$ as parameter.
+
+\emph{Algebra and quotient.} The Killing form is diagonal in this frame, with four positive and two negative entries. The only real semisimple algebra of dimension six with this signature is $\slr\oplus\slr$. The involutions $\sigma_1$ (fixing $e_1,e_2,e_3$) and $\sigma_2$ (fixing $e_1,e_4,e_5$) commute.
+An involution of $\slr\oplus\slr$ that preserves both factors fixes a subalgebra of dimension $2$, $4$ or $6$. So both exchange the factors, and we may identify them so that $\sigma_1(X,Y)=(Y,X)$ and $\sigma_2(X,Y)=(\theta Y,\theta X)$ with $\theta^2=1$. The fixed algebra of $\sigma_1\sigma_2=(\theta,\theta)$ is $\langle e_1,e_6\rangle$, and the Killing form is positive on it: its values are $-4p_1p_2\kappa_1\kappa_2$ and $-4\alpha\beta\kappa_1\kappa_2$.
+So $\theta$ fixes a generator of translations and is conjugate to $\Ad(r_1)$. After this conjugation $\Gamma=\Gamma_0\times\Gamma_0$ is preserved, and on $M=\US\times\US$
+\[\sigma_1(x,y)=(y,x),\qquad\sigma_2(x,y)=(\rho(y),\rho(x)),\qquad\rho=dr_1 .\]
+The fixed sets are the diagonal and the graph of $\rho$: one O6-plane in each set for this quotient. Both forms $e^{456}$ and $e^{236}$ are closed. This proves Theorem \ref{s66}. \qed
+
+\section{Two classes without de Sitter solutions}
+\begin{proof}[Proof of Theorem \ref{s55}] Let $i\in\{1,2\}$, $j\in\{3,4\}$, $n\in\{5,6\}$. The projections leave $[e_i,e_j]\in\langle e_5,e_6\rangle$, $[e_n,e_i]\in\langle e_3,e_4\rangle$, $[e_n,e_j]\in\langle e_1,e_2\rangle$, $F_1\in\langle e^5,e^6\rangle$, and the components $H_{12n},H_{34n}$, $F_{ijn}$, $F_{1234n}$. The equations (\ref{tr}) are
+\begin{equation}t_1+t_2=8\La+|H|^2+|F_3|^2+2|F_5|^2,\qquad |F_1|^2=4\La+|H|^2+|F_5|^2 .\label{tr5}\end{equation}
+So $F_1\ne0$; rotate the frame so that $F_1=\varphi e^5$. $dF_1=0$ gives $[e_i,e_j]=p_{ij}e_6$. Write $[e_6,e_i]=\sum_jq_{ij}e_j$, $[e_j,e_6]=\sum_ir_{ij}e_i$. The Jacobi identity contains $p_{1j}q_{2l}=p_{2j}q_{1l}$ and $p_{i3}r_{k4}=p_{i4}r_{k3}$.
+
+\emph{$p=0$.} Then $\langle e_1,\dots,e_4\rangle$ and $\langle e_5,e_6\rangle$ are abelian and the first is an ideal, so the trace of $\Ric$ over it is zero. By (\ref{Ein}) and (\ref{tr5}) this trace is $-4\La$. Contradiction.
+
+\emph{$\rk p=2$.} Then $q=r=0$, so $\Ric(e_6,e_6)=\half|p|^2>0$. But (\ref{Ein}) and (\ref{tr5}) give $\Ric(e_6,e_6)\le-3\La$.
+
+\emph{$\rk p=1$.} Rotate in the planes $(e_1,e_2)$ and $(e_3,e_4)$ so that $p_{13}=\pi\ne0$ is the only entry. Then $q_{2l}=0$ and $r_{k4}=0$, and the Jacobi identity also gives $f^3{}_{25}=0$, $f^1{}_{45}=0$. So $e_2,e_4$ span an abelian ideal. There is no source set along $e_5,e_6$, so the component $1234$ of the $F_3$ Bianchi identity is $\pi F_{246}=0$. Put $\mu=F_{245}$ and
+\[U=(f^2{}_{35},f^2{}_{36},f^4{}_{15},f^4{}_{16},F_{135},F_{136}),\qquad W=(H_{345},H_{346},H_{125},H_{126},F_{12345},F_{12346}).\]
+The sum of the Einstein equations along $e_2$ and $e_4$ is $\mu^2=4\La+|U|^2$; all source terms cancel in it. The $H$ equation for $B=e^{24}$ is $\varphi\mu=\sum\pm U_iW_i$, and (\ref{tr5}) is $\varphi^2=4\La+|W|^2$. So
+\[\varphi^2\mu^2\le|U|^2|W|^2=(\mu^2-4\La)(\varphi^2-4\La)<\varphi^2\mu^2,\]
+because $\mu^2,\varphi^2\ge4\La>0$. Contradiction.\end{proof}
+\noindent With D5-branes along $e_5,e_6$ the step $F_{246}=0$ fails. The published de Sitter solutions of this class have such a third set.
+
+\begin{proof}[Proof of Theorem \ref{m46}] Let $\mathfrak b=\langle e_1,e_2,e_3\rangle$ and $\mathfrak n=\langle e_5,e_6\rangle$. The projections leave $[\mathfrak b,\mathfrak n]\subset\mathbb Re_4$, given by a $3\times2$ matrix $A$, and $N=\mathrm{ad}_{e_4}$ exchanges $\mathfrak b$ and $\mathfrak n$. Also $F_0=F_6=0$, and (\ref{tr}) gives $t_4=6\La+|H|^2+|F_4|^2$ and $t_6=|F_2|^2-2\La-|H|^2$.
+
+\emph{$A=0$.} The trace of (\ref{Ein}) over the abelian ideal $\mathfrak b\oplus\mathfrak n$ is $0=-8\La-|F_4|^2$. Contradiction.
+
+\emph{$\rk A=2$.} As a two-form on $\mathfrak b\oplus\mathfrak n$ it has rank 4, and the Jacobi identity $A(X,Y)NZ+\text{cyclic}=0$ gives $N=0$ (\cite{one}, Section 3, Step 1). Then $dF_2=0$, so $t_6=0$. One set with O4-planes is excluded by \cite[Theorem 1]{one}.
+
+\emph{$\rk A=1$.} Then $A=\alpha\,v\otimes w$, and by the Jacobi identity $N$ vanishes on $v^\perp\subset\mathfrak b$ and on $w^\perp\subset\mathfrak n$. The space $v^\perp$ has dimension two, so it contains a unit vector $z$ orthogonal to $Nw$. This $z$ is central and orthogonal to $[\g,\g]$. Rotate so that $z=e_1$. T-duality along $e_1$ gives a geometric configuration with O5-planes along $e_1,e_4$ and along $e_2,e_3$ and the same $t_I$ and $\La$:
+the brackets are the old ones together with $f'^1{}_{jn}=H_{1jn}$, $H'$ is the part of $H$ without a leg along $e^1$, and $F'=\iota_{e_1}F-e^1\wedge F|_{\text{no }e^1}$.
+One does not have to rely on the T-duality rules: every equation of the system of Theorem \ref{s55} for the dual fields is a rational linear combination of the equations here, as checked by program. The proof of Theorem \ref{s55} uses only those equations, not a lattice, and excludes them.\end{proof}
+
+\section{O4-planes with D6-branes: a partial result}
+\begin{proposition}\label{m4} Suppose there is a solution with $\La>0$, one set of O4-planes and D4-branes along a unit vector $E$, and one set of D6-branes with $t_6=-T<0$. Then the two-form $A(X,Y)=\langle[X,Y],E\rangle$ on $E^\perp$ has rank two, its kernel $K$, of dimension three, is central, $\mathrm{ad}_E$ is not zero on $K^\perp\cap E^\perp$ modulo $K$, and $H$ does not vanish on $K\times K\times K$.\end{proposition}
+\begin{proof} Let $N=\mathrm{ad}_E$ on $E^\perp$. As in \cite{one}, Section 3: $\Ric(E,E)>0$ excludes $A=0$; rank 4 gives $N=0$, so $dF_2=0$ and $T=0$. So $\rk A=2$, $NK=0$ and $K$ is central. $d(dF_2)=0$ gives $A\wedge n^1\wedge n^2=0$, where $E,n_1,n_2$ are transverse to the D6-branes. So one may take $n_1\perp K$ and $n_2=\sin\vartheta\,y+\cos\vartheta\,w_0$ with unit vectors $y\perp K$, $w_0\in K$.
+Let $e,f$ be an orthonormal basis of the complement of $K$ in $E^\perp$, $[e,f]=\alpha E$, and let $N$ on it be $M+(c_e,c_f)$ with a traceless $2\times2$ matrix $M$ and $c_e,c_f\in K$. Write, with ${*}$ on $K$,
+\begin{gather*}H=h\vol_K+e\wedge{*\xi_e}+f\wedge{*\xi_f}+e\wedge f\wedge\eta,\qquad F_2={*u}+e\wedge\rho_e+f\wedge\rho_f+\omega\,e\wedge f,\\ F_4=E\wedge(\Omega_0\vol_K+e\wedge{*\sigma_e}+f\wedge{*\sigma_f}+e\wedge f\wedge\sigma').\end{gather*}
+Put $C=|c_e|^2+|c_f|^2$, let $S$ be the symmetric part of $M$ and $m$ half the difference of its off-diagonal entries. The equations imply, up to the sign of $m$,
+\begin{gather}\alpha^2=2\La+|F_4|^2+T+2|S|^2+C,\qquad 2\alpha m=C+2|S|^2+T-6\La,\label{a}\\
+2h^2+|\xi|^2=C+8\La+T(1+\sin^2\vartheta)+2|\sigma'|^2+|\sigma|^2+|\rho|^2+2\omega^2 .\label{b}\end{gather}
+
+\emph{$M=0$.} By (\ref{a}) $\alpha^2=8\La+|F_4|^2$. Equation (\ref{BI}) for $F_4$ gives $t_4\le|\alpha||\Omega_0|+|H||F_2|\le(|F_4|^2+4\La)+(|H|^2+\La)$, where $|F_2|^2=2\La+|H|^2-T$ was used. This is less than $t_4=6\La+|H|^2+|F_4|^2$. Contradiction.
+
+\emph{$M\ne0$, $h=0$.} $dH=0$ contains $M^T(\xi_e,\xi_f)=0$, and $\xi\neq0$ by (\ref{b}), so $M$ is singular and traceless. Choose $Mf=\nu e$, $Me=0$, $\nu\neq0$. Then $\xi_e=0$. The Einstein equation along $e$ with (\ref{a}), (\ref{b}) gives $|c_e|^2=10\La-T\gamma^2+|\sigma'|^2+|\sigma_f|^2+|\rho_f|^2+\omega^2$ with $\gamma=\cos\vartheta\,(n_1\cdot e)$, and the $F_2$ Bianchi identity gives $c_e\times u=\pm T\gamma w_0$. If $c_e=0$, then $T\gamma=0$ and the first relation fails. So $c_e\neq0$.
+The rest of $dH=0$ gives $\xi_f\parallel c_e$; the $F_4$ equation gives $\sigma'\parallel c_e$ and $\nu\sigma_f=\pm c_f\times\sigma'\perp c_e$. Let $V=c_e/|c_e|$. The Einstein equation along $V$, (\ref{b}) and (\ref{tr}) give
+\[(\eta\cdot V)^2=(u\cdot V)^2+|\rho_\perp|^2+\omega^2+|c_e|^2+(c_f\cdot V)^2+2\La+T\big(1-\cos^2\vartheta\,(w_0\cdot V)^2\big)+(\sigma_e\cdot V)^2,\]
+where $\perp$ means orthogonal to $V$. The $H$ equation for $B=E\wedge V$ is $\alpha\,\eta\cdot V=\pm(u\cdot V)\Omega_0\pm V\cdot(\rho_e\times\sigma_e)\pm V\cdot(\rho_f\times\sigma_f)\pm\omega\,\sigma'\cdot V$. By the Cauchy--Schwarz inequality $\alpha^2(\eta\cdot V)^2\le(\eta\cdot V)^2|F_4|^2$. This contradicts $\alpha^2>|F_4|^2$ and $\eta\cdot V\neq0$.\end{proof}
+
+\section{Open classes and numerical searches}\label{open}
+This section is numerical. We ran a random-start Levenberg--Marquardt search in floating point, with $\La=1$ and the full field content of each class, and 400 iterations per start (3000 for $m_{57}$). A floor in such a search is weak evidence: for $m_{57}$, 193 starts with only 400 iterations found nothing.
+\begin{center}\small\begin{tabular}{llll}
+class & sources & starts & result\\\hline
+$m_{57}$ & O5 $12$, O7 $2456$ & 180 & 31 converge; those inspected: Theorem \ref{m57}\\
+$s_{66}$ & O6 $123$, O6 $145$ & 660 & 324 converge, all to the family of Theorem \ref{s66}\\
+$s_{55}$, $m_{46}$ & (Theorems \ref{s55}, \ref{m46}) & 373, 225 & none\\
+$s_6$, $s_5$ & one O-set, one D-set & 166, 120 & none; best sum of squares $0.71$, $0.65$\\
+$m_4$, $m_6$, $m_5$ & one O-set, one D-set & 136, 132, 119 & none; best sum of squares $3.3$, $0.71$, $0.64$\\
+controls & known classes, 3 or 4 sets & 230--636 & 20--82\,\% converge
+\end{tabular}\end{center}
+For the classes with one set of D-branes we imposed $t\le0$ for that set; the smallest values are reached for $t\to0$. Without this condition the search also finds points with two positive charges, which are not allowed because the second set then needs its own O-planes.
+So the five classes with one set of O-planes and one set of D-branes stay open. For O6-planes the limit of zero D-brane charge is Conjecture 1 of \cite{conj}, which is itself open for three algebras \cite{one}.
+
+\section{What these solutions are not}\label{limits}
+\paragraph{Instability (numerical).} We computed the second variation of the four-dimensional potential for the O-plane-even metric moduli, the dilaton and the $B$ and RR axions. The smallest eigenvalue of the mass matrix divided by $V$, with $M_p=1$, is $-3.83$ at the O5/O7 point and $-3.77$ at the O6/O6 point with $v=1.029$. Already the metric and the dilaton alone give $-3.03$ and $-3.61$. So both have a tachyon.
+\paragraph{Not checked.} Flux quantisation, the number of O-planes and D-branes against the charges $t_I$, the internal volume (for quotients of $\PSL$ it is tied to the Euler number of the surface), the string coupling and backreaction. ``Solution'' here means solution of the smeared supergravity equations, as in the tables of \cite{chart}.
+\paragraph{Twisted sectors.} The product of the two involutions is a symmetry that must be divided out as well. It reflects four directions, and for the quotient of Section \ref{lat} it fixes 64 two-tori, along $e_2,e_3$ for O5/O7 and along $e_1,e_6$ for O6/O6. Fields localised there are ignored, as in the other solutions of this ansatz with intersecting O-planes.
+\paragraph{Smeared sources and closed leaves.} The O-planes themselves are closed submanifolds. A smeared source $t\,\vol_\perp$ spreads the charge evenly over all planes parallel to them, the leaves of the corresponding left-invariant foliation. For the O7-planes all leaves are closed: circle fibre times $\US$. For the O5-planes a leaf is an orbit of the geodesic flow times a circle.
+The geodesic flow is ergodic, so almost every leaf is not closed. In the O6/O6 case the leaf through $(x,y)$ is $\{(xg,yg)\}$, and again almost no leaf is closed. So the smeared source is not an average over a family of parallel compact O-planes or branes. It is the invariant transverse measure of the foliation.
+For the O5-planes it is a limit of closed leaves, since long closed geodesics are equidistributed (Bowen \cite{Bow}).
+This differs from solutions on group manifolds where all leaves close, such as torus bundles with a suitable lattice. It is not special to our two points: the published point $m_{5577}^+2$ of \cite{chart} has the same algebra, both of its O5 sets contain a non-compact generator of an $\slr$ factor, and so almost all leaves of both sets are not closed in any compact quotient. We did not examine the other published points.
+\paragraph{Localised charges.} For the quotient of Section \ref{lat} the fibre of $\US$ is a torsion class, so all fixed loci of $\sigma_5$ and $\sigma_7$ have zero real homology class. This agrees with the forms $e^{3456}$ and $e^{13}$, which are exact. For O6/O6 the first O6-plane is the diagonal of $\US\times\US$. Its real homology class has a part in $H_1\otimes H_2$ that no left-invariant form detects. A solution with localised sources would need $H$-flux or D6-branes with such a part. We did not study localised solutions.
+
+\paragraph{The conjecture and T-duality.} The argument for Conjecture 4 in \cite{chart} was that all classes with two sets are related by T-duality to one with a no-go theorem. As the authors note, T-duality of the source configuration does not map every solution to a geometric one. The results above show that this matters: within one chain, $s_{77}$, $s_{55}$ and $m_{46}$ have no de Sitter solution, and $s_{66}$ and $m_{57}$ do.
+The four-dimensional $\mathcal N=2$ gauged supergravities behind the two solutions have not been written down.
+
+\section{Computer calculations}\label{comp}
+The equations were programmed four times. Program A uses the ten-dimensional equations and exterior algebra; program B the first variation of the potential with explicit tensors; both are those of \cite{one}. Program C was written from appendix B of \cite{chart} alone, with its signs, a Ricci tensor from the Levi-Civita connection, and all 21 internal Einstein components. It is satisfied by all 54 solutions printed in appendix C of \cite{chart} to their five digits.
+Inserted in program C, the numbers printed above leave residuals below $2\cdot10^{-8}$, and Newton iteration with all raw components free brings all residuals below $3\cdot10^{-59}$. Program D computes the four-dimensional potential and its gradient in all 83 (84) directions: 36 deformations of the frame, dilaton, 15 $B$ components and all RR potentials. It finds $V=\La$ and a gradient below $10^{-7}$, and a non-zero gradient when one number is changed by one per cent.
+
+The span dimensions and the Krawczyk tests were done with A and B, which give the same space of polynomials, and again with C. The identities behind Theorems \ref{s55}, \ref{m46} and Proposition \ref{m4} were checked in exact arithmetic with A and with B; for the proposition the two angles that fix the D6 plane were set to rational values. The case distinctions, parity arguments, inequalities, and Section \ref{lat} are by hand; a small program confirms the counts of Section \ref{lat} and the action of the involutions.
+The programs are in the folder \texttt{programs} of \url{https://github.com/arhancanli/quantavane-two-source-de-sitter}.
+
+\section*{Use of AI tools}
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{chart} D.~Andriot, L.~Horer and P.~Marconnet, \emph{Charting the landscape of (anti-) de Sitter and Minkowski solutions of 10d supergravities}, JHEP 06 (2022) 131, \href{https://arxiv.org/abs/2201.04152}{arXiv:2201.04152}.
+\bibitem{review} D.~Andriot, \emph{Dark energy from string theory: an introductory review}, \href{https://arxiv.org/abs/2603.25797}{arXiv:2603.25797}.
+\bibitem{alg} D.~Andriot, L.~Horer and P.~Marconnet, \emph{Exploring the landscape of (anti-) de Sitter and Minkowski solutions: group manifolds, stability and scale separation}, JHEP 08 (2022) 109, \href{https://arxiv.org/abs/2204.05327}{arXiv:2204.05327}.
+\bibitem{tach} D.~Andriot, \emph{Tachyonic de Sitter solutions of 10d type II supergravities}, \href{https://arxiv.org/abs/2101.06251}{arXiv:2101.06251}.
+\bibitem{Bo} A.~Borel, \emph{Compact Clifford--Klein forms of symmetric spaces}, Topology 2 (1963) 111.
+\bibitem{conj} D.~Andriot, \emph{Open problems on classical de Sitter solutions}, Fortsch.\ Phys.\ 67 (2019) 1900026, \href{https://arxiv.org/abs/1902.10093}{arXiv:1902.10093}.
+\bibitem{one} A.~Canli, \emph{No-go theorems for classical de Sitter solutions on group manifolds: one set of O4-, O5- or O6-planes, and higher dimensions}, preprint, version 1.1 (2026), \url{https://github.com/arhancanli/quantavane-classical-de-sitter}.
+\bibitem{int} D.~Andriot, \emph{On classical de Sitter and Minkowski solutions with intersecting branes}, JHEP 03 (2018) 054, \href{https://arxiv.org/abs/1710.08886}{arXiv:1710.08886}.
+\bibitem{hunt} U.~H.~Danielsson, S.~S.~Haque, P.~Koerber, G.~Shiu, T.~Van Riet and T.~Wrase, \emph{De Sitter hunting in a classical landscape}, Fortschr.\ Phys.\ 59 (2011) 897, \href{https://arxiv.org/abs/1103.4858}{arXiv:1103.4858}.
+\bibitem{univ} U.~H.~Danielsson, P.~Koerber and T.~Van Riet, \emph{Universal de Sitter solutions at tree-level}, JHEP 05 (2010) 090, \href{https://arxiv.org/abs/1003.3590}{arXiv:1003.3590}.
+\bibitem{AH} D.~Andriot and L.~Horer, \emph{(Quasi-) de Sitter solutions across dimensions and the TCC bound}, JHEP 01 (2023) 020, \href{https://arxiv.org/abs/2208.14462}{arXiv:2208.14462}.
+\bibitem{St} C.~Sterckx, \emph{de Sitter and S-folds in type IIB from $\mathcal N=4$ $D=4$ gauged supergravity}, \href{https://arxiv.org/abs/2609.05004}{arXiv:2609.05004}.
+\bibitem{param} D.~Andriot and F.~Ruehle, \emph{On classical de Sitter solutions and parametric control}, JHEP 06 (2024) 101, \href{https://arxiv.org/abs/2403.07065}{arXiv:2403.07065}.
+\bibitem{Mi} J.~Milnor, \emph{Curvatures of left invariant metrics on Lie groups}, Adv.\ Math.\ 21 (1976) 293.
+\bibitem{Be} A.~F.~Beardon, \emph{The Geometry of Discrete Groups}, Springer (1983), Section 9.8.
+\bibitem{Bow} R.~Bowen, \emph{The equidistribution of closed geodesics}, Amer.\ J.\ Math.\ 94 (1972) 413.
+\end{thebibliography}
+\end{document}
