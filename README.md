@@ -1,6 +1,6 @@
 # De Sitter solutions of the smeared type II equations with two intersecting sets of O-planes
 
-**Arhan Canli** (Quantavane). Preprint, December 2026, version 1.0: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, December 2026, version 1.1: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 Can string theory give a universe that expands in an accelerated way already at the classical level? Andriot, Horer and Marconnet conjectured
 ([arXiv 2201.04152](https://arxiv.org/abs/2201.04152), Conjecture 4) that this never happens with only two intersecting families of orientifold planes and D-branes.
@@ -16,7 +16,13 @@ For two sets of O5-planes, and for O4- with O6-planes, there is a proof that no 
 say that sl(2,R) gives no compact manifold. This needs a correction: SL(2,R) has cocompact lattices (Borel 1963). The paper writes one down, from the reflection group of a right-angled hyperbolic pentagon, that both orientifold involutions preserve.
 With such quotients admitted, the conjecture is false as a statement about the smeared equations.
 
-**What this is not.** Both solutions are unstable. Flux quantisation, the number of O-planes, the volume, the string coupling, twisted sectors and backreaction were not checked, and generic leaves of some source planes are not closed. This is not a controlled string vacuum.
+**What this is not.** Both solutions are unstable, and generic leaves of some source planes are not closed. This is not a controlled string vacuum.
+
+**Flux quantisation and size (Section 9, new in version 1.1).** With quantised fluxes and the actual O-planes, small string coupling and large size do not go together on the quotients we can treat (l_s is the string length, Lambda the cosmological constant):
+
+- O5/O7: g_s = 13.7701/n with an integer n between 1 and 24 on products of surface groups, so g_s >= 0.57. On every lattice g_s >= 0.08, and g_s <= 0.1 forces Lambda^(-1/2) <= 4.21 l_s. Proved.
+- O6/O6 on Gamma_0 x Gamma_0: Lambda^(-1/2) <= 3.35 g_s l_s at the certified point (proved) and <= 4.30 g_s l_s along the family we followed (numerical). For surface groups the smeared charge is not cohomologous to the charge of the actual O6-planes (proved).
+- Irreducible lattices are open for O6/O6. K-theory, twisted sectors, corrections and backreaction were not checked.
 
 **What was known.** De Sitter points on so(2,2) with four intersecting O6 directions were found numerically by Danielsson et al. ([1103.4858](https://arxiv.org/abs/1103.4858)). New for O6/O6, to our knowledge: the charges of two of the four directions vanish, with an existence proof and a compact quotient. For O5/O7 we found no earlier example.
 The search is described in the paper. If you know an earlier source, please open an issue and it will be credited.
@@ -31,6 +37,8 @@ python3 cert_c.py               # both again, with separately written equations
 python3 potential_check.py      # the potential and its gradient in all directions
 python3 lattice_check.py        # the lattice and the two involutions
 python3 check_nogo.py A         # the no-go theorems; second program: check_nogo.py B
+python3 quant_o5o7.py           # flux quantisation and size, O5/O7; second program: quant_check_o5o7.py
+python3 quant_family.py         # flux quantisation and size, O6/O6; second program: quant_check_o6o6.py
 ```
 `programs/README.txt` lists all commands and the last line each one must print. Each runs in seconds.
 

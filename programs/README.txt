@@ -1,6 +1,6 @@
 Programs for "De Sitter solutions of the smeared type II equations with two intersecting sets of orientifold planes"
 (group manifolds, constant fluxes, smeared sources)
-Arhan Canli, Quantavane, preprint, version 1.0, 23 December 2026
+Arhan Canli, Quantavane, preprint, version 1.1, 23 December 2026
 
 Needs Python 3 with numpy, mpmath and python-flint (tested with python-flint 0.9.0). Each command runs in seconds to about a minute and
 under 100 MB. Lam is the cosmological constant, R_{mu nu} = Lam g_{mu nu}; g_s is absorbed in the RR fluxes; t = g_s T10/(p+1).
@@ -24,6 +24,12 @@ Files
   check_nogo.py        exact identities for the theorems on s55 and m46, including the T-duality step
   check_m4.py          exact identities for the proposition on O4-planes with D6-branes
   random_search.py     floating point: the random searches of the section on open classes
+ Section "Flux quantisation and size" (version 1.1):
+  quant_o5o7.py        O5/O7: constants and bounds in interval arithmetic, cone-point signatures, the examples
+  quant_identities.py  exact arithmetic: invariant cohomology, H=dB, the Page forms, the Killing form; interval numbers for O6/O6 at v=1.029
+  quant_family.py      O6/O6, floating point: the family followed to both ends, the bounds, the list of integers for surface groups
+  quant_check_o5o7.py  second program for O5/O7, written separately: coupling from Stokes and from volumes, sizes for products of triangle groups
+  quant_check_o6o6.py  second program for O6/O6, written separately: own equations, own continuation, the 19 solutions
 
 Commands and expected last lines
   python3 hand_check.py                 RESULT largest difference 6.8e-09
@@ -41,6 +47,11 @@ Commands and expected last lines
   python3 check_m4.py B                 RESULT program B ok 21 bad 0
   python3 random_search.py C5577 10     number of starts that converge (HITS) depends on the machine; C5577 is a control class with known solutions
   IT=3000 python3 random_search.py m57 60 3      the search that finds the O5/O7 point
+  python3 quant_o5o7.py                 RESULT g_s >= C/24 = 0.5737544 (surface groups), C/168 = 0.08196492 (all lattices)
+  python3 quant_identities.py           RESULT all true: True 11
+  python3 quant_family.py               RESULT tuples 15 solutions 19  g_s >= 28.5
+  python3 quant_check_o5o7.py           RESULT done     (C 13.7701065 twice, kappa0 0.00175094548, D/(sqrt gs ls)=3.4015)
+  python3 quant_check_o6o6.py           RESULT tuples 15 solutions 19 min g_s 28.543
 
-What the programs do not do: the case distinctions, the parity arguments and the inequalities of the no-go proofs, and the group theory of
-the lattice section, are done by hand in the paper.
+What the programs do not do: the case distinctions, the parity arguments and the inequalities of the no-go proofs, the group theory of
+the lattice section, and the proofs of Propositions 7 to 9 are done by hand in the paper.

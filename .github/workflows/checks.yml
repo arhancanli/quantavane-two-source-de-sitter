@@ -1,0 +1,36 @@
+name: Checks
+on: [push, workflow_dispatch]
+jobs:
+  programs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {cmd: 'hand_check.py', last: 'RESULT largest difference'}
+          - {cmd: 'cert.py m57', last: 'certified zero: True, both'}
+          - {cmd: 'cert.py s66', last: 'certified zero: True, both'}
+          - {cmd: 'cert_c.py', last: 'certified zero: True'}
+          - {cmd: 'check_points_c.py', last: 'below 1e-55: True'}
+          - {cmd: 'potential_check.py', last: 'RESULT done'}
+          - {cmd: 'second_variation.py m57 s66', last: 'RESULT done'}
+          - {cmd: 'lattice_check.py', last: 'all true: True'}
+          - {cmd: 'check_nogo.py A', last: 'bad 0'}
+          - {cmd: 'check_nogo.py B', last: 'bad 0'}
+          - {cmd: 'check_m4.py A', last: 'bad 0'}
+          - {cmd: 'check_m4.py B', last: 'bad 0'}
+          - {cmd: 'quant_o5o7.py', last: '0.08196492'}
+          - {cmd: 'quant_identities.py', last: 'all true: True'}
+          - {cmd: 'quant_family.py', last: 'tuples 15 solutions 19'}
+          - {cmd: 'quant_check_o5o7.py', last: 'RESULT done'}
+          - {cmd: 'quant_check_o6o6.py', last: 'tuples 15 solutions 19'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy scipy mpmath python-flint
+      - run: |
+          cd programs
+          python ${{ matrix.cmd }} | tee out.txt
+          grep 'RESULT' out.txt | tail -1 | grep -qF '${{ matrix.last }}'
