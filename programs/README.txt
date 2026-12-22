@@ -1,14 +1,36 @@
-Programs for "De Sitter solutions of the smeared type II equations with two intersecting sets of orientifold planes"
+Programs for "De Sitter solutions of the smeared type II equations with two intersecting source sets"
 (group manifolds, constant fluxes, smeared sources)
-Arhan Canli, Quantavane, preprint, version 1.1, 23 December 2026
+Arhan Canli, Quantavane, preprint, version 2.0, 23 December 2026
 
 Needs Python 3 with numpy, mpmath and python-flint (tested with python-flint 0.9.0). Each command runs in seconds to about a minute and
-under 100 MB. Lam is the cosmological constant, R_{mu nu} = Lam g_{mu nu}; g_s is absorbed in the RR fluxes; t = g_s T10/(p+1).
+under 150 MB. Lam is the cosmological constant, R_{mu nu} = Lam g_{mu nu}; g_s is absorbed in the RR fluxes; t = g_s T10/(p+1).
 Class names are those of arXiv:2201.04152: m57 = O5 along 12 and O7 along 2456, s66 = O6 along 123 and O6 along 145,
 s55 = O5 along 12 and 34, m46 = O4 along 4 and O6 along 123, m4 = O4 along 4 and D6 along 123.
 
-Files
-  points.py            the two solutions as printed in the paper (data only)
+Files for the solutions with O4/D6, O5/D5 and O5/D7 (Sections 3, 4 and 12 of the paper; T = -t6)
+  torus_point.txt, torus_point60.txt   the 24 numbers of the O4/D6 solution with 20 and with 60 digits
+  torus_hand_check.py       the 24 printed equations in plain arithmetic, both sides, with the printed numbers
+  torus_printed_system.py   the same equations: they are the whole system (exact, compared with programs A and B), and the interval existence test
+  torus_coframe.py          the metric on the six-torus: structure equations, periods, O4 involution, D6 leaves
+  torus_cert.py             all residuals of program A or B over the rationals, the linear relation, and the interval existence test
+  torus_dual.py             T-duality along e3 (O5/D5) and e6 (O5/D7): the dual systems span the same space of polynomials, exact, program A or B
+  torus_points_cd.py        programs C and D at the three points
+  torus_second_equations.py second program, written separately from appendix B of arXiv:2201.04152; shares no code with A to D (module)
+  torus_second_validate.py  it reproduces two solutions printed in that paper; their numbers are in torus_second_published.txt
+  torus_second_points.py    its residuals at the three points after Newton iteration with 300 bits, for all signs of the T-duality rules
+  torus_second_cert.py      its own existence test: rank, linear relation, interval test
+  torus_second_geometry.py  the algebras, the period, the conditions on the D-branes
+  torus_second_table.py     the table printed in paper/main.tex against the 60 digits
+  torus_potential.py        the four-dimensional potential from scratch, its gradient in 84 directions, and a control; shares no code with the others
+  torus_tachyon_cert.py     Proposition 11: second derivative of the potential in one direction, in ball arithmetic, for the three solutions
+  torus_coupling.py         Proposition 13: kappa and the constants in ball arithmetic; the count of the O4-planes on 1500 random lattices
+  torus_family.py           floating point: the two surfaces of O4/D6 solutions, their smallest t4, |t6|, kappa, and the smallest mass^2/V at sampled points
+  torus_branch2.txt         a point on the second surface (starting point for torus_family.py)
+  torus_search_minima.py    floating point: the search of version 1.2 for O4/D6, with a description of the minima where it stops
+  torus_search_restricted.py  floating point: the search with the structure of Proposition 7 put in; more than half of the starts converge
+
+Files for the other solutions and the theorems
+  points.py            the O5/O7 and O6/O6 solutions as printed in the paper (data only)
   equations_a.py       program A: the ten-dimensional equations with exterior algebra (module)
   equations_b.py       program B: the first variation of the potential with explicit tensors; no code shared with A (module)
   equations_c.py       program C: appendix B of arXiv:2201.04152 with its signs; no code shared with A or B (module)
@@ -19,12 +41,13 @@ Files
   check_points_c.py    the printed numbers in program C, all signs of the sources, and Newton iteration with 60 digits
   validate_c.py        program C on all 54 solutions printed in arXiv:2201.04152; needs the text of that paper (not included)
   potential_check.py   program D: the potential, its gradient in all directions, the Bianchi identities, and a control
-  second_variation.py  floating point: mass matrix at the two points (the tachyons)
+  second_variation.py  floating point: mass matrix at the O5/O7, O6/O6 and O4/D6 points (the tachyons), with all off-diagonal metric moduli that
+                       the projections allow; versions 1.0 to 1.2 of this program left some of them out, which does not change the smallest eigenvalues
   lattice_check.py     the pentagon group, the surface of genus 5, the involutions, the frame of the O5/O7 point
   check_nogo.py        exact identities for the theorems on s55 and m46, including the T-duality step
-  check_m4.py          exact identities for the proposition on O4-planes with D6-branes
-  random_search.py     floating point: the random searches of the section on open classes
- Section "Flux quantisation and size" (version 1.1):
+  check_m4.py          exact identities for Proposition 7 (O4-planes with D6-branes)
+  random_search.py     floating point: the random searches of version 1.2; they missed the solutions with O4/D6, O5/D5 and O5/D7
+ Section "Flux quantisation and size" (O5/O7 and O6/O6):
   quant_o5o7.py        O5/O7: constants and bounds in interval arithmetic, cone-point signatures, the examples
   quant_identities.py  exact arithmetic: invariant cohomology, H=dB, the Page forms, the Killing form; interval numbers for O6/O6 at v=1.029
   quant_family.py      O6/O6, floating point: the family followed to both ends, the bounds, the list of integers for surface groups
@@ -32,6 +55,25 @@ Files
   quant_check_o6o6.py  second program for O6/O6, written separately: own equations, own continuation, the 19 solutions
 
 Commands and expected last lines
+  python3 torus_hand_check.py           RESULT equations 24 unknowns 24 largest difference 6.5e-11 below 1e-9: True
+  python3 torus_printed_system.py       RESULT same span as programs A and B: True | certified zero of the 24 printed equations: True | ...: True
+  python3 torus_coframe.py              RESULT all defects below 1e-12: True
+  python3 torus_cert.py A               RESULT O4/D6, program A certified zero: True | t4>0: True | D6 charge negative: True
+  python3 torus_cert.py B               RESULT O4/D6, program B certified zero: True | t4>0: True | D6 charge negative: True
+  python3 torus_dual.py A               RESULT program A, both dual systems equivalent to the O4/D6 system: True
+  python3 torus_dual.py B               RESULT program B, both dual systems equivalent to the O4/D6 system: True
+  python3 torus_points_cd.py            RESULT program C, largest residual over the three solutions below 1e-11: True
+  python3 torus_second_validate.py      RESULT both published solutions reproduced, residuals below 1e-40 after Newton iteration: True
+  python3 torus_second_points.py        RESULT all residuals of (a), (b), (c) below 1e-60 after Newton iteration: True
+  python3 torus_second_cert.py          RESULT rank 25 syzygies 1 | certified zero, t4>0>t6, with either Einstein component removed: True
+  python3 torus_second_geometry.py      RESULT all defects below 1e-12: True
+  python3 torus_second_table.py         RESULT entries 24 largest deviation from the 60-digit point 4.6e-13 residual of the printed table 6.5e-11
+  python3 torus_potential.py            RESULT V=1 and gradient below 1e-5 at the solution: True; control shows a gradient above 0.01: True
+  python3 torus_tachyon_cert.py         RESULT an eigenvalue of the mass matrix below -3.36 V at the three solutions: True
+  python3 torus_coupling.py             RESULT constants as printed: True; 1500 lattices, density formula right on all: True, bound never violated: True
+  python3 torus_family.py               RESULT points 733 | smallest mass^2/V below -2.7 on all: True | ... | dimension 2: True     (the count can depend on the machine)
+  IT=4000 python3 torus_search_minima.py m4- 60 5    counts depend on the machine; the run quoted in the paper is logs/torus_search_minima_seed5.log
+  python3 torus_search_restricted.py 40 1            counts depend on the machine; the run quoted in the paper is logs/torus_search_restricted_seed1.log
   python3 hand_check.py                 RESULT largest difference 6.8e-09
   python3 cert.py m57                   RESULT m57 certified zero: True, both O-plane charges positive in the box: True
   python3 cert.py s66                   RESULT s66 certified zero: True, both O-plane charges positive in the box: True
@@ -39,7 +81,7 @@ Commands and expected last lines
   python3 check_points_c.py             RESULT s66 largest residual of all equations below 1e-55: True     (the same line for m57 above it)
   python3 validate_c.py paper.txt       RESULT solutions 54 with rel residual > 5e-5: []
   python3 potential_check.py            RESULT done; the control (one number changed by 1%) must show a gradient above 0.01
-  python3 second_variation.py m57 s66   RESULT done     (smallest mass^2/V: -3.833 for m57, -3.772 for s66)
+  python3 second_variation.py m57 s66 m4   RESULT done     (smallest mass^2/V: -3.833 for m57, -3.772 for s66, -4.067 for m4 by finite differences)
   python3 lattice_check.py              RESULT all true: True
   python3 check_nogo.py A               RESULT program A ok 27 bad 0
   python3 check_nogo.py B               RESULT program B ok 27 bad 0
@@ -54,4 +96,4 @@ Commands and expected last lines
   python3 quant_check_o6o6.py           RESULT tuples 15 solutions 19 min g_s 28.543
 
 What the programs do not do: the case distinctions, the parity arguments and the inequalities of the no-go proofs, the group theory of
-the lattice section, and the proofs of Propositions 7 to 9 are done by hand in the paper.
+the lattice sections, and the proofs of Propositions 8 to 10, Lemma 12 and Proposition 13 are done by hand in the paper.

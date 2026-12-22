@@ -1,4 +1,4 @@
-"""Flux quantisation, O6/O6 (floating point): arclength continuation of the family of Theorem 2 from the certified point to both ends, the closed forms of the
+"""Flux quantisation, O6/O6 (floating point): arclength continuation of the family of Theorem 3 from the certified point to both ends, the closed forms of the
 section on flux quantisation along it, the bounds, and the integer list for surface groups. Units 2 pi l_s = 1; chi = |orbifold Euler number|;
 q = net charge of each set on the cover (O6 = 4), n0 = F_0, N6 = Page number for a left-invariant B."""
 import sys; sys.path.insert(0,'.')

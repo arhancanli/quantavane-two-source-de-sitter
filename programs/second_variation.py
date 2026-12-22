@@ -1,10 +1,18 @@
-"""Second variation of the 4d potential at the certified points (floating point).
-Fields: O-even metric, 4d dilaton, B, C allowed by the projections; Mp=1, V=Lam.  eta = min eigenvalue of K^-1 V''/V."""
+"""Second variation of the 4d potential at the certified points (floating point): m57 = O5/O7, s66 = O6/O6, m4 = O4/D6 (Section 3 of the paper).
+Fields: O-even metric (all off-diagonal moduli that the projections allow), 4d dilaton, B, C allowed by the projections; Mp=1, V=Lam.
+eta = min eigenvalue of K^-1 V''/V.  usage: second_variation.py m57 s66 m4"""
 import sys,numpy as np
 from itertools import combinations
 from classes import *
 from points import M57,S66
 def comps(cl):
+    if cl=='m4':
+        P={l.split('=')[0].strip():float(l.split('=')[1]) for l in open('torus_point60.txt')}; nu,c,k,q,w=(P[a] for a in('nu','c','k','q','w'))
+        S={'f_415':P['al'],'f_145':nu,'f_245':c,'H_136':-c*k,'H_236':nu*k,'F2_13':-c*q,'F2_23':nu*q,'F4_1345':nu*w,'F4_2345':c*w,'t0':P['t4'],'t1':-P['T']}
+        for a,v in P.items():
+            if a[0]=='H': S['H_'+a[1:]]=v
+            if a[0]=='F': S['F%d_'%(len(a)-1)+a[1:]]=v
+        return S
     x=M57 if cl=='m57' else S66
     if cl=='m57':
         P,Q,R,b,k,phi,h1,h2,a,c,T5,T7=map(float,x)
@@ -26,8 +34,7 @@ def run(cl):
     t=[x['t0'],x['t1']]; A=EA.Alg(6,f); fa=np.zeros((6,6,6))
     for (a,b,c),v in A.F.items(): fa[a-1,b-1,c-1]=v
     r=range(1,7); IIA=0 in Fs
-    met=[(i,j) for i in r for j in range(i,7) if ok('f',(i,i,j),0,ops) or i==j]
-    met=[(i,j) for i,j in met if all((i in D)==(j in D) for _,D in ops)]
+    met=[(i,j) for i in r for j in range(i,7) if all((i in D)==(j in D) for _,D in ops)]      # e_i, e_j of the same parity under every projection
     def okB(k): return all(par(k,D)==-1 for _,D in ops)
     Bs=[k for k in combinations(r,2) if okB(k)]
     Cs=[k for q in ((1,3,5) if IIA else (0,2,4)) for k in combinations(r,q) if all(ok('F',k,q+1,ops[:1]) if 0 else par(k,D)==(-1)**((9-p+(8-p-(q+1))//2)%2) for p,D in ops)]

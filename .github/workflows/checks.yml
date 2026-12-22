@@ -8,13 +8,31 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - {cmd: 'torus_hand_check.py', last: 'below 1e-9: True'}
+          - {cmd: 'torus_printed_system.py', last: 'A and B: True | certified zero of the 24 printed equations: True | t4>0>t6, c and nu not zero in the box: True'}
+          - {cmd: 'torus_coframe.py', last: 'below 1e-12: True'}
+          - {cmd: 'torus_cert.py A', last: 'certified zero: True | t4>0: True | D6 charge negative: True'}
+          - {cmd: 'torus_cert.py B', last: 'certified zero: True | t4>0: True | D6 charge negative: True'}
+          - {cmd: 'torus_dual.py A', last: 'O4/D6 system: True'}
+          - {cmd: 'torus_dual.py B', last: 'O4/D6 system: True'}
+          - {cmd: 'torus_points_cd.py', last: 'below 1e-11: True'}
+          - {cmd: 'torus_second_validate.py', last: 'after Newton iteration: True'}
+          - {cmd: 'torus_second_points.py', last: 'after Newton iteration: True'}
+          - {cmd: 'torus_second_cert.py', last: 'component removed: True'}
+          - {cmd: 'torus_second_geometry.py', last: 'below 1e-12: True'}
+          - {cmd: 'torus_second_table.py', last: 'entries 24 largest deviation from the 60-digit point 4.6e-13'}
+          - {cmd: 'torus_potential.py', last: 'at the solution: True; control shows a gradient above 0.01: True'}
+          - {cmd: 'torus_search_restricted.py 40 1', last: 'RESULT starts'}
+          - {cmd: 'torus_tachyon_cert.py', last: 'at the three solutions: True'}
+          - {cmd: 'torus_coupling.py', last: 'density formula right on all: True, bound never violated: True'}
+          - {cmd: 'torus_family.py', last: 'smallest mass^2/V below -2.7 on all: True | first surface t4 >= 366.70, |t6| >= 25.23, kappa > 7.36: True | second surface t4 >= 887.6, kappa > 2.52: True | dimension 2: True'}
           - {cmd: 'hand_check.py', last: 'RESULT largest difference'}
           - {cmd: 'cert.py m57', last: 'certified zero: True, both'}
           - {cmd: 'cert.py s66', last: 'certified zero: True, both'}
           - {cmd: 'cert_c.py', last: 'certified zero: True'}
           - {cmd: 'check_points_c.py', last: 'below 1e-55: True'}
           - {cmd: 'potential_check.py', last: 'RESULT done'}
-          - {cmd: 'second_variation.py m57 s66', last: 'RESULT done'}
+          - {cmd: 'second_variation.py m57 s66 m4', last: 'RESULT done'}
           - {cmd: 'lattice_check.py', last: 'all true: True'}
           - {cmd: 'check_nogo.py A', last: 'bad 0'}
           - {cmd: 'check_nogo.py B', last: 'bad 0'}
