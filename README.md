@@ -1,6 +1,6 @@
 # De Sitter solutions of the smeared type II equations with two intersecting sets of O-planes
 
-**Arhan Canli** (Quantavane). Preprint, December 2026, version 1.1: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, December 2026, version 1.2: [`paper/main.pdf`](paper/main.pdf). The counterexample is proved in Lean 4. Not peer reviewed.
 
 Can string theory give a universe that expands in an accelerated way already at the classical level? Andriot, Horer and Marconnet conjectured
 ([arXiv 2201.04152](https://arxiv.org/abs/2201.04152), Conjecture 4) that this never happens with only two intersecting families of orientifold planes and D-branes.
@@ -26,6 +26,11 @@ With such quotients admitted, the conjecture is false as a statement about the s
 
 **What was known.** De Sitter points on so(2,2) with four intersecting O6 directions were found numerically by Danielsson et al. ([1103.4858](https://arxiv.org/abs/1103.4858)). New for O6/O6, to our knowledge: the charges of two of the four directions vanish, with an existence proof and a compact quotient. For O5/O7 we found no earlier example.
 The search is described in the paper. If you know an earlier source, please open an issue and it will be credited.
+
+## The counterexample is checked by Lean
+`QGdSEx.exists_deSitter_O5_O7` in `lean/QGdSExMain.lean` proves in Lean 4 with Mathlib, with nothing assumed and only the three standard axioms: the smeared equations in four dimensions have a solution with cosmological constant 1 whose sources are exactly two sets, O5-planes along 12 and O7-planes along 2456, both with positive charge.
+[The workflow "Lean proof"](https://github.com/arhancanli/quantavane-two-source-de-sitter/actions/workflows/lean.yml) builds it from the sources on a GitHub machine and replays it through Lean's kernel. What Lean cannot check is whether the definitions say what they should: see `Config`, `Core` and `IsSolution` in
+`lean/QGdSDef.lean`. They are the ones used for the no-go theorems in [quantavane-classical-de-sitter](https://github.com/arhancanli/quantavane-classical-de-sitter). Not in Lean: the compact quotient, the O6/O6 family, the two no-go theorems and Section 9.
 
 ## Check it
 Python 3; `pip install numpy mpmath python-flint`.

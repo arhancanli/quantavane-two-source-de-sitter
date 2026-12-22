@@ -11,12 +11,12 @@
 \newcommand{\Ad}{\mathrm{Ad}}\newcommand{\hyp}{\mathbb H}\newcommand{\US}{T^1\!S}
 \title{\bf De Sitter solutions of the smeared type II equations\\ with two intersecting sets of orientifold planes}
 \author{Arhan Canli\\ Quantavane\\ \texttt{arhan@quantavane.com}}
-\date{Preprint, December 2026. Version 1.1, 23 December 2026}
+\date{Preprint, version 1.2, 23 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 Andriot, Horer and Marconnet conjectured that type II supergravity has no classical de Sitter solution in four dimensions with only two intersecting sets of orientifold planes and D-branes. We study the equations of the ansatz in which this was stated: compact quotients of six-dimensional Lie groups, constant fluxes and dilaton, smeared sources.
-They have solutions with positive cosmological constant and exactly two source sets, both with positive O-plane charge: a point with O5-planes along $12$ and O7-planes along $2456$, and a one-parameter family with O6-planes along $123$ and $145$. The proof is computer-assisted; the first point solves a short system that can be checked with a calculator.
+They have solutions with positive cosmological constant and exactly two source sets, both with positive O-plane charge: a point with O5-planes along $12$ and O7-planes along $2456$, and a one-parameter family with O6-planes along $123$ and $145$. The proof is computer-assisted; the first point solves a short system that can be checked with a calculator, and its existence is proved in Lean~4.
 The Lie algebra is $\slr\oplus\slr$. Recent papers on this ansatz say that $\slr$ gives no compact manifold. This needs a correction: SL$(2,\mathbb R)$ has cocompact lattices (Borel), and we give an explicit one that both orientifold involutions preserve. With such quotients admitted, the conjecture is false as a statement about the smeared equations.
 For two sets of O5-planes, and for O4- with O6-planes, we prove that there is no de Sitter solution. Five classes with one set of O-planes and one set of D-branes stay open.
 \emph{Limits.} Both solutions are unstable. With quantised fluxes and the actual O-planes we find no classical regime: for O5/O7 the string coupling is at least $0.57$ on products of surface groups and at least $0.08$ on every lattice, and $g_s\le0.1$ forces $\Lambda^{-1/2}\le4.21\,l_s$; for O6/O6 on $\Gamma_0\times\Gamma_0$ we get $\Lambda^{-1/2}\le3.35\,g_sl_s$ at the certified point, and for surface groups the smeared charge is not cohomologous to that of the O6-planes. Irreducible lattices are not covered for O6/O6.
@@ -323,6 +323,12 @@ This differs from solutions on group manifolds where all leaves close, such as t
 \paragraph{The conjecture and T-duality.} The argument for Conjecture 4 in \cite{chart} was that all classes with two sets are related by T-duality to one with a no-go theorem. As the authors note, T-duality of the source configuration does not map every solution to a geometric one. The results above show that this matters: within one chain, $s_{77}$, $s_{55}$ and $m_{46}$ have no de Sitter solution, and $s_{66}$ and $m_{57}$ do.
 The four-dimensional $\mathcal N=2$ gauged supergravities behind the two solutions have not been written down.
 
+\section{Formal proof of the counterexample}\label{lean}
+That the equations of Section \ref{setting} have a solution with $\La=1$ whose sources are exactly the two sets of Theorem \ref{m57}, both with O-planes and positive charge, is formalised and proved in Lean~4 (version 4.35.0) with the library Mathlib. Nothing is assumed, and the proof uses only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The statement is \texttt{QGdSEx.exists\_deSitter\_O5\_O7}.
+The definitions contain the antisymmetry and Jacobi identities, unimodularity, the O-plane projections, the dilaton and all Einstein equations, $dH=0$, all RR Bianchi identities, and the flux equations for all left-invariant variations. They are the same definitions with which the no-go theorems for one set of O4-planes and for $d\ge6$ are proved in \cite{one}.
+The existence step differs from Section \ref{point}: a general lemma of Newton type for systems of quadratic equations with integer coefficients reduces it to finitely many integer inequalities, which Lean's kernel evaluates. It gives a zero within $10^{-3}$ of nine of the printed numbers (\texttt{QGdSEx.exists\_point}); uniqueness is not formalised.
+Not in Lean: the compact quotient of Section \ref{lat}, Theorems \ref{s66} to \ref{m46}, and Section \ref{quant}. The files, and a public log of a build from the sources with a replay through Lean's kernel, are in the repository of this paper.
+
 \section{Computer calculations}\label{comp}
 The equations were programmed four times. Program A uses the ten-dimensional equations and exterior algebra; program B the first variation of the potential with explicit tensors; both are those of \cite{one}. Program C was written from appendix B of \cite{chart} alone, with its signs, a Ricci tensor from the Levi-Civita connection, and all 21 internal Einstein components. It is satisfied by all 54 solutions printed in appendix C of \cite{chart} to their five digits.
 Inserted in program C, the numbers printed above leave residuals below $2\cdot10^{-8}$, and Newton iteration with all raw components free brings all residuals below $3\cdot10^{-59}$. Program D computes the four-dimensional potential and its gradient in all 83 (84) directions: 36 deformations of the frame, dilaton, 15 $B$ components and all RR potentials. It finds $V=\La$ and a gradient below $10^{-7}$, and a non-zero gradient when one number is changed by one per cent.
@@ -343,7 +349,7 @@ AI tools were used for assistance in all parts of this work: finding and writing
 \bibitem{tach} D.~Andriot, \emph{Tachyonic de Sitter solutions of 10d type II supergravities}, \href{https://arxiv.org/abs/2101.06251}{arXiv:2101.06251}.
 \bibitem{Bo} A.~Borel, \emph{Compact Clifford--Klein forms of symmetric spaces}, Topology 2 (1963) 111.
 \bibitem{conj} D.~Andriot, \emph{Open problems on classical de Sitter solutions}, Fortsch.\ Phys.\ 67 (2019) 1900026, \href{https://arxiv.org/abs/1902.10093}{arXiv:1902.10093}.
-\bibitem{one} A.~Canli, \emph{No-go theorems for classical de Sitter solutions on group manifolds: one set of O4-, O5- or O6-planes, and higher dimensions}, preprint, version 1.1 (2026), \url{https://github.com/arhancanli/quantavane-classical-de-sitter}.
+\bibitem{one} A.~Canli, \emph{No-go theorems for classical de Sitter solutions on group manifolds: one set of O4-, O5- or O6-planes, and higher dimensions}, preprint, version 1.3 (2026), \url{https://github.com/arhancanli/quantavane-classical-de-sitter}.
 \bibitem{int} D.~Andriot, \emph{On classical de Sitter and Minkowski solutions with intersecting branes}, JHEP 03 (2018) 054, \href{https://arxiv.org/abs/1710.08886}{arXiv:1710.08886}.
 \bibitem{hunt} U.~H.~Danielsson, S.~S.~Haque, P.~Koerber, G.~Shiu, T.~Van Riet and T.~Wrase, \emph{De Sitter hunting in a classical landscape}, Fortschr.\ Phys.\ 59 (2011) 897, \href{https://arxiv.org/abs/1103.4858}{arXiv:1103.4858}.
 \bibitem{univ} U.~H.~Danielsson, P.~Koerber and T.~Van Riet, \emph{Universal de Sitter solutions at tree-level}, JHEP 05 (2010) 090, \href{https://arxiv.org/abs/1003.3590}{arXiv:1003.3590}.
