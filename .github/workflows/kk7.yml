@@ -1,0 +1,41 @@
+name: kk7
+on: {push: {branches: [interval-tests-15g]}, workflow_dispatch: {}}
+defaults: {run: {shell: 'bash -eo pipefail {0}'}}
+jobs:
+  six:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: {fail-fast: false, matrix: {key: [G2, a, b, c, d, e, f]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy scipy
+      - run: python explore.py 4 ${{ matrix.key }} 2>&1 | tee out_explore_${{ matrix.key }}.txt
+      - run: python prepare.py 2>&1 | tee out_prepare_${{ matrix.key }}.txt
+      - run: python cert.py ${{ matrix.key }} auto --eig 2>&1 | tee out_cert_${{ matrix.key }}.txt
+      - run: python second_cert.py ${{ matrix.key }} auto 2>&1 | tee out_second_${{ matrix.key }}.txt
+        if: success() || failure()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "kk7-${{ matrix.key }}", path: "out_*.txt\n*.json\n*.npz"}
+  two:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy scipy
+      - run: python explore.py 1 G2 --test 2>&1 | tee out_explore_test.txt
+      - run: |
+          export OPENBLAS_NUM_THREADS=1
+          for s in 11 12 13 14; do (python search22.py $s 5400 > out_search_$s.txt 2>&1 || true) & done; wait; tail -n 5 out_search_*.txt
+      - run: python explore.py 4 g h 2>&1 | tee out_explore_two.txt
+      - run: python prepare.py 2>&1 | tee out_prepare_two.txt
+      - run: for k in g h; do python cert.py $k auto --eig 2>&1 | tee out_cert_$k.txt || true; done
+      - run: for k in g h; do python second_cert.py $k auto 2>&1 | tee out_second_$k.txt || true; done
+        if: success() || failure()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: kk7-two, path: "out_*.txt\n*.json\n*.npz\n*.npy"}
