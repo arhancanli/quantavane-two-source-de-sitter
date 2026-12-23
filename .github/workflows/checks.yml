@@ -1,0 +1,11 @@
+name: static black hole stability checks
+on: {push: {branches: [interval-tests-13]}}
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sh run_all.sh
