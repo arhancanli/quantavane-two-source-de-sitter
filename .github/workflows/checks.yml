@@ -1,0 +1,39 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# run_and_check.sh requires exactly one RESULT line in the whole output of a program, the line "RESULT ALL CHECKS PASSED",
+# and stops if the program ends with an error or if the word FAILED occurs.
+jobs:
+  programs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Theorem 2 from the printed potential
+        run: |
+          for seed in 1 2 3; do ./run_and_check.sh python3 check_identity.py $seed; done
+      - name: Theorem 2 as a polynomial identity
+        run: ./run_and_check.sh python3 check_symbolic.py
+      - name: Einstein gravity
+        run: ./run_and_check.sh python3 check_einstein.py
+      - name: Master equations in the full field equations
+        run: |
+          python3 -m pip install --quiet numpy
+          ./run_and_check.sh python3 check_field_equations.py
+      - name: Horizon and boundary metric
+        run: ./run_and_check.sh python3 check_boundary.py
+      - name: Thresholds and effective speeds
+        run: ./run_and_check.sh python3 check_thresholds.py
+      - name: Illustration in floating point
+        run: ./run_and_check.sh python3 check_modes.py
