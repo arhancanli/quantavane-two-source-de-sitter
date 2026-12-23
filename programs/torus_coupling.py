@@ -1,4 +1,4 @@
-"""Coupling of the O4/D6 solution.  (1) kappa = t4/(om |k| |a|) and the constants of Proposition 13 in ball arithmetic.
+"""Coupling of the O4/D6 solution.  (1) kappa = t4/(om |k| |a|) and the constants of Proposition 14 in ball arithmetic.
 (2) A test of the counting on random lattices L of R^5 = <a,e4> + <e2,e3,e6> that are preserved by the O4 involution and by the rotation by theta:
 the fixed circles are counted with integer matrices (torsion of the cokernel), and the density formula 16/covol(L_-) and the bound are compared with it."""
 import sys,numpy as np

@@ -1,4 +1,4 @@
-"""Section 3, 'A second member of the family': the sparse O4/D6 solution with 22 numbers and 22 equations, the one whose existence is proved in Lean (../lean/QGdSToMain.lean).
+"""Section 4, 'A second member of the family': the sparse O4/D6 solution with 22 numbers and 22 equations, the one whose existence is proved in Lean (../lean/QGdSToMain.lean).
 Frame: O4-planes along e4, D6-branes along e1 e2 e3.  Lam=1.  Brackets [e1,e5]=a1 e4, [e3,e5]=a2 e4, [e5,e6]=a3 e4, [e4,e5]=n1 e1+n2 e2;
 H=h1 e125+h2 e135+h3 e136+h4 e236+h5 e256; F2=p1 e15+p2 e16+p3 e25+p4 e26+p5 e35+p6 e36; F4=g1 e1234+g2 e1245+g3 e1246+g4 e2346.
 1. the 22 printed equations in plain arithmetic, with the five printed decimals and with twelve; 2. exact, over Q: they span the same space as all residuals of program A, of program B,
@@ -66,7 +66,7 @@ if __name__=='__main__':
     z={u:float(x) for u,x in q.items()}; ad=np.zeros((6,6)); ad[3,0]=z['a1']; ad[3,2]=z['a2']; ad[3,5]=-z['a3']; ad[0,3]=z['n1']; ad[1,3]=z['n2']; R5=np.delete(np.delete(ad,4,0),4,1); om2=-z['a1']*z['n1']; ker=5-np.linalg.matrix_rank(R5)
     alg=ker==3 and np.abs(R5@R5@R5+om2*R5).max()<1e-9 and om2>0; al=np.sqrt(z['a1']**2+z['a2']**2+z['a3']**2); C2=z['h3']**2+z['h4']**2; ka=z['t4']/np.sqrt(om2*C2)
     print('ad(e5) on <e1,e2,e3,e4,e6>: kernel of dimension %d, ad^3=-omega^2 ad with omega %.6f: %s (algebra e(2)+R^3)'%(ker,np.sqrt(om2),alg)); print('invariants: |C|^2/t4 %.4f (below 0.066: first surface), kappa %.4f, sine of the tilt %.4f'%(C2/z['t4'],ka,z['a3']/al))
-    # potential under e^a -> exp(y_a) e^a and a shift d of the four-dimensional dilaton, as in the proof of Proposition 11; one row (c, coefficient of d, coefficients of y) for each exponential
+    # potential under e^a -> exp(y_a) e^a and a shift d of the four-dimensional dilaton, as in the proof of Proposition 12; one row (c, coefficient of d, coefficients of y) for each exponential
     rows=[]; vec=lambda **k: np.array([k.get('y%d'%i,0) for i in range(1,7)],float)
     for (a,b_,c_),x in f.items(): y=np.zeros(6); y[a-1]+=2; y[b_-1]-=2; y[c_-1]-=2; rows.append((.25*float(x)**2,2,y))
     rows.append((.5*z['a1']*z['n1'],2,vec(y5=-2)))

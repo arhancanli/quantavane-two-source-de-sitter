@@ -1,5 +1,5 @@
-"""Section 13, the example with integers on the six-torus: second program, no code shared with torus_dual_frame_integers.py.  Reads torus_dual_frame_solution.txt (17 digits).
-(1) all field equations of Section 2 with its own exterior algebra and Ricci tensor; (2) the periods by quadrature in the coordinates (y1,y2,y3,y4,x,y6) with the coframe of Section 3;
+"""Section 14, the example with integers on the six-torus: second program, no code shared with torus_dual_frame_integers.py.  Reads torus_dual_frame_solution.txt (17 digits).
+(1) all field equations of Section 2 with its own exterior algebra and Ricci tensor; (2) the periods by quadrature in the coordinates (y1,y2,y3,y4,x,y6) with the coframe of Section 4;
 (3) the numbers of O4-planes and D6-branes from volumes; (4) T-duality along w by the Buscher rules on the 6x6 metric, S-duality, shortest loops; (5) the flux at the O-planes in the final frame.
 Names in the data file: W_abc = F4_{4abc}; m=sqrt(-t6), and (m1,m2,m6) is the direction in <e1,e2,e6> transverse to the D6-branes; k_ij = component of k_i along e_j; ka = shift of the x-circle; b = -(period of B on P).
 Units 2 pi l_s = 1."""

@@ -1,14 +1,48 @@
 # De Sitter solutions of the smeared type II equations with two intersecting source sets
 
-**Arhan Canli** (Quantavane). Preprint, December 2026, version 2.3: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, December 2026, version 3.0: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 Can string theory give a universe that expands in an accelerated way already at the classical level? Andriot, Horer and Marconnet conjectured
 ([arXiv 2201.04152](https://arxiv.org/abs/2201.04152), Conjecture 4) that this never happens with only two intersecting families of orientifold planes and D-branes.
 
-**Result.** The ten-dimensional type II supergravity equations with smeared sources, as in arXiv:2201.04152, have de Sitter solutions on compact six-dimensional solvmanifolds whose only sources are one set of O-planes and one set of D-branes:
-O4/D6 (on a quotient diffeomorphic to T^6), O5/D5 and O5/D7. Existence is proved with interval arithmetic and, at other points with the same sources, in Lean 4. This contradicts Conjecture 4 of that paper within its own ansatz. The solutions are unstable, and they are not controlled string backgrounds (see below).
+**Result.** The ten-dimensional type II supergravity equations with smeared sources, as in arXiv:2201.04152, have de Sitter solutions on compact six-dimensional quotients of Lie groups whose only sources are one set of O-planes and one set of D-branes.
+There are four cases: O6/D6 (new in version 3.0), O4/D6 (on a quotient diffeomorphic to T^6), O5/D5 and O5/D7. Existence is proved with interval arithmetic and in Lean 4; for O4/D6, O5/D5 and O5/D7 the points in Lean are others with the same sources. This contradicts Conjecture 4 of that paper within its own ansatz. The solutions are unstable, and they are not controlled string backgrounds (see below).
 
-**The first example.** The space is diffeomorphic to a six-torus, with a metric that is not flat and coordinates (y1, y2, y3, y4, x, y6). With al = 16.806, nu = -2.779, c = 4.396, om = sqrt(-al nu) and th = om x the metric is the sum of the squares of
+**The easiest one to state: O6-planes and D6-branes.** Massive type IIA with F4 = F6 = 0. The cosmological constant is 1. The ten numbers are
+
+```
+r  = -1/2 (exact)       s  =  0.030074021755    A  =  7.337093610798    C = 3.006427081480
+F0 =  6.750789511017    p1 =  3.073823905144    p3 =  3.048757138648
+h  = -4.838245791621    k  = -4.020099753372    m  =  0.040832920925
+```
+
+The brackets of the Lie algebra sl(2,R) + sl(2,R), in an orthonormal frame, are
+
+```
+[e5,e6] = A e1      [e6,e4] = A e2      [e4,e5] = C e3
+[e1,e6] = r A e5    [e6,e2] = r A e4    [e2,e1] = r C e3    [e5,e1] = [e2,e4] = s C e6
+[e4,e3] = s A e5    [e3,e5] = s A e4    [e3,e2] = s A e1    [e1,e3] = s A e2
+```
+
+and the fluxes are F0, F2 = -p1 (e14 + e25) - p3 e36, H = h e456 + k e126 + m (e234 - e135). With
+
+```
+t = 2 A p1 + C p3 - F0 h = 86.933712        T = 2 r A p1 - r C p3 - F0 k = 9.168847
+```
+
+all equations are the nine lines
+
+```
+t - T = 4 + F0^2 + 2 p1^2 + p3^2            h^2 + k^2 + 2 m^2 = F0^2 - 6
+C^2 (1+r^2) = 2 + 2 m^2 + p3^2              A^2 (1+r)^2 = s^2 C^2 + 4 + m^2 + p1^2
+s^2 C^2 + 2 s A C (1-r) + m^2 = 2           4 s A C (1+r) + (2 A^2 + C^2)(1-r^2) = k^2 - h^2 + t + T
+A (h + r k) = -F0 p1                        C (h - r k) + 2 s C m = -F0 p3                m F0 = s C p3
+```
+
+The sources are O6-planes along e1, e2, e3 with tension parameter t > 0 and D6-branes along e3, e4, e5 with tension parameter -T < 0. The RR charge of the D6-branes has the same sign in homology as that of the O6-plane; the flux F0 H cancels both. The compact space is the product of two unit tangent bundles of a surface of genus 5. The O6 involution exchanges the two factors, and there is exactly one O6-plane.
+`programs/hand6.py` checks the nine lines with plain arithmetic. There is one such solution for every r between -0.999 and -0.001, continuous in r (proved in ball arithmetic). All details are in Section 3 of the paper. The solution with r = -1/2 is proved to exist in Lean 4, with its Lie algebra.
+
+**On a six-torus: O4-planes and D6-branes.** This solution needs no lattice in a semisimple group. The space is diffeomorphic to a six-torus, with a metric that is not flat and coordinates (y1, y2, y3, y4, x, y6). With al = 16.806, nu = -2.779, c = 4.396, om = sqrt(-al nu) and th = om x the metric is the sum of the squares of
 
 ```
 e1 = cos(th) dy1 + (nu/om) sin(th) dy4      e2 = dy2 + (c/nu)(e1 - dy1)      e3 = dy3
@@ -17,42 +51,46 @@ e4 = (al/om) sin(th) dy1 + cos(th) dy4      e5 = dx                          e6 
 
 The y_i have any periods, x has period 2 pi/om.
 
-The sources are O4-planes along e4 and D6-branes along e1, e2, e3. The solution consists of 24 numbers that solve 24 equations. Section 3 of the paper prints all of them, and a calculator is enough to check them. T-duality gives the solutions with O5/D5 and O5/D7.
+The sources are O4-planes along e4 and D6-branes along e1, e2, e3. The solution consists of 24 numbers that solve 24 equations. Section 4 of the paper prints all of them, and a calculator is enough to check them. T-duality gives the solutions with O5/D5 and O5/D7.
 
-**The easiest one to check.** A second member of the same family consists of 22 numbers that solve 22 quadratic equations, with nothing left over. They are printed at the end of Section 3 (t4 = 379.892, t6 = -29.375), and this is the O4/D6 solution that is proved to exist in Lean 4.
+**A sparser one.** A second member of the same family consists of 22 numbers that solve 22 quadratic equations, with nothing left over. They are printed at the end of Section 4 (t4 = 379.892, t6 = -29.375), and this is the O4/D6 solution that is proved to exist in Lean 4.
 
 **Two sets of O-planes.** There are also solutions with O5-planes along 12 and O7-planes along 2456 (proved to exist in Lean 4), and a one-parameter family with O6-planes along 123 and 145. They live on compact quotients of PSL(2,R) x PSL(2,R).
 Recent papers on this ansatz ([2204.05327](https://arxiv.org/abs/2204.05327), Table 1; [2603.25797](https://arxiv.org/abs/2603.25797), p. 100; [2101.06251](https://arxiv.org/abs/2101.06251), p. 23) say that sl(2,R) gives no compact manifold.
-This needs a correction: SL(2,R) has cocompact lattices (Borel 1963). The paper writes one down that both orientifold involutions preserve. The torus solution does not need any of this.
+This needs a correction: SL(2,R) has cocompact lattices (Borel 1963). The paper writes one down that the orientifold involutions preserve. The O6/D6 solution uses it too. The torus solution does not need any of this.
 
 **No solution.** For two sets of O5-planes, and for O4- with O6-planes, there is a proof that no de Sitter solution exists.
 
-**Open.** O6-planes with D6-branes, and O6-planes with D4-branes.
+**Open.** O6-planes with D4-branes. This is the only class with two sets that stays open.
 
-**Correction.** Versions 1.0 to 1.2 said that all five classes with one set of O-planes and one set of D-branes stay open, and reported a random search that found nothing in them. Three of them do have solutions, the ones above. The search had missed them:
-for O4/D6 nearly all starts end in minima with ad(e4) = 0, where no solution can be. Section 10 of the paper has the details. The theorems of the earlier versions are not affected.
+**Correction.** Versions 1.0 to 1.2 said that all five classes with one set of O-planes and one set of D-branes stay open, and reported a random search that found nothing in them. Versions 2.0 to 2.3 gave solutions for three of them and said that O6/D6 and O6/D4 stay open.
+O6/D6 has solutions too, the one above. So the search had missed four classes: for O4/D6 nearly all starts end in minima with ad(e4) = 0, where no solution can be; for O6/D6 we did not analyse the minima. Section 11 of the paper has the details. The theorems of the earlier versions are not affected.
+In version 3.0 the numbers of the sections from 3 on and of the propositions from 6 on are larger by one than in version 2.3.
 
 **What this is not.** This is a statement about the smeared supergravity equations, not a controlled string vacuum.
 
-- O4/D6, O5/D5, O5/D7: all three are unstable, with a mass eigenvalue below -3.36 V (M_p = 1, proved in ball arithmetic; for the second O4/D6 member the instability is numerical). The O4/D6 solutions that we found form two surfaces with two parameters each, and at all 733 sampled points on them the smallest eigenvalue is below -2.7 V (numerical). See Section 12.
+- O6/D6: the sources are smeared. The solution is unstable: a mass eigenvalue lies below -3.95 V at r = -1/2, and below -0.31 V on the whole curve (M_p = 1, proved in ball arithmetic). Flux quantisation, the charge t against the number of O6-planes, the string coupling and the size are not checked. Almost no leaf of the D6-branes is closed; one closed leaf is given in the paper.
+- O4/D6, O5/D5, O5/D7: all three are unstable, with a mass eigenvalue below -3.36 V (M_p = 1, proved in ball arithmetic; for the second O4/D6 member the instability is numerical). The O4/D6 solutions that we found form two surfaces with two parameters each, and at all 733 sampled points on them the smallest eigenvalue is below -2.7 V (numerical). See Section 13.
 - O4/D6, coupling and size: on every compact quotient with the O4 involution, quantisation of H gives g_s >= 0.555 l/(2 pi l_s) for the length l of a closed curve (proved at the first point). So small string coupling and large size exclude each other in the type IIA frame. The same holds for O5/D5 and O5/D7 on the T-dual quotients in their own frames.
-- O4/D6 in other duality frames (Section 13): on the torus, T-duality and S-duality lead to a type IIB frame in which small coupling, large radii and integers for the fluxes go together. The example has n_1 = 20, coupling between 0.0190 and 0.0298, every closed loop longer than 9.3 (2 pi l_s) (numerical, two programs).
+- O4/D6 in other duality frames (Section 14): on the torus, T-duality and S-duality lead to a type IIB frame in which small coupling, large radii and integers for the fluxes go together. The example has n_1 = 20, coupling between 0.0190 and 0.0298, every closed loop longer than 9.3 (2 pi l_s) (numerical, two programs).
   But the smearing fails there: no solution with localised O4-planes on this torus has a metric, a dilaton and an F_4 that are all close to the smeared ones near the planes, whatever the integers are (proved). This is about the ten-dimensional fields, not about four-dimensional quantities. So control is not shown in any frame, and the solution is unstable in every frame.
   Open: a solution with localised O-planes in the S-dual frame, an interval proof of the integers, and integers for the quotients with angle pi.
 - O4/D6, O5/D5, O5/D7: string corrections, K-theory and twisted sectors are not checked, and RR fluxes are quantised in the example above only. The D-branes would have to sit on special leaves; in the torus solution these are the leaves at special values of x, and the total homology class of the D6 charge is zero.
-- O5/O7, O6/O6: both have a tachyon (numerical), and generic leaves of some source planes are not closed. With quantised fluxes and the actual O-planes, small string coupling and large size do not go together on the quotients we can treat (Section 11; l_s is the string length, Lambda the cosmological constant).
+- O5/O7, O6/O6: both have a tachyon (numerical), and generic leaves of some source planes are not closed. With quantised fluxes and the actual O-planes, small string coupling and large size do not go together on the quotients we can treat (Section 12; l_s is the string length, Lambda the cosmological constant).
   O5/O7: g_s >= 0.57 on products of surface groups and g_s >= 0.08 on every lattice, and g_s <= 0.1 forces Lambda^(-1/2) <= 4.21 l_s (proved).
   O6/O6 on Gamma_0 x Gamma_0: Lambda^(-1/2) <= 3.35 g_s l_s at the certified point (proved) and <= 4.30 g_s l_s along the family we followed (numerical). Irreducible lattices are open for O6/O6.
 
 **What was known.** Andriot, Goi, Minasian and Petrini ([1003.3774](https://arxiv.org/abs/1003.3774)) found a de Sitter solution with two sets of O6-planes and D6-branes on another solvmanifold, with a more general source action. The authors argue that it also solves the equations of the standard source action; as we read it, its source terms are not those used here.
-De Sitter points on so(2,2) with four intersecting O6 directions were found numerically by Danielsson et al. ([1103.4858](https://arxiv.org/abs/1103.4858)). We found no earlier example of the solutions above. The search is described in the paper; the database of [2403.07065](https://arxiv.org/abs/2403.07065) was not opened.
+De Sitter points on so(2,2) with four intersecting O6 directions were found numerically by Danielsson et al. ([1103.4858](https://arxiv.org/abs/1103.4858)). Their model contains the algebra and all flux components of the O6/D6 solution; the paper prints no point and no charges on so(2,2). The four printed solutions of the class s_6666^+ in [2201.04152](https://arxiv.org/abs/2201.04152) have the same type of fields, on other algebras, with all four charges non-zero.
+New in the O6/D6 solution is that only two source sets are left, the existence proof, the curve and the compact quotient. We found no earlier example of the solutions above. The search is described in the paper; the database of [2403.07065](https://arxiv.org/abs/2403.07065) was not opened.
 If you know an earlier source, please open an issue and it will be credited.
 
 ## What is checked by Lean
-Six statements are proved in Lean 4 with Mathlib, with nothing assumed and only the three standard axioms. Four say that a solution with cosmological constant 1 exists whose sources are exactly the two sets; two say that no solution with positive cosmological constant exists.
+Seven statements are proved in Lean 4 with Mathlib, with nothing assumed and only the three standard axioms. Five say that a solution with cosmological constant 1 exists whose sources are exactly the two sets; two say that no solution with positive cosmological constant exists.
 
 | Sources | Result | Lean name |
 |---|---|---|
+| O6-planes along 123, D6-branes along 345 | exists | `QGdSs6.exists_deSitter_O6_D6`; with its Lie algebra: `QGdSs6.exists_deSitter_O6_D6_sl2` |
 | O4-planes along 4, D6-branes along 123 | exists | `QGdSTo.exists_deSitter_O4_D6` |
 | O5-planes along 34, D5-branes along 12 | exists | `QGdSTw.exists_deSitter_O5_D5` |
 | O5-planes along 46, D7-branes along 1236 | exists | `QGdSTw.exists_deSitter_O5_D7` |
@@ -60,15 +98,20 @@ Six statements are proved in Lean 4 with Mathlib, with nothing assumed and only 
 | O5-planes along 12 and along 34, charges of any sign | impossible | `QGdS.no_deSitter_O5_O5` |
 | O4-planes along 4, O6-planes along 123, charges of any sign | impossible | `QGdS.no_deSitter_O4_O6` |
 
-The Lean files count directions from 0. The first solution is the second member of the family in Section 3 of the paper; the O5/D5 and O5/D7 solutions in Lean are other points than the ones in Section 4 of the paper.
+The Lean files count directions from 0. The O6/D6 solution is the one printed above. The O4/D6 solution is the second member of the family in Section 4 of the paper; the O5/D5 and O5/D7 solutions in Lean are other points than the ones in Section 5 of the paper.
 
 [The workflow "Lean proof"](https://github.com/arhancanli/quantavane-two-source-de-sitter/actions/workflows/lean.yml) builds everything from the sources on a GitHub machine and replays it through Lean's kernel. What Lean cannot check is whether the definitions say what they should: see `Config`, `Core` and `IsSolution` in
-`lean/QGdSDef.lean`. They are the ones used for the no-go theorems in [quantavane-classical-de-sitter](https://github.com/arhancanli/quantavane-classical-de-sitter). Not in Lean: which Lie algebras these are, the compact quotients, uniqueness, the first O4/D6 point and its T-duals (interval arithmetic), the O6/O6 family, the list of possible pairs in Section 2, and Sections 9 to 13.
+`lean/QGdSDef.lean`. They are the ones used for the no-go theorems in [quantavane-classical-de-sitter](https://github.com/arhancanli/quantavane-classical-de-sitter). Not in Lean: the curve of O6/D6 solutions, which Lie algebras the other solutions have, the compact quotients, uniqueness, the first O4/D6 point and its T-duals (interval arithmetic), the O6/O6 family, the list of possible pairs in Section 2, and Sections 10 to 14.
 
 ## Check it
 Python 3; `pip install numpy mpmath python-flint`.
 ```sh
 cd programs
+python3 hand6.py                # O6/D6: the nine equations, plain arithmetic
+python3 cert6.py                # O6/D6: the nine equations are the whole system (exact), and the interval existence test
+python3 check6.py               # O6/D6: second program, written separately, standard library only
+python3 curvecert.py -999/1000 -1/1000 300   # O6/D6: the curve of solutions and its instability, ball arithmetic
+python3 tach.py                 # O6/D6: the bound for the tachyon at r = -1/2
 python3 torus_hand_check.py     # the 24 equations of the torus solution, plain arithmetic
 python3 torus_sparse_point.py   # the second member: 22 equations, compared exactly with the ones in the Lean file
 python3 torus_printed_system.py # the same equations: complete over the rationals, and the interval existence test
@@ -78,11 +121,11 @@ python3 torus_second_cert.py    # existence test with a second, separately writt
 python3 torus_potential.py      # the four-dimensional potential from scratch, its gradient, and a control
 python3 torus_tachyon_cert.py   # instability of the three solutions, ball arithmetic
 python3 torus_coupling.py       # the bound on the string coupling, and the count of the O4-planes on random lattices
-python3 torus_dual_frame_integers.py   # Section 13: the example with integers; second program: torus_dual_frame_check.py
-python3 torus_dual_frame_constants.py  # Section 13: the constants, ball arithmetic
-python3 torus_dual_frame_exclusion.py  # Section 13: the frames without parametric control; second program: torus_dual_frame_exclusion_check.py
+python3 torus_dual_frame_integers.py   # Section 14: the example with integers; second program: torus_dual_frame_check.py
+python3 torus_dual_frame_constants.py  # Section 14: the constants, ball arithmetic
+python3 torus_dual_frame_exclusion.py  # Section 14: the frames without parametric control; second program: torus_dual_frame_exclusion_check.py
 python3 torus_family.py         # the family of O4/D6 solutions and its smallest masses, floating point
-python3 second_variation.py m57 s66 m4   # mass matrices at the three kinds of points, floating point
+python3 second_variation.py m57 s66 m4 s6   # mass matrices at the four kinds of points, floating point
 python3 hand_check.py           # the twelve equations of the O5/O7 point, plain arithmetic
 python3 cert.py m57             # interval existence test for O5/O7; for O6/O6: cert.py s66
 python3 cert_c.py               # both again, with separately written equations

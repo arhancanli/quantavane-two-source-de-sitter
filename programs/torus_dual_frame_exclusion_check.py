@@ -1,7 +1,7 @@
-"""Section 13, Proposition 18: second program, no code shared with torus_dual_frame_exclusion.py.  Exact rational simplex method (Bland's rule), no floating point.
+"""Section 14, Proposition 19: second program, no code shared with torus_dual_frame_exclusion.py.  Exact rational simplex method (Bland's rule), no floating point.
 Unknown logarithms: l and y (the two circles of P, kept apart here), k (central circle used for the dualities), a,b (the other central lengths), n=log n_1>=0, s=log(g_s/(n_1 l))>=0.
-Question for each frame: is there a direction in which -log(coupling) and all log(lengths) are positive?  Constraints: n>=0, s>=0, k+a+b+l<=0 (Proposition 17), l=y (P is hexagonal or square).
-Also counted: the frames up to an exchange of the two circles of P; and a control without Proposition 17, which must leave feasible frames."""
+Question for each frame: is there a direction in which -log(coupling) and all log(lengths) are positive?  Constraints: n>=0, s>=0, k+a+b+l<=0 (Proposition 18), l=y (P is hexagonal or square).
+Also counted: the frames up to an exchange of the two circles of P; and a control without Proposition 18, which must leave feasible frames."""
 from fractions import Fraction as Q
 N=7; E=[[Q(int(i==j)) for j in range(N)] for i in range(N)]; l,y,k,a,b,n,s=E
 def simplex(A,rhs,c):                                              # max c.x, A x <= rhs, x>=0, rhs>=0
@@ -36,11 +36,11 @@ def swap(f): R=list(f[2]); R[0],R[1]=R[1],R[0]; return f[0],f[1],R
 O=orbit(); keys={repr(f) for _,f in O}; pairs=sum(repr(swap(f)) in keys for _,f in O); classes=len({min(repr(f),repr(swap(f))) for _,f in O})
 print('frames with the circles of P named: %d; the exchange of the two circles maps %d of them to frames of the list; classes: %d'%(len(O),pairs,classes))
 p17=[L((-1,k),(-1,a),(-1,b),(-1,l))]; eq=[L((1,l),(-1,y)),L((1,y),(-1,l))]; res=[]
-for title,weak in (('with Propositions 13 and 17',[n,s]+p17+eq),('control, Proposition 13 only',[n,s]+eq)):
+for title,weak in (('with Propositions 14 and 18',[n,s]+p17+eq),('control, Proposition 14 only',[n,s]+eq)):
     bad=[nm for nm,f in O if feasible([neg(f[1])]+f[2],weak)]; M={}
     for nm,f in O:
         if f[0]=='A':
             m=lift(f); key=repr(sorted(m)); 
             if key not in M: M[key]=(nm,feasible(m,weak))
     res.append((len(bad),sum(v for _,v in M.values()),len(M))); print(title,': ten-dimensional frames that allow control %d'%len(bad),bad,'; eleven-dimensional %d of %d'%(res[-1][1],len(M)),[q for q,v in M.values() if v])
-print('RESULT frames %d (%d classes) + %d; allowed: %d and %d; control without Proposition 17: %d and %d'%(len(O),classes,res[0][2],res[0][0],res[0][1],res[1][0],res[1][1]))
+print('RESULT frames %d (%d classes) + %d; allowed: %d and %d; control without Proposition 18: %d and %d'%(len(O),classes,res[0][2],res[0][0],res[0][1],res[1][0],res[1][1]))

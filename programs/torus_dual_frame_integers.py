@@ -1,6 +1,6 @@
-"""Section 13, example with integers on the six-torus.  Floating point.  Units 2 pi l_s = 1, lengths in M, lam = sqrt(Lam).
+"""Section 14, example with integers on the six-torus.  Floating point.  Units 2 pi l_s = 1, lengths in M, lam = sqrt(Lam).
 Start: torus_dual_frame_start.txt, five digits of the field components and of the lattice.  Newton iteration on the 18 integers INT and on all field equations at Lam=1:
-(1) the solution next to the point of Section 3 and its lattice; (2) T-duality along w (Buscher rules), S-duality, coupling and shortest closed loops for 97 values of x;
+(1) the solution next to the point of Section 4 and its lattice; (2) T-duality along w (Buscher rules), S-duality, coupling and shortest closed loops for 97 values of x;
 (3) the periods that are not on the list; (4) the flux of F4 through w x K next to actual O4-planes, against the smeared one.
 Forms are dictionaries, the Ricci tensor is computed from the Levi-Civita connection.  No code is shared with torus_dual_frame_check.py.
 Order of INT: n1 | h12 h13 h23 | m12 m13 m23 | phi1 phi2 | s12 s13 s23 | psi1 psi2 | Q | N1 N2 N3 (D6 class on k1,k2,k3)."""

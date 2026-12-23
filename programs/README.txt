@@ -1,13 +1,24 @@
 Programs for "De Sitter solutions of the smeared type II equations with two intersecting source sets"
 (group manifolds, constant fluxes, smeared sources)
-Arhan Canli, Quantavane, preprint, version 2.1, 23 December 2026
+Arhan Canli, Quantavane, preprint, version 3.0, 23 December 2026
 
 Needs Python 3 with numpy, mpmath and python-flint (tested with python-flint 0.9.0). Each command runs in seconds to about a minute and
 under 150 MB. Lam is the cosmological constant, R_{mu nu} = Lam g_{mu nu}; g_s is absorbed in the RR fluxes; t = g_s T10/(p+1).
 Class names are those of arXiv:2201.04152: m57 = O5 along 12 and O7 along 2456, s66 = O6 along 123 and O6 along 145,
-s55 = O5 along 12 and 34, m46 = O4 along 4 and O6 along 123, m4 = O4 along 4 and D6 along 123.
+s55 = O5 along 12 and 34, m46 = O4 along 4 and O6 along 123, m4 = O4 along 4 and D6 along 123, s6 = O6 along 123 and D6 along 145 (the paper and the programs for it use D6 along 345, the same up to
+the names of e1 and e3).
 
-Files for the solutions with O4/D6, O5/D5 and O5/D7 (Sections 3, 4, 12 and 13 of the paper; T = -t6)
+Files for the solution with O6/D6 (Section 3 of the paper; the D6 charge is -T, T > 0)
+  hand6.py             the nine equations and the Einstein equation in plain arithmetic, both sides, with the printed numbers; start here
+  point6.json          the ten numbers r, s, A, C, F0, p1, p3, h, k, m with 100 digits, r = -1/2 (data only)
+  cert6.py             the nine equations are the whole system (exact, compared with programs A and B, with a control), and the interval existence test
+  check6.py            second program, written separately, standard library only: all equations coded from the text at random rational points, its own
+                       existence test with exact fractions, and the frame in sl(2,R)+sl(2,R)
+  curvecert.py         Proposition 6: the curve of solutions and its tachyon, ball arithmetic; arguments r0 r1 and a bound for the number of boxes
+  tach.py              the potential in five fields: V=Lam and zero gradient (exact), and the bound for the tachyon at r = -1/2
+  second_variation.py s6   floating point: the full mass matrix, 35 fields
+
+Files for the solutions with O4/D6, O5/D5 and O5/D7 (Sections 4, 5, 13 and 14 of the paper; T = -t6)
   torus_point.txt, torus_point60.txt   the 24 numbers of the O4/D6 solution with 20 and with 60 digits
   torus_hand_check.py       the 24 printed equations in plain arithmetic, both sides, with the printed numbers
   torus_printed_system.py   the same equations: they are the whole system (exact, compared with programs A and B), and the interval existence test
@@ -24,18 +35,18 @@ Files for the solutions with O4/D6, O5/D5 and O5/D7 (Sections 3, 4, 12 and 13 of
   torus_second_geometry.py  the algebras, the period, the conditions on the D-branes
   torus_second_table.py     the table printed in paper/main.tex against the 60 digits
   torus_potential.py        the four-dimensional potential from scratch, its gradient in 84 directions, and a control; shares no code with the others
-  torus_tachyon_cert.py     Proposition 11: second derivative of the potential in one direction, in ball arithmetic, for the three solutions
-  torus_coupling.py         Proposition 13: kappa and the constants in ball arithmetic; the count of the O4-planes on 1500 random lattices
+  torus_tachyon_cert.py     Proposition 12: second derivative of the potential in one direction, in ball arithmetic, for the three solutions
+  torus_coupling.py         Proposition 14: kappa and the constants in ball arithmetic; the count of the O4-planes on 1500 random lattices
   torus_family.py           floating point: the two surfaces of O4/D6 solutions, their smallest t4, |t6|, kappa, and the smallest mass^2/V at sampled points
   torus_branch2.txt         a point on the second surface (starting point for torus_family.py)
-  torus_dual_frame_constants.py  Section 13: all constants in ball arithmetic, and the exponents of the rescaling in Proposition 14
-  torus_dual_frame_integers.py   Section 13, the example with n_1 = 20: Newton iteration from the 18 integers and five-digit data (torus_dual_frame_start.txt),
+  torus_dual_frame_constants.py  Section 14: all constants in ball arithmetic, and the exponents of the rescaling in Proposition 15
+  torus_dual_frame_integers.py   Section 14, the example with n_1 = 20: Newton iteration from the 18 integers and five-digit data (torus_dual_frame_start.txt),
                             T-duality and S-duality, coupling, shortest loops, the periods that are not on the list, the flux of actual O4-planes
   torus_dual_frame_check.py second program for the example, written separately; reads torus_dual_frame_solution.txt (17 digits)
-  torus_dual_frame_exclusion.py        Proposition 18: exact certificates for the 12 + 3 frames
-  torus_dual_frame_exclusion_check.py  second program for Proposition 18: rational simplex method, and a control without Proposition 17
+  torus_dual_frame_exclusion.py        Proposition 19: exact certificates for the 12 + 3 frames
+  torus_dual_frame_exclusion_check.py  second program for Proposition 19: rational simplex method, and a control without Proposition 18
   torus_search_minima.py    floating point: the search of version 1.2 for O4/D6, with a description of the minima where it stops
-  torus_search_restricted.py  floating point: the search with the structure of Proposition 7 put in; more than half of the starts converge
+  torus_search_restricted.py  floating point: the search with the structure of Proposition 8 put in; more than half of the starts converge
 
 Files for the other solutions and the theorems
   points.py            the O5/O7 and O6/O6 solutions as printed in the paper (data only)
@@ -49,12 +60,12 @@ Files for the other solutions and the theorems
   check_points_c.py    the printed numbers in program C, all signs of the sources, and Newton iteration with 60 digits
   validate_c.py        program C on all 54 solutions printed in arXiv:2201.04152; needs the text of that paper (not included)
   potential_check.py   program D: the potential, its gradient in all directions, the Bianchi identities, and a control
-  second_variation.py  floating point: mass matrix at the O5/O7, O6/O6 and O4/D6 points (the tachyons), with all off-diagonal metric moduli that
+  second_variation.py  floating point: mass matrix at the O5/O7, O6/O6, O4/D6 and O6/D6 points (the tachyons), with all off-diagonal metric moduli that
                        the projections allow; versions 1.0 to 1.2 of this program left some of them out, which does not change the smallest eigenvalues
   lattice_check.py     the pentagon group, the surface of genus 5, the involutions, the frame of the O5/O7 point
   check_nogo.py        exact identities for the theorems on s55 and m46, including the T-duality step
-  check_m4.py          exact identities for Proposition 7 (O4-planes with D6-branes)
-  random_search.py     floating point: the random searches of version 1.2; they missed the solutions with O4/D6, O5/D5 and O5/D7
+  check_m4.py          exact identities for Proposition 8 (O4-planes with D6-branes)
+  random_search.py     floating point: the random searches of version 1.2; they missed the solutions with O4/D6, O5/D5, O5/D7 and O6/D6
  Section "Flux quantisation and size" (O5/O7 and O6/O6):
   quant_o5o7.py        O5/O7: constants and bounds in interval arithmetic, cone-point signatures, the examples
   quant_identities.py  exact arithmetic: invariant cohomology, H=dB, the Page forms, the Killing form; interval numbers for O6/O6 at v=1.029
@@ -63,14 +74,20 @@ Files for the other solutions and the theorems
   quant_check_o6o6.py  second program for O6/O6, written separately: own equations, own continuation, the 19 solutions
 
 Commands and expected last lines
+  python3 hand6.py                      RESULT equations 9 unknowns 10, the same with the Ricci tensor, largest difference 1.5e-11 below 1e-9: True
+  python3 cert6.py                      RESULT span dimension 9 for A, B and the nine printed equations: True | control differs: True | certified zero ...: True | t>0 and T>0: True
+  python3 check6.py                     RESULT same span: True | control differs: True | certified zero with t>0 and T>0: True | frame in sl(2,R)+sl(2,R) gives all brackets: True
+  python3 tach.py                       RESULT V=Lam and zero gradient follow from the nine equations (exact): True | mass^2 below -3.95 Lam at r=-1/2: True
+  python3 curvecert.py -97/100 -3/100 120       RESULT r in [-97/100,-3/100] complete: True | contains the point r=-1/2: True | T > 8 Lam: True | mass^2 below -2.87 Lam everywhere: True
+  python3 curvecert.py -999/1000 -1/1000 300    RESULT r in [-999/1000,-1/1000] complete: True | contains the point r=-1/2: True | T > 8 Lam: True | mass^2 below -0.31 Lam everywhere: True
   python3 torus_hand_check.py           RESULT equations 24 unknowns 24 largest difference 6.5e-11 below 1e-9: True
   python3 torus_printed_system.py       RESULT same span as programs A and B: True | certified zero of the 24 printed equations: True | ...: True
   python3 torus_sparse_point.py         RESULT equations 22 unknowns 22, sides agree to 1e-9: True | ... | all: True
   python3 torus_dual_frame_constants.py RESULT constants as printed: True | rescaling: True
   python3 torus_dual_frame_integers.py  RESULT field equations below 1e-11: True | 18 even integers to 1e-6: True | ... | all: True
   python3 torus_dual_frame_check.py     RESULT field equations below 1e-11: True | integers to 1e-6: True | ... | all: True
-  python3 torus_dual_frame_exclusion.py RESULT frames 12 + 3, without certificate 0, certificates that do not use Proposition 17: 6
-  python3 torus_dual_frame_exclusion_check.py  RESULT frames 24 (12 classes) + 3; allowed: 0 and 0; control without Proposition 17: 12 and 3
+  python3 torus_dual_frame_exclusion.py RESULT frames 12 + 3, without certificate 0, certificates that do not use Proposition 18: 6
+  python3 torus_dual_frame_exclusion_check.py  RESULT frames 24 (12 classes) + 3; allowed: 0 and 0; control without Proposition 18: 12 and 3
   python3 torus_coframe.py              RESULT all defects below 1e-12: True
   python3 torus_cert.py A               RESULT O4/D6, program A certified zero: True | t4>0: True | D6 charge negative: True
   python3 torus_cert.py B               RESULT O4/D6, program B certified zero: True | t4>0: True | D6 charge negative: True
@@ -95,7 +112,7 @@ Commands and expected last lines
   python3 check_points_c.py             RESULT s66 largest residual of all equations below 1e-55: True     (the same line for m57 above it)
   python3 validate_c.py paper.txt       RESULT solutions 54 with rel residual > 5e-5: []
   python3 potential_check.py            RESULT done; the control (one number changed by 1%) must show a gradient above 0.01
-  python3 second_variation.py m57 s66 m4   RESULT done     (smallest mass^2/V: -3.833 for m57, -3.772 for s66, -4.067 for m4 by finite differences)
+  python3 second_variation.py m57 s66 m4 s6   RESULT done  (smallest mass^2/V: -3.833 for m57, -3.772 for s66, -4.067 for m4, -4.029 for s6, by finite differences)
   python3 lattice_check.py              RESULT all true: True
   python3 check_nogo.py A               RESULT program A ok 27 bad 0
   python3 check_nogo.py B               RESULT program B ok 27 bad 0
@@ -110,5 +127,5 @@ Commands and expected last lines
   python3 quant_check_o6o6.py           RESULT tuples 15 solutions 19 min g_s 28.543
 
 What the programs do not do: the case distinctions, the parity arguments and the inequalities of the no-go proofs, the group theory of
-the lattice sections, the proofs of Propositions 8 to 10, Lemma 12 and Propositions 13, 14, 16 and 17, and of Theorem 15, are done by hand in the paper.
-The output of the programs for Section 13 and of torus_sparse_point.py is in logs/.
+the lattice sections, the proofs of Propositions 9 to 11, Lemma 13 and Propositions 14, 15, 17 and 18, and of Theorem 16, are done by hand in the paper.
+The output of the programs for Sections 3 and 14 and of torus_sparse_point.py is in logs/.

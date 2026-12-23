@@ -1,4 +1,4 @@
-"""The O5/O7 point with plain Python arithmetic: the twelve equations of Section 5 of the paper, left and right side."""
+"""The O5/O7 point with plain Python arithmetic: the twelve equations of Section 6 of the paper, left and right side."""
 from points import M57
 P,Q,R,b,k,ph,h1,h2,a,c,t5,t7=map(float,M57); B=(t5+t7+ph**2+a**2+c**2)/4
 rows=[('4 Lam',4,t5+t7-ph**2-a**2-c**2),('dilaton',0,2*t5+4*t7+2*(h1**2+h2**2)-4*ph**2-2*(a**2+c**2)),('dH=0',b*h1,P*h2),('F3 equation',b*a,-R*c),('H equation',ph*c,b*h2+P*h1),

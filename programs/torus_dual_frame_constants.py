@@ -1,5 +1,5 @@
-"""Section 13: the constants at the point of Section 3, in ball arithmetic, and the exponents of the rescaling.  Lam=1, units 2 pi l_s=1.
-c(theta): g_s >= c n_1 l (Proposition 13); 1/c: Proposition 16; X(theta): l V_K <= X/m_2 (Proposition 17); (theta/4 om)^2 t4: Theorem 15; t4 L5^2.
+"""Section 14: the constants at the point of Section 4, in ball arithmetic, and the exponents of the rescaling.  Lam=1, units 2 pi l_s=1.
+c(theta): g_s >= c n_1 l (Proposition 14); 1/c: Proposition 17; X(theta): l V_K <= X/m_2 (Proposition 18); (theta/4 om)^2 t4: Theorem 16; t4 L5^2.
 Range of g'' n_1 without D4-branes: (r(S)+ (F/om)^2 S^2/r(S))/c with r=sqrt(1+(om^2/|a|^2-1)S^2), S=sin; increasing in S, so the ends are S=0 and S=1."""
 from flint import arb,ctx
 from fractions import Fraction as Fr

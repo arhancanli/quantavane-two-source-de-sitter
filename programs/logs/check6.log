@@ -1,0 +1,4 @@
+sign of the D6 charge 1 : nonzero residuals 13 | rank direct, nine, joined (9, 9, 9)
+sign of the D6 charge -1 : nonzero residuals 13 | rank direct, nine, joined (9, 9, 10)
+Krawczyk test (fractions) at r=-1/2, radius 2^-100: True | t in 86.93371243858421 86.93371243858421 T in 9.168846526399616 9.168846526399616
+RESULT same span: True | control differs: True | certified zero with t>0 and T>0: True | frame in sl(2,R)+sl(2,R) gives all brackets: True

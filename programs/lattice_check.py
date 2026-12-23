@@ -1,4 +1,4 @@
-"""The lattice of Section 6: right-angled pentagon group W, Gamma0=[W,W], the surface S, the two involutions, and the frame of the O5/O7 point."""
+"""The lattice of Section 7: right-angled pentagon group W, Gamma0=[W,W], the surface S, the two involutions, and the frame of the O5/O7 point."""
 import numpy as np,itertools as it
 from points import M57
 ok=[]; T=lambda n,c:(ok.append(bool(c)),print('%-66s %s'%(n,bool(c))))

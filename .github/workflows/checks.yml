@@ -8,6 +8,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - {cmd: 'hand6.py', last: 'below 1e-9: True'}
+          - {cmd: 'cert6.py', last: 'nine printed equations: True | control differs: True | certified zero at r=-1/2, radius 2^-100: True | t>0 and T>0: True'}
+          - {cmd: 'check6.py', last: 'same span: True | control differs: True | certified zero with t>0 and T>0: True | frame in sl(2,R)+sl(2,R) gives all brackets: True'}
+          - {cmd: 'tach.py', last: '(exact): True | mass^2 below -3.95 Lam at r=-1/2: True'}
+          - {cmd: 'curvecert.py -97/100 -3/100 120', last: 'complete: True | contains the point r=-1/2: True | T > 8 Lam: True | mass^2 below -2.87 Lam everywhere: True'}
+          - {cmd: 'curvecert.py -999/1000 -1/1000 300', last: 'complete: True | contains the point r=-1/2: True | T > 8 Lam: True | mass^2 below -0.31 Lam everywhere: True'}
           - {cmd: 'torus_hand_check.py', last: 'below 1e-9: True'}
           - {cmd: 'torus_printed_system.py', last: 'A and B: True | certified zero of the 24 printed equations: True | t4>0>t6, c and nu not zero in the box: True'}
           - {cmd: 'torus_coframe.py', last: 'below 1e-12: True'}
@@ -31,14 +37,14 @@ jobs:
           - {cmd: 'torus_dual_frame_integers.py', last: 'all: True'}
           - {cmd: 'torus_dual_frame_check.py', last: 'all: True'}
           - {cmd: 'torus_dual_frame_exclusion.py', last: 'frames 12 + 3, without certificate 0'}
-          - {cmd: 'torus_dual_frame_exclusion_check.py', last: 'allowed: 0 and 0; control without Proposition 17: 12 and 3'}
+          - {cmd: 'torus_dual_frame_exclusion_check.py', last: 'allowed: 0 and 0; control without Proposition 18: 12 and 3'}
           - {cmd: 'hand_check.py', last: 'RESULT largest difference'}
           - {cmd: 'cert.py m57', last: 'certified zero: True, both'}
           - {cmd: 'cert.py s66', last: 'certified zero: True, both'}
           - {cmd: 'cert_c.py', last: 'certified zero: True'}
           - {cmd: 'check_points_c.py', last: 'below 1e-55: True'}
           - {cmd: 'potential_check.py', last: 'RESULT done'}
-          - {cmd: 'second_variation.py m57 s66 m4', last: 'RESULT done'}
+          - {cmd: 'second_variation.py m57 s66 m4 s6', last: 'RESULT done'}
           - {cmd: 'lattice_check.py', last: 'all true: True'}
           - {cmd: 'check_nogo.py A', last: 'bad 0'}
           - {cmd: 'check_nogo.py B', last: 'bad 0'}

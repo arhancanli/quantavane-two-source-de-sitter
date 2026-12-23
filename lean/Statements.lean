@@ -1,4 +1,5 @@
 import QGdSToMain
+import QGdSs6Sl2
 import QGdSExMain
 import QGdSTwB
 import QGdSTwC
@@ -23,3 +24,7 @@ import QGdSTwO4O6
 #print axioms QGdSEx.exists_point
 #print axioms QGdS.no_deSitter_O5_O5
 #print axioms QGdS.no_deSitter_O4_O6
+#check @QGdSs6.exists_deSitter_O6_D6
+#print axioms QGdSs6.exists_deSitter_O6_D6
+#check @QGdSs6.exists_deSitter_O6_D6_sl2
+#print axioms QGdSs6.exists_deSitter_O6_D6_sl2

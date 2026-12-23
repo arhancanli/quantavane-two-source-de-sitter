@@ -1,7 +1,7 @@
-"""Second variation of the 4d potential at the certified points (floating point): m57 = O5/O7, s66 = O6/O6, m4 = O4/D6 (Section 3 of the paper).
+"""Second variation of the 4d potential at the certified points (floating point): m57 = O5/O7, s66 = O6/O6, m4 = O4/D6 (Section 4 of the paper), s6 = O6/D6 (Section 3).
 Fields: O-even metric (all off-diagonal moduli that the projections allow), 4d dilaton, B, C allowed by the projections; Mp=1, V=Lam.
-eta = min eigenvalue of K^-1 V''/V.  usage: second_variation.py m57 s66 m4"""
-import sys,numpy as np
+eta = min eigenvalue of K^-1 V''/V.  usage: second_variation.py m57 s66 m4 s6"""
+import sys,json,numpy as np
 from itertools import combinations
 from classes import *
 from points import M57,S66
@@ -13,6 +13,15 @@ def comps(cl):
             if a[0]=='H': S['H_'+a[1:]]=v
             if a[0]=='F': S['F%d_'%(len(a)-1)+a[1:]]=v
         return S
+    if cl=='s6':
+        r,s,A,C,F,p1,p3,h,k,m=(float(v) for v in json.load(open('point6.json')))
+        S={'f_156':A,'f_246':-A,'f_345':C,'f_615':-s*C,'f_516':r*A,'f_624':s*C,'f_426':-r*A,'f_534':-s*A,'f_435':s*A,'f_312':-r*C,'f_123':-s*A,'f_213':s*A,'F0_':F,
+          'F2_14':-p1,'F2_25':-p1,'F2_36':-p3,'H_456':h,'H_126':k,'H_234':m,'H_135':-m,'t0':2*A*p1+C*p3-F*h,'t1':-(2*r*A*p1-r*C*p3-F*k)}; o={}
+        for key,v in S.items():       # e1 and e3 exchanged: classes.py has the D6-branes along e1 e4 e5
+            if key in ('t0','t1','F0_'): o[key]=v; continue
+            n,ix=key.split('_'); ix=[{'1':'3','3':'1'}.get(z,z) for z in ix]; a,b=(ix[:1],ix[1:]) if n=='f' else ([],ix)
+            o[n+'_'+''.join(a+sorted(b))]=v*(-1)**sum(b[x]>b[y] for x in range(len(b)) for y in range(x+1,len(b)))
+        return o
     x=M57 if cl=='m57' else S66
     if cl=='m57':
         P,Q,R,b,k,phi,h1,h2,a,c,T5,T7=map(float,x)
