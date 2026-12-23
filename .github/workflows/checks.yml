@@ -1,0 +1,17 @@
+name: torus checks
+on: [push, workflow_dispatch]
+permissions: {contents: read}
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy && cd programs && python3 neutral_check.py && python3 r4_check.py && python3 charges_check.py && python3 cases_check.py
+  numerical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy: {fail-fast: false, matrix: {kind: [FREE, R4, R1], seed: [11, 12]}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy && cd programs && OMP_NUM_THREADS=2 python3 relation_solve.py ${{ matrix.kind }} ${{ matrix.seed }} 900
