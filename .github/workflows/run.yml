@@ -1,0 +1,15 @@
+name: run
+on: [push, workflow_dispatch]
+jobs:
+  all:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install python-flint==0.9.0 numpy
+      - run: PARTS=4 PY=python3 bash run_all.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: logs, path: "log\nQ_*.txt"}
