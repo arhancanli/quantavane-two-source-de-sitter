@@ -1,0 +1,42 @@
+name: Interval checks, symmetric solutions
+on:
+  push:
+    branches: [interval-tests-19]
+  workflow_dispatch:
+permissions:
+  contents: read
+# Two independent programs for the same statement. A job stops with an error if a part is not certified or if a control is accepted.
+jobs:
+  first:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet python-flint==0.9.0
+      - run: ./run_and_check.sh python3 first.py all
+  second:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: ./run_and_check.sh python3 second.py all
+  result:
+    needs: [first, second]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: echo "both programs certified all parts"
