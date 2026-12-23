@@ -1,0 +1,49 @@
+name: d5
+on: {push: {branches: [interval-tests-10]}, workflow_dispatch: {}}
+permissions: {contents: read}
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy
+      - run: for f in sl2enum rig5 tri5 solv3 rank2; do echo "== $f"; python $f.py; done
+      - run: python points5.py A4 2A2+A1 2A2 A2 A2+A1 3A1
+      - run: python linstep.py 2A1
+      - run: python exact_all.py
+  classes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy: {fail-fast: false, matrix: {seed: [1, 2, 3, 4]}}
+    env: {OMP_NUM_THREADS: 1, OPENBLAS_NUM_THREADS: 1}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy
+      - run: python run.py classes 10800 ${{ matrix.seed }}
+  crit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: {fail-fast: false, matrix: {seed: [11, 12, 13, 14, 15, 16, 17, 18, 19, 20]}}
+    env: {OMP_NUM_THREADS: 1, OPENBLAS_NUM_THREADS: 1}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy
+      - run: python run.py crit 18000 ${{ matrix.seed }}
+  full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: {fail-fast: false, matrix: {seed: [31, 32, 33, 34]}}
+    env: {OMP_NUM_THREADS: 1, OPENBLAS_NUM_THREADS: 1}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy
+      - run: python run.py full 18000 ${{ matrix.seed }}
