@@ -1,0 +1,60 @@
+name: kk2
+on: {push: {branches: [interval-tests-15b]}, workflow_dispatch: {}}
+defaults: {run: {shell: 'bash -eo pipefail {0}'}}
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy scipy
+      - run: python explore.py 2 G2 a 2>&1 | tee out_smoke_g2.txt
+      - run: python prepare.py 2>&1 | tee out_smoke_prepare.txt
+        if: success() || failure()
+      - run: python second.py G2 2 --signs 2>&1 | tee out_smoke_second.txt
+        if: success() || failure()
+      - run: python cert.py G2 3 --eig 2>&1 | tee out_smoke_cert.txt
+        if: success() || failure()
+      - run: python second.py a 2 2>&1 | tee out_smoke_second_a.txt
+        if: success() || failure()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: kk2-smoke, path: "out_smoke*.txt\n*.json"}
+  explore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy scipy
+      - run: python explore.py 2 G2 2>&1 | tee out_g2.txt
+      - run: python explore.py 4 a b c d e f 2>&1 | tee out_six.txt
+      - run: |
+          export OPENBLAS_NUM_THREADS=1
+          for s in 1 2 3 4; do (python search22.py $s 2400 > out_search_$s.txt 2>&1 || true) & done; wait; tail -n 5 out_search_*.txt
+      - run: python explore.py 4 g h 2>&1 | tee out_two.txt
+        if: success() || failure()
+      - run: python prepare.py 2>&1 | tee out_prepare.txt
+      - run: python second.py G2 2 --signs 2>&1 | tee out_second_signs.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: kk2-out, path: "out_*.txt\n*.npz\n*.npy\n*.json"}
+  cert:
+    needs: explore
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: {fail-fast: false, matrix: {key: [G2, a, b, c, d, e, f, g, h]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy scipy
+      - uses: actions/download-artifact@v4
+        with: {name: kk2-out}
+      - run: python cert.py ${{ matrix.key }} auto --eig 2>&1 | tee cert_${{ matrix.key }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "cert-${{ matrix.key }}", path: "cert_*.txt"}
