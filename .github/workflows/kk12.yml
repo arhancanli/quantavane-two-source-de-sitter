@@ -1,0 +1,23 @@
+name: kk12
+on: {push: {branches: [interval-tests-15n]}, workflow_dispatch: {}}
+defaults: {run: {shell: 'bash -eo pipefail {0}'}}
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy: {fail-fast: false, matrix: {include: [{mode: near, s: 10}, {mode: near, s: 20}, {mode: near, s: 30}, {mode: random, s: 40}, {mode: random, s: 50}, {mode: random, s: 60}]}}
+    env: {OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy scipy
+      - run: |
+          for i in 1 2 3 4; do (python search.py ${{ matrix.mode }} $((${{ matrix.s }}+i)) 7800 > out_search_${{ matrix.s }}_$i.txt 2>&1 || true) & done; wait; cut -c1-300 out_search_*.txt | tail -n 60
+      - run: |
+          export OPENBLAS_NUM_THREADS=4
+          if [ -f susy.npy ]; then python levels.py susy.npy 4,10 susy susy 2>&1 | tee out_levels1_susy.txt; python levels2.py susy.npy 4 susy 2>&1 | tee out_levels2_susy.txt; fi
+          if [ -f target.npy ]; then python levels.py target.npy 5,10 h h 2>&1 | tee out_levels1_h.txt; python levels2.py target.npy 5 h 2>&1 | tee out_levels2_h.txt; else echo "P355983403 not found in this job"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "kk12-${{ matrix.mode }}-${{ matrix.s }}", path: "out_*.txt\n*.json\n*.npy"}
