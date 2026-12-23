@@ -92,7 +92,7 @@ def main(fam,bad='',which='both'):
     def hookL(sc,r,lo,hi,yc,V,e):
         l,h=rng_(Pf.tm(Pf.G,ymodel(yc,V,e),tpowers(sc,r,lo,hi,Pf.pm,True))); Tl,Th=l[-1]*2.828427,h[-1]*3.2; sl,sh=isq(l[:-1],h[:-1]); t4l=(mask*sl).sum()*(1-1e-13); t4h=((mask*sh).sum()+4*hi**3+Th*hi**2)*(1+1e-13)
         return dict(q=(sl[ih]/t4h,sh[ih]/max(t4l,1e-300)),T=Tl/hi) if l[-1]>0 else None
-    res=dict(low=None,inf=None)
+    res=dict(low=None,inf=None); J=False      # J: both charts complete and joined
     if which!='inf':
         tb,ok,nf=march(P,y,2.0001,1e-3,hookL,tmax=3000); q=(min(x['info']['q'][0] for x in tb),max(x['info']['q'][1] for x in tb)) if tb else None
         print('LOW family %d %s: complete %s, a^2-8 from 0 to %.6g, tubes %d (refused %d), largest existence radius %.1e, smallest uniqueness radius %.1e; T>0; |C|^2/t4 in [%.4f,%.4f]; cpu %.1f'%(fam,bad,ok,tb[-1]['hi'] if tb else 0,len(tb),nf,max([x['rho'] for x in tb] or [0]),min([x['big'] for x in tb] or [0]),*((dn(q[0]),upw(q[1])) if q else (0,0)),time.process_time()-t0),flush=True); print('   end point delta=0:',{k:round(float(z),5) for k,z in zip(vs,tb[0]['yc']-tb[0]['V'])} if tb else ''); res['low']=(tb,vs,ok)
