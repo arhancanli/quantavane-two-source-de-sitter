@@ -9,7 +9,7 @@ log=open('result.log','a'); lock=threading.Lock()
 def say(*a):
     with lock: t='%6.0f '%(time.time()-T0)+' '.join(map(str,a)); print(t,flush=True); log.write(t+'\n'); log.flush()
 def sh(c,env=None): return subprocess.run(c,cwd=D,capture_output=True,text=True,env=dict(os.environ,**(env or {})))
-CXX='g++' if sh(['which','g++']).returncode==0 else 'clang++'; FL=['-O2','-std=c++17','-ffp-contract=off','-fno-fast-math']
+CXX='clang++'; FL=['-O2','-std=c++17','-ffp-contract=off','-fno-fast-math']
 for p in ('fp','hc0','hc','hcn','hc1'):
     r=sh([CXX]+FL+['-o',p,p+'.cpp']); 
     if r.returncode: say('COMPILE ERROR',p,r.stderr[-1500:]); sys.exit(1)
