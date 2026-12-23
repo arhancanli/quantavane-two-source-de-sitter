@@ -1,0 +1,18 @@
+name: reader2
+on: {push: {branches: [interval-tests-15k]}, workflow_dispatch: {}}
+defaults: {run: {shell: 'bash -eo pipefail {0}'}}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: {fail-fast: false, matrix: {job: ['so8', 'n1', 'vac a', 'vac b', 'vac c', 'vac d', 'vac e', 'vac f']}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy scipy
+      - run: python check.py ${{ matrix.job }} 2>&1 | tee "out_$(echo '${{ matrix.job }}' | tr -d ' ').txt"
+      - run: if grep -q FAILED out_*.txt; then exit 1; fi; grep -q RESULT out_*.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "reader2-${{ strategy.job-index }}", path: "out_*.txt"}
