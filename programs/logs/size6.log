@@ -1,0 +1,5 @@
+identities at 300 random rational points: True | control with a wrong constant fails: True
+frame, brackets and volume factors, largest relative difference 6.7e-16
+r = -1/2: x = 0.995079, r1 = 27.533745, t = 86.933712, r1/t = 0.316721, largest error in the nine lines 1.5e-11
+168/(2 pi) = 26.7380, so g_s <= 0.1 gives a length below 2.6738 l_s and |R6| above 1.2589 / l_s^2
+RESULT identities exact: True | control fails: True | volume factors r1 and R r1 to 1e-9: True | chain at r=-1/2: True

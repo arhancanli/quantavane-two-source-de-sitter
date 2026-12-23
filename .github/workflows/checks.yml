@@ -9,6 +9,7 @@ jobs:
       matrix:
         include:
           - {cmd: 'hand6.py', last: 'below 1e-9: True'}
+          - {cmd: 'size6.py', last: 'identities exact: True | control fails: True | volume factors r1 and R r1 to 1e-9: True | chain at r=-1/2: True'}
           - {cmd: 'cert6.py', last: 'nine printed equations: True | control differs: True | certified zero at r=-1/2, radius 2^-100: True | t>0 and T>0: True'}
           - {cmd: 'check6.py', last: 'same span: True | control differs: True | certified zero with t>0 and T>0: True | frame in sl(2,R)+sl(2,R) gives all brackets: True'}
           - {cmd: 'tach.py', last: '(exact): True | mass^2 below -3.95 Lam at r=-1/2: True'}

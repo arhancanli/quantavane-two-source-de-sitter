@@ -15,6 +15,7 @@ Files for the solution with O6/D6 (Section 3 of the paper; the D6 charge is -T, 
   check6.py            second program, written separately, standard library only: all equations coded from the text at random rational points, its own
                        existence test with exact fractions, and the frame in sl(2,R)+sl(2,R)
   curvecert.py         Proposition 6: the curve of solutions and its tachyon, ball arithmetic; arguments r0 r1 and a bound for the number of boxes
+  size6.py             the algebra of the size bound (Proposition 6'): exact identities, volume factors, and the inequalities at r = -1/2
   tach.py              the potential in five fields: V=Lam and zero gradient (exact), and the bound for the tachyon at r = -1/2
   second_variation.py s6   floating point: the full mass matrix, 35 fields
 
@@ -75,6 +76,7 @@ Files for the other solutions and the theorems
 
 Commands and expected last lines
   python3 hand6.py                      RESULT equations 9 unknowns 10, the same with the Ricci tensor, largest difference 1.5e-11 below 1e-9: True
+  python3 size6.py                      RESULT identities exact: True | control fails: True | volume factors r1 and R r1 to 1e-9: True | chain at r=-1/2: True
   python3 cert6.py                      RESULT span dimension 9 for A, B and the nine printed equations: True | control differs: True | certified zero ...: True | t>0 and T>0: True
   python3 check6.py                     RESULT same span: True | control differs: True | certified zero with t>0 and T>0: True | frame in sl(2,R)+sl(2,R) gives all brackets: True
   python3 tach.py                       RESULT V=Lam and zero gradient follow from the nine equations (exact): True | mass^2 below -3.95 Lam at r=-1/2: True
