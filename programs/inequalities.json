@@ -1,0 +1,14 @@
+{
+ "about": "Entropy inequalities: sum of coefficient * S(region) >= 0. SA, MMI, F1 to F5: one representative of each of the eight classes of facets of the five-party cone (Bao et al., arXiv:1505.07839; completeness: Hernandez-Cuenca, arXiv:1903.09148). SA1 is subadditivity, MMI1 and MMI2 are monogamy of mutual information for two kinds of groupings; F2 is the cyclic inequality, F4 the inequality of Li, doi:10.5281/zenodo.25553826.",
+ "facets": {
+  "SA1": {"A": 1, "B": 1, "AB": -1},
+  "MMI1": {"AB": 1, "AC": 1, "BC": 1, "A": -1, "B": -1, "C": -1, "ABC": -1},
+  "MMI2": {"AB": 1, "ACD": 1, "BCD": 1, "A": -1, "B": -1, "CD": -1, "ABCD": -1},
+  "F1": {"AD": 1, "BC": 1, "ABE": 1, "ACE": 1, "ADE": 1, "BDE": 1, "CDE": 1, "A": -1, "B": -1, "C": -1, "D": -1, "AE": -1, "DE": -1, "BCE": -1, "ABDE": -1, "ACDE": -1},
+  "F2": {"ABC": 1, "ABD": 1, "ACE": 1, "BCD": 1, "BCE": 1, "A": -1, "BC": -1, "BD": -1, "CE": -1, "ABCD": -1, "ABCE": -1},
+  "F3": {"ABC": 3, "ABD": 3, "ABE": 1, "ACD": 1, "ACE": 3, "ADE": 1, "BCD": 1, "BCE": 1, "BDE": 1, "CDE": 1, "AB": -2, "AC": -2, "AD": -1, "AE": -1, "BC": -1, "BD": -2, "CE": -2, "DE": -1, "ABCD": -2, "ABCE": -2, "ABDE": -1, "ACDE": -1},
+  "F4": {"ABC": 2, "ABD": 1, "ABE": 1, "ACD": 1, "ADE": 1, "BCE": 1, "BDE": 1, "AB": -1, "AC": -1, "AD": -1, "BC": -1, "BE": -1, "DE": -1, "ABCD": -1, "ABCE": -1, "ABDE": -1},
+  "F5": {"ABC": 1, "ABD": 1, "ABE": 1, "ACD": 1, "ACE": 1, "ADE": 1, "BCE": 1, "BDE": 1, "CDE": 1, "AB": -1, "AC": -1, "AD": -1, "BE": -1, "CE": -1, "DE": -1, "BCD": -1, "ABCE": -1, "ABDE": -1, "ACDE": -1}
+ },
+ "three parties": {"T": {"AB": 6, "AC": 6, "BC": 6, "A": -5, "B": -5, "C": -5, "ABC": -7}}
+}
