@@ -1,0 +1,9 @@
+a = 253/50 | ranks: printed, ten-dimensional, together (21, 21, 21) 
+a = 253/50 | ranks: printed, ten-dimensional, together (21, 21, 22) (control)
+a = 7/2 | ranks: printed, ten-dimensional, together (21, 21, 21) 
+a = 7/2 | ranks: printed, ten-dimensional, together (21, 21, 22) (control)
+a = -31/9 | ranks: printed, ten-dimensional, together (21, 21, 21) 
+a = -31/9 | ranks: printed, ten-dimensional, together (21, 21, 22) (control)
+a = 22/3 | ranks: printed, ten-dimensional, together (21, 21, 21) 
+a = 22/3 | ranks: printed, ten-dimensional, together (21, 21, 22) (control)
+RESULT the 21 equations are equivalent to all equations at four values of a: True | control fails: True

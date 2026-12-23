@@ -1,0 +1,2 @@
+letters 68 | identities [True, True, True, True, True, True] | controls (must be False) [False, False, False]
+RESULT sum rule, weights and one D6 set, exact over Q: True | controls fail: True

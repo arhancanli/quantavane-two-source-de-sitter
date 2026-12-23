@@ -1,6 +1,6 @@
 # De Sitter solutions of the smeared type II equations with two intersecting source sets
 
-**Arhan Canli** (Quantavane). Preprint, December 2026, version 3.1: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, December 2026, version 3.2: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 Can string theory give a universe that expands in an accelerated way already at the classical level? Andriot, Horer and Marconnet conjectured
 ([arXiv 2201.04152](https://arxiv.org/abs/2201.04152), Conjecture 4) that this never happens with only two intersecting families of orientifold planes and D-branes.
@@ -61,24 +61,32 @@ This needs a correction: SL(2,R) has cocompact lattices (Borel 1963). The paper 
 
 **No solution.** For two sets of O5-planes, and for O4- with O6-planes, there is a proof that no de Sitter solution exists.
 
-**Not decided.** O6-planes with D4-branes. This is the only class with two sets for which we have neither a solution nor a proof that there is none. New in version 3.1 are partial results (Section 16 of the paper). T > 0 is the charge of the D4-branes.
+**Not decided.** O6-planes with D4-branes. This is the only class with two sets for which we have neither a solution nor a proof that there is none. There are partial results (Sections 16 and 17 of the paper). T > 0 is the charge of the D4-branes.
 
 - Structure (proved by hand): in every solution with Lambda >= 0 the Lie algebra is given by a symmetric 3x3 matrix Q, and tr Q < 0. Nilpotent algebras are excluded.
 - Rank of Q at most one: no de Sitter solution. This is computer-assisted: exact algebra reduces the problem to 15 numbers and 18 relations, bounds are found by hand, and two separately written programs with interval arithmetic show that nothing is left.
 - Rank three, with the direction of the D4-branes as an axis of rotation of algebra and metric: no solution with Lambda >= 0 (proved by hand).
-- Open: rank two, and rank three without this symmetry. Random searches there found nothing (numerical). Our earlier search missed four classes, so this proves nothing.
+- New in version 3.2. Rank two, if the direction of the D4-branes is an eigenvector of Q and of the matrix of the metric: no de Sitter solution. This is computer-assisted: bounds by hand put every solution into a bounded box in 11 letters, and two programs with interval arithmetic that share no code show that the box is empty.
+- Open: the rest of rank two, and rank three without the symmetry above. Random searches there found nothing (numerical). Our earlier search missed four classes, so this proves nothing.
 - Nothing of this is in Lean.
 
 **Correction.** Versions 1.0 to 1.2 said that all five classes with one set of O-planes and one set of D-branes stay open, and reported a random search that found nothing in them. Versions 2.0 to 2.3 gave solutions for three of them and said that O6/D6 and O6/D4 stay open.
 O6/D6 has solutions too, the one above. So the search had missed four classes: for O4/D6 nearly all starts end in minima with ad(e4) = 0, where no solution can be; for O6/D6 we did not analyse the minima. Section 11 of the paper has the details. The theorems of the earlier versions are not affected.
 In version 3.0 the numbers of the sections from 3 on and of the propositions from 6 on are larger by one than in version 2.3.
 
-**What is new in version 3.1.** Section 15: every solution of the nine printed O6/D6 equations on sl(2,R) + sl(2,R) is unstable, from the Killing form (Theorem 20, Corollary 21). Section 16: the partial results on O6-planes with D4-branes described above (Theorems 22, 23 and 24), with the programs in `programs/o6d4`. The numbers of the earlier theorems and propositions do not change; the last sections have new numbers.
+**What is new in version 3.2.**
+
+- Section 17: O6-planes with D4-branes, rank two, one sector (Theorem 25).
+- Section 18: O4-planes with D6-branes. A sum rule for every solution (Theorem 31): with S the symmetric part of ad(e4), |S|^2 = 4 Lambda plus two squares, so |S|^2 > 4 Lambda, and |S|^2 < 6 Lambda implies a tachyon. A criterion for instability when ad(e4) has rank one (Theorem 33). A new solution on a third surface, proved to exist and to be unstable (Theorem 34).
+- Correction: up to version 3.1 we said that the O4/D6 solutions we found form two surfaces. There are at least three; we had missed one.
+- The numbers of the earlier theorems and propositions do not change. The sections after Section 16 have new numbers.
+
+**What was new in version 3.1.** Section 15: every solution of the nine printed O6/D6 equations on sl(2,R) + sl(2,R) is unstable, from the Killing form (Theorem 20, Corollary 21). Section 16: the partial results on O6-planes with D4-branes described above (Theorems 22, 23 and 24), with the programs in `programs/o6d4`. The numbers of the earlier theorems and propositions do not change; the last sections have new numbers.
 
 **What this is not.** This is a statement about the smeared supergravity equations, not a controlled string vacuum.
 
 - O6/D6: the sources are smeared. The solution is unstable: a mass eigenvalue lies below -3.95 V at r = -1/2, and below -0.31 V on the whole curve (M_p = 1, proved in ball arithmetic). Every solution of the nine printed equations on sl(2,R) + sl(2,R) is unstable, with mass^2 <= -2(1-r) s A C, from the Killing form of the Lie algebra (Section 15; the direction in field space is from Andriot, arXiv:2101.06251, and a related formula from Andriot, Horer and Marconnet, arXiv:2204.05327; that the sign of such traces may prove instability is suggested in arXiv:2603.25797). Small string coupling and large size exclude each other: g_s <= 0.1 forces Lambda^(-1/2) < 2.68 l_s on every quotient by a reducible lattice (Section 3 of the paper). Quantisation of all fluxes and dual frames are not studied. Almost no leaf of the D6-branes is closed; one closed leaf is given in the paper.
-- O4/D6, O5/D5, O5/D7: all three are unstable, with a mass eigenvalue below -3.36 V (M_p = 1, proved in ball arithmetic; for the second O4/D6 member the instability is numerical). The O4/D6 solutions that we found form two surfaces with two parameters each, and at all 733 sampled points on them the smallest eigenvalue is below -2.7 V (numerical). See Section 13.
+- O4/D6, O5/D5, O5/D7: all three are unstable, with a mass eigenvalue below -3.36 V (M_p = 1, proved in ball arithmetic; for the second O4/D6 member the instability is numerical). The O4/D6 solutions that we found form three surfaces with two parameters each, and at all sampled points on them the smallest eigenvalue is below -2.7 V (numerical). One point of the third surface is proved to exist, with an eigenvalue below -4.08 V. Not proved: that every O4/D6 solution is unstable, and that there are no other surfaces. See Sections 13 and 18.
 - O4/D6, coupling and size: on every compact quotient with the O4 involution, quantisation of H gives g_s >= 0.555 l/(2 pi l_s) for the length l of a closed curve (proved at the first point). So small string coupling and large size exclude each other in the type IIA frame. The same holds for O5/D5 and O5/D7 on the T-dual quotients in their own frames.
 - O4/D6 in other duality frames (Section 14): on the torus, T-duality and S-duality lead to a type IIB frame in which small coupling, large radii and integers for the fluxes go together. The example has n_1 = 20, coupling between 0.0190 and 0.0298, every closed loop longer than 9.3 (2 pi l_s) (numerical, two programs).
   But the smearing fails there: no solution with localised O4-planes on this torus has a metric, a dilaton and an F_4 that are all close to the smeared ones near the planes, whatever the integers are (proved). This is about the ten-dimensional fields, not about four-dimensional quantities. So control is not shown in any frame, and the solution is unstable in every frame.
@@ -109,7 +117,7 @@ Seven statements are proved in Lean 4 with Mathlib, with nothing assumed and onl
 The Lean files count directions from 0. The O6/D6 solution is the one printed above. The O4/D6 solution is the second member of the family in Section 4 of the paper; the O5/D5 and O5/D7 solutions in Lean are other points than the ones in Section 5 of the paper.
 
 [The workflow "Lean proof"](https://github.com/arhancanli/quantavane-two-source-de-sitter/actions/workflows/lean.yml) builds everything from the sources on a GitHub machine and replays it through Lean's kernel. What Lean cannot check is whether the definitions say what they should: see `Config`, `Core` and `IsSolution` in
-`lean/QGdSDef.lean`. They are the ones used for the no-go theorems in [quantavane-classical-de-sitter](https://github.com/arhancanli/quantavane-classical-de-sitter). Not in Lean: the curve of O6/D6 solutions, which Lie algebras the other solutions have, the compact quotients, uniqueness, the first O4/D6 point and its T-duals (interval arithmetic), the O6/O6 family, the list of possible pairs in Section 2, and Sections 10 to 16.
+`lean/QGdSDef.lean`. They are the ones used for the no-go theorems in [quantavane-classical-de-sitter](https://github.com/arhancanli/quantavane-classical-de-sitter). Not in Lean: the curve of O6/D6 solutions, which Lie algebras the other solutions have, the compact quotients, uniqueness, the first O4/D6 point and its T-duals (interval arithmetic), the O6/O6 family, the list of possible pairs in Section 2, and Sections 10 to 18.
 
 ## Check it
 Python 3; `pip install numpy mpmath python-flint`.
@@ -146,9 +154,16 @@ python3 o6d4/sector.py          # Section 16: the symmetric sector of rank three
 python3 o6d4/reduction.py       # Section 16, rank one: the reduction to 15 numbers, exact
 python3 o6d4/relations.py       # Section 16, rank one: the 18 relations and the identities of the bounds, exact
 python3 o6d4/constraints.py     # Section 16, rank one: every line that the search uses, exact
+python3 o4d6_sum_rule.py        # Section 18, O4/D6: the sum rule, exact identities between polynomials
+python3 o4d6_tilt.py            # Section 18: the second derivatives in the tilted directions, exact
+python3 o4d6_third.py           # Section 18: the solution on the third surface: complete over the rationals, existence test, instability
+python3 o6d4/rank2_system.py    # Section 17, rank two: the system of the search, exact
+python3 o6d4/rank2_bounds.py    # Section 17: the constants of the bounds by hand
+python3 o6d4/rank2_box.py first ++   # Section 17: the search with interval arithmetic, first program; also +- and -+, and the same for "second" (needs clang++)
+python3 o6d4/rank2_controls.py  # Section 17: the controls of both programs with known points
 python3 o6d4/search.py first    # Section 16, rank one: the search with interval arithmetic; second program: search.py second (needs clang++)
 ```
-`programs/README.txt` lists all commands and the last line each one must print. Each runs in seconds to about a minute, except the two searches in `o6d4`, which take a few minutes.
+`programs/README.txt` lists all commands and the last line each one must print. Each runs in seconds to about a minute, except the searches with interval arithmetic in `o6d4`, which take a few minutes each.
 
 The companion paper on one source set is [quantavane-classical-de-sitter](https://github.com/arhancanli/quantavane-classical-de-sitter).
 

@@ -1,0 +1,5 @@
+residuals of program A 22 | ranks: reduced, ten-dimensional, together (21, 21, 21) | control, one constant changed: together 22
+certified zero True | control, a shifted equation: False | V [1.0000000 +/- 3e-13] V' [+/- 7.88e-28] | V''/kinetic [-4.08863493929 +/- 2.88e-12]
+t4 [2800.3234670092 +/- 3.09e-12]  t6 [-37.084249135406 +/- 1.84e-13]  alpha [-11.203132240199 +/- 2.23e-13]  omega^2 [56.6878491354 +/- 5.82e-12]  |S|^2 [12.801800 +/- 3e-11]  |C|^2/t4 [0.305559638640 +/- 8.79e-14]  t4/(omega |C|) [12.714846 +/- 3.52e-7]
+smallest C(M,N) [33.80099264 +/- 1.92e-9]  12 (1/G + 1/a^2) = [0.7557586138 +/- 3.87e-11]
+RESULT same span over Q: True | control differs: True | certified zero of the 21 equations, radius 2^-100: True | control has none: True | t4>0>t6 and e(2)+R^3: True | |C|^2/t4 in (0.3055,0.3056): True | mass^2 below -4.0886 V: True | Theorem 33 does not apply: True

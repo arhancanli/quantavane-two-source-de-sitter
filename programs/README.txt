@@ -165,7 +165,19 @@ Commands and expected last lines
   python3 o6d4/rank3_search.py 170432 2 1 1     T > 0 and Lam = 1: zeros 0 (some minutes)
   python3 o6d4/rank2_search.py 1 50 1           arguments sign of T, seconds, seed; counts depend on the machine; -1 is the control
 
+  python3 o4d6_sum_rule.py              RESULT sum rule, weights and one D6 set, exact over Q: True | controls fail: True      (Theorem 31, Proposition 32)
+  python3 o4d6_tilt.py                  RESULT three identities exact over Q: True | control fails: True      (Theorem 33)
+  python3 o4d6_normal_form.py           RESULT the 21 equations are equivalent to all equations at four values of a: True | control fails: True      (Section 18)
+  python3 o4d6_third.py                 RESULT same span over Q: True | control differs: True | certified zero of the 21 equations, radius 2^-100: True | ... | Theorem 33 does not apply: True      (Theorem 34)
+  python3 o6d4/rank2_system.py          RESULT algebra, base relations and all 30 lines proved over Q for the three sign cases, changed lines rejected: True      (Lemma 26)
+  python3 o6d4/rank2_bounds.py          RESULT all constants of Lemmas 28 to 30 hold: True
+  python3 o6d4/rank2_box.py first ++    RESULT program 1, signs ++: pieces EMPTY 10 of 10 | pieces cover the range of e: True | start boxes contain the bounds of the lemmas: True | boxes 29856176
+                                        the same with +- (10 of 10, boxes 30129908) and -+ (9 of 9, boxes 15456991); second: 9 of 9 (966331), 9 of 9 (1494409), 7 of 7 (871253); the numbers of boxes can depend on the compiler
+  python3 o6d4/rank2_controls.py        RESULT 36 points: (a) lost 0 and 0 of them | (b) said EMPTY 0 and 0 times | (c) EMPTY without the constants, both programs: True | (d) the false cut loses all points and says EMPTY each time: True
+  Files: o4d6_lib.py (forms, potential, normal form), o4d6_third_point.txt, o6d4/rank2.eq (the system), o6d4/rank2_points.txt (points for the controls), o6d4/rank2_first.cpp and rank2_second.cpp (the two search programs).
+
 What the programs do not do: the case distinctions, the parity arguments and the inequalities of the no-go proofs, the group theory of
 the lattice sections, the proofs of Propositions 9 to 11, Lemma 13 and Propositions 14, 15, 17 and 18, and of Theorem 16, are done by hand in the paper.
+The same holds for Lemmas 26 to 30 except the identities and the constants, for the normal form in Section 18, and for Proposition 35.
 The same holds for the proofs of Theorems 22 and 24, and for the steps 1, 2 and 5 of the proof of Theorem 23; there the programs check the identities.
-The output of the programs for Sections 3, 14 and 16 and of torus_sparse_point.py is in logs/, except that of the two searches o6d4/search.py: it is in the public log of the workflow.
+The output of the programs for Sections 3, 14 and 16 and of torus_sparse_point.py is in logs/, except that of the searches o6d4/search.py and o6d4/rank2_box.py and of o6d4/rank2_controls.py: it is in the public log of the workflow.

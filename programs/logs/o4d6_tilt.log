@@ -1,0 +1,2 @@
+T1, T2, T3: [True, True, True] | control, sign of B reversed (must be False): False
+RESULT three identities exact over Q: True | control fails: True

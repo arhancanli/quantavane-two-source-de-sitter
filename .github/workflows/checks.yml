@@ -66,6 +66,19 @@ jobs:
           - {cmd: 'o6d4/search.py second', last: 'program 2: slices EMPTY 17 of 17 | regions cover: True | derived lines agree: True'}
           - {cmd: 'o6d4/rounding.py', last: 'violations: program 1 0, program 2 0 | the flawed product is seen: True'}
           - {cmd: 'o6d4/controls.py', last: 'discard the others: True | C2, C3: no point lost: True | the flawed product loses points: True'}
+          - {cmd: 'o6d4/rank2_system.py', last: 'algebra, base relations and all 30 lines proved over Q for the three sign cases, changed lines rejected: True'}
+          - {cmd: 'o6d4/rank2_bounds.py', last: 'all constants of Lemmas 28 to 30 hold: True'}
+          - {cmd: 'o6d4/rank2_box.py first ++', last: 'program 1, signs ++: pieces EMPTY 10 of 10 | pieces cover the range of e: True | start boxes contain the bounds of the lemmas: True'}
+          - {cmd: 'o6d4/rank2_box.py first +-', last: 'program 1, signs +-: pieces EMPTY 10 of 10 | pieces cover the range of e: True | start boxes contain the bounds of the lemmas: True'}
+          - {cmd: 'o6d4/rank2_box.py first -+', last: 'program 1, signs -+: pieces EMPTY 9 of 9 | pieces cover the range of e: True | start boxes contain the bounds of the lemmas: True'}
+          - {cmd: 'o6d4/rank2_box.py second ++', last: 'program 2, signs ++: pieces EMPTY 9 of 9 | pieces cover the range of e: True | start boxes contain the bounds of the lemmas: True'}
+          - {cmd: 'o6d4/rank2_box.py second +-', last: 'program 2, signs +-: pieces EMPTY 9 of 9 | pieces cover the range of e: True | start boxes contain the bounds of the lemmas: True'}
+          - {cmd: 'o6d4/rank2_box.py second -+', last: 'program 2, signs -+: pieces EMPTY 7 of 7 | pieces cover the range of e: True | start boxes contain the bounds of the lemmas: True'}
+          - {cmd: 'o6d4/rank2_controls.py', last: '36 points: (a) lost 0 and 0 of them | (b) said EMPTY 0 and 0 times | (c) EMPTY without the constants, both programs: True | (d) the false cut loses all points and says EMPTY each time: True'}
+          - {cmd: 'o4d6_sum_rule.py', last: 'sum rule, weights and one D6 set, exact over Q: True | controls fail: True'}
+          - {cmd: 'o4d6_tilt.py', last: 'three identities exact over Q: True | control fails: True'}
+          - {cmd: 'o4d6_normal_form.py', last: 'the 21 equations are equivalent to all equations at four values of a: True | control fails: True'}
+          - {cmd: 'o4d6_third.py', last: 'same span over Q: True | control differs: True | certified zero of the 21 equations, radius 2^-100: True | control has none: True | t4>0>t6 and e(2)+R^3: True | |C|^2/t4 in (0.3055,0.3056): True | mass^2 below -4.0886 V: True | Theorem 33 does not apply: True'}
           - {cmd: 'o6d4/rank3_search.py 3000 3 -1 1', last: 'at the zeros below 1e-6: True'}
     steps:
       - uses: actions/checkout@v4
