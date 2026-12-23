@@ -1,0 +1,40 @@
+name: Interval tests 48 (work in progress)
+on:
+  push:
+    branches: [interval-tests-48]
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 295
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - {group: zpos, shard: '0/8'}
+          - {group: zpos, shard: '1/8'}
+          - {group: zpos, shard: '2/8'}
+          - {group: zpos, shard: '3/8'}
+          - {group: zpos, shard: '4/8'}
+          - {group: zpos, shard: '5/8'}
+          - {group: zpos, shard: '6/8'}
+          - {group: zpos, shard: '7/8'}
+          - {group: zneg, shard: '0/8'}
+          - {group: zneg, shard: '1/8'}
+          - {group: zneg, shard: '2/8'}
+          - {group: zneg, shard: '3/8'}
+          - {group: zneg, shard: '4/8'}
+          - {group: zneg, shard: '5/8'}
+          - {group: zneg, shard: '6/8'}
+          - {group: zneg, shard: '7/8'}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Controls and search
+        shell: bash
+        env:
+          GROUP: ${{ matrix.group }}
+          SHARD: ${{ matrix.shard }}
+          PYTHONUNBUFFERED: '1'
+        run: python3 search/run.py 4.6 1200
