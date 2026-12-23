@@ -1,26 +1,44 @@
-name: checks
-on: [push, workflow_dispatch]
+name: Checks
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# One job for each program or class.  run_and_check.sh requires exactly one RESULT line in the output of a program, the line
+# "RESULT ALL CHECKS PASSED", and stops if the program ends with an error or if the word FAILED occurs.
 jobs:
   exact:
+    name: ${{ matrix.run }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
-      - run: pip install numpy
-      - run: cd programs && python torus_exact.py | tee exact.log && grep -q "formula A at all 81 nodes x 6: (True, None)" exact.log && grep -q "formula B at all nodes: (True, None)" exact.log && grep -q "must fail): False" exact.log
-      - run: cd programs && python torus_second.py
-  search:
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 29
     strategy:
       fail-fast: false
-      matrix: {sign: ["1", "-1"], seed: ["11", "12", "13"]}
+      matrix:
+        run:
+          - foundations.py
+          - potential.py
+          - solvable.py
+          - sl2_classes.py
+          - controls.py
+          - sector_exact.py
+          - sector_second.py
+          - classes_complete.py A4 A3+A1 2A2+A1 A2+2A1 2A2 A2+A1
+          - classes_complete.py 3A1
+          - classes_complete.py A2
+          - classes_complete.py 2A1
+          - second_solver.py A4 A3+A1 2A2+A1 A2+2A1 2A2 A2+A1
+          - second_solver.py 3A1
+          - second_solver.py A2
+          - second_solver.py 2A1
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
-      - run: pip install numpy
-      - run: cd programs && python su31.py && python su31b.py && python su31c.py > basis.log
-      - run: cd programs && python su31_scan.py ${{ matrix.seed }} ${{ matrix.sign }} 20000 1500
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install numpy python-flint==0.9.0
+      - run: ./run_and_check.sh python3 -u ${{ matrix.run }}

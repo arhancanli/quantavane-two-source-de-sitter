@@ -1,63 +1,182 @@
-# D=5: E6(6) on 27 = (15: A_ij) + (12: B^{i alpha}) of SL(6)xSL(2). Z^{MN} antisymmetric (351). Formulas of hep-th/0412173 as used in 2101.04149:
-# X_{MN}^P = d_{MNQ} Z^{PQ} + 10 d_{MQS} d_{NRT} d^{PQR} Z^{ST};  constraint Z^{MN} X_N = 0;  V ~ sum_M [ 5 tr X_M X_M + tr X_M X_M^T ].
-import numpy as np, itertools
-A=list(itertools.combinations(range(6),2)); ia={p:i for i,p in enumerate(A)}; ib=lambda i,a:15+2*i+a
-d=np.zeros((27,27,27)); a_,b_=np.sqrt(18/5),np.sqrt(9/10)
-def put(i,j,k,v):
-    for p in itertools.permutations((i,j,k)): d[p]=v
-for i,j in A:
-    for k,l in A:
-        if len({i,j,k,l})==4 and (k,l)>(i,j):
-            m,n=[x for x in range(6) if x not in (i,j,k,l)]
-            if (m,n)>(k,l): put(ia[i,j],ia[k,l],ia[m,n],round(np.linalg.det(np.eye(6)[[i,j,k,l,m,n]]))*a_/6)
-    put(ia[i,j],ib(i,0),ib(j,1),b_/3); put(ia[i,j],ib(i,1),ib(j,0),-b_/3)
-D2=d.reshape(27,729)
-def X(Z):     # X[...,M,N,P]
-    t=np.einsum('mnq,...pq->...mnp',d,Z)
-    u=np.tensordot(Z,d,([-1],[2]))            # ...S,N,R   (sum T)
-    v=np.einsum('...snr,pqr->...snpq',u,d,optimize=True)
-    return t+10*np.einsum('mqs,...snpq->...mnp',d,v,optimize=True)
-def gens():   # orthonormal sym (42) and antisym (36) generators of e6(6) in the 27; projector R/6 + tr R/18 - (5/3) d d R
-    rng=np.random.default_rng(0); out=[]
-    for sg,n in ((1,42),(-1,36)):
-        R=rng.normal(size=(n+3,27,27)); R=R+sg*R.transpose(0,2,1)
-        a=np.tensordot(R,d,([1],[1]))                         # a l m r   (R_kl d_mkr)
-        T=R/6+np.einsum('aii->a',R)[:,None,None]*np.eye(27)/18-(5/3)*np.einsum('almr,nlr->amn',a,d,optimize=True).transpose(0,2,1)*1.0
-        q,r=np.linalg.qr(T.reshape(n+3,729).T); k=np.abs(np.diag(r))>1e-9*np.abs(r[0,0]); assert k.sum()==n,(sg,k.sum()); out.append(q[:,k].T.reshape(n,27,27))
-    return out
-class E6:
-    def __init__(s):
-        s.P,s.K=gens(); s.T=np.concatenate([s.P,s.K]); a=np.tensordot(s.T,d,([1],[0]))        # T_np d_nrt -> a p r t
-        s.TE=np.einsum('aprt,pqr->aqt',a,d,optimize=True); s.w=np.r_[6*np.ones(42),-4*np.ones(36)]
-    def th(s,Z):       # Theta_{M alpha}; X_M = sum_alpha Theta T_alpha   (batch in front)
-        a=np.einsum('anp,...pq->...anq',s.T,Z,optimize=True)+10*np.einsum('aqt,...st->...aqs',s.TE,Z,optimize=True)
-        return np.tensordot(a.reshape(a.shape[:-2]+(729,)),D2,([-1],[1]))   # ... alpha, M
-    def V(s,A,B): return np.einsum('...am,...am,a->...',A,B,s.w)
-    def grad(s,Z):
-        t=s.th(Z); a=np.tensordot(t*s.w[:,None],d,([1],[0])); g=np.einsum('anp,anq->pq',s.T,a,optimize=True)+10*np.einsum('aqt,aqs->st',s.TE,a,optimize=True); return t,(g-g.T)/2
-    def hess(s,Z):
-        t,G=s.grad(Z); Za=act(s.P,Z); f=s.th(Za); g=2*np.einsum('amn,mn->a',Za,G); H=2*np.einsum('acm,bcm,c->ab',f,f,s.w,optimize=True)
-        # 2<G, t_a t_b Z> with t_a acting on Za[b]:  <G, t_a M + M t_a^T> = 2 <G, t_a M> for antisymmetric G, M
-        S=4*np.einsum('ank,bkn->ab',np.einsum('mn,amk->ank',G,s.P),Za,optimize=True); return s.V(t,t),g,H+(S+S.T)/2
-def inv(t): return np.abs(np.einsum('ma,abc->mbc',t,d)+np.einsum('nb,abc->anc',t,d)+np.einsum('pc,abc->abp',t,d)).max()
-def Y2Z(Y):
-    Z=np.zeros((27,27))
-    for i in range(6):
-        for j in range(6): Z[ib(i,0),ib(j,1)]+=Y[i][j]; Z[ib(i,1),ib(j,0)]-=Y[i][j]
-    return Z
-def act(t,Z): return t@Z+Z@np.swapaxes(t,-1,-2)
-def A1proj(e):
-    Z6=Y2Z(np.eye(6)); k1=act(e.K,Z6); rng=np.random.default_rng(1); c=rng.normal(size=(2,36,36)); k2=act(np.tensordot(c[0],e.K,1),np.tensordot(c[1],k1,1))
-    u,s,vt=np.linalg.svd(np.concatenate([Z6[None],k1,k2]).reshape(-1,729),full_matrices=False); return vt[s>1e-8*s[0]]
-if __name__=="__main__":
-    import time; t0=time.time(); e=E6(); rng=np.random.default_rng(2); R=rng.normal(size=(27,27)); Z=R-R.T
-    x=X(Z); print('dd=1',np.allclose(D2@D2.T,np.eye(27)),'| d invariant',inv(e.P[0])<1e-10,inv(e.K[0])<1e-10,'| X from Theta = X from printed formula',np.allclose(np.tensordot(e.th(Z),e.T,([0],[0])),x) or np.allclose(np.tensordot(e.th(Z),e.T,([0],[0])),x.transpose(0,2,1)))
-    c=rng.normal(size=42)*.3; t=np.tensordot(c,e.P,1); w,u=np.linalg.eigh(t); f=[]
-    for h in (1e-3,0,-1e-3): E=(u*np.exp(h*w))@u.T; y=e.th(E@Z@E.T); f.append(e.V(y,y))
-    v,g,H=e.hess(Z); print('finite differences vs formula: %.3f %.3f | %.2f %.2f'%((f[0]-f[2])/2e-3,g@c,(f[0]+f[2]-2*f[1])/1e-6,c@H@c)); Pi=A1proj(e); print('dimension of the A1 representation',len(Pi))
-    for nm,Y in (('SO(6)',[1]*6),('SO(3,3)',[1]*3+[-1]*3)):
-        Z=Y2Z(np.diag(Y)); v,g,H=e.hess(Z); L2=6/abs(v)
-        if nm=='SO(6)': nrm=-4/(np.linalg.eigvalsh(H)[0]*L2)     # normalisation fixed by the 20 of SO(6): m^2L^2=-4
-        m=np.linalg.eigvalsh(H)*L2*nrm; print(nm,'V %.3f |grad| %.1e'%(v,abs(g).max()),'constraint %.1e'%abs(np.tensordot(Z,e.th(Z),([1],[1]))).max(),'m^2L^2:',[(float(q),int((abs(m-q)<1e-3).sum())) for q in sorted(set(np.round(m,3)))])
-        tA=act(e.P,Z).reshape(42,729)@Pi.T; Q=tA@tA.T; print('   |A1|^2/|Theta|^2 = %.4f'%(((Z.ravel()@Pi.T)**2).sum()/(Z**2).sum()),*( ['; sGoldstino directions: rank %d, mean m^2L^2 = %.4f'%(np.linalg.matrix_rank(Q,1e-8),(Q*H).sum()/np.trace(Q)*L2*nrm)] if np.trace(Q)>1e-9 else ['; none']))
-    print('seconds after import %.2f'%(time.time()-t0))
+"""E6 on the 27, built from the cubic form det a + det b + det c - tr(abc) of three 3x3 matrices.  Integers and rationals only.
+
+Conventions.  d = matrix of the cubic form, entries 0, 1, -1, with d_{MPQ} d_{NPQ} = 10 delta_{MN}.  Elements of e6 are 27x27 matrices acting on
+column vectors of the 27.  An embedding tensor is an antisymmetric matrix Z (the 351); g in e6 acts by g Z + Z g^T.
+X[M] (matrix) = the generator that the vector e_M gauges:  X[M]^P_N = d_{MNQ} Z^{PQ} + d_{MQS} Z^{ST} d_{NRT} d_{PQR}.
+Quadratic constraint: sum_N Z^{MN} X[N] = 0."""
+import collections, itertools
+import numpy as np
+from flint import fmpq, fmpq_mat
+
+def ix(s, i, j): return 9*s + 3*i + j
+
+def cubic():
+    d = np.zeros((27, 27, 27), np.int64)
+    perms = list(itertools.permutations(range(3)))
+    sign = {q: round(np.linalg.det(np.eye(3)[list(q)])) for q in perms}
+    for s in range(3):
+        for q in perms:
+            for o in perms:
+                d[ix(s, o[0], q[o[0]]), ix(s, o[1], q[o[1]]), ix(s, o[2], q[o[2]])] = sign[q]
+    for i, j, k in itertools.product(range(3), repeat=3):
+        for q in itertools.permutations((ix(0, i, j), ix(1, j, k), ix(2, k, i))): d[q] = -1
+    return d
+
+d = cubic(); df = d.astype(float); ONE = np.eye(27, dtype=np.int64)
+assert (np.einsum('mkl,nkl->mn', d, d) == 10*ONE).all()
+
+def proj18(R):
+    """18 times the orthogonal projection of a 27x27 matrix on e6 (checked in foundations.py)."""
+    q = np.einsum('kl,mkp,nlp->nm', R.astype(float), df, df, optimize=True)
+    return 3*R + np.trace(R)*ONE - 3*np.rint(q).astype(np.int64)
+
+def elem(a, b):
+    R = np.zeros((27, 27), np.int64); R[a, b] = 1; return proj18(R)
+
+def in_e6(t):
+    y = np.tensordot(t, d, ([0], [0])); return not (y + y.transpose(1, 0, 2) + y.transpose(1, 2, 0)).any()
+
+def X_of(Z):
+    """Integer array x[M,P,N] = X[M]^P_N.  All intermediate numbers are far below 2^53."""
+    z = Z.astype(float); a = np.einsum('mnq,pq->mpn', df, z)
+    u = np.tensordot(np.tensordot(df, z, ([2], [0])), df, ([2], [2]))          # u[m,q,n,r] = d[m,q,s] Z[s,t] d[n,r,t]
+    return np.rint(a + np.tensordot(u, df, ([1, 3], [1, 2])).transpose(0, 2, 1)).astype(np.int64)
+
+# ---- roots
+WT = np.array([np.diag(elem(a, a)) for a in range(27)])                        # WT[:,a] = weight of e_a (redundant coordinates)
+ROOT = {}
+def _roots():
+    for a in range(27):
+        for b in range(27):
+            if a != b:
+                t = elem(a, b)
+                if t.any(): ROOT.setdefault(tuple(WT[:, a] - WT[:, b]), t//abs(t).max())
+_roots()
+assert len(ROOT) == 72
+_f = np.random.default_rng(7).integers(-999, 999, size=27)
+POS = [r for r in ROOT if np.dot(_f, r) > 0]; assert len(POS) == 36
+_ps = set(POS); SIMPLE = [r for r in POS if not any(tuple(np.array(r) - np.array(q)) in _ps for q in POS)]; assert len(SIMPLE) == 6
+ES = [ROOT[r] for r in SIMPLE]; HS = [x@x.T - x.T@x for x in ES]
+CARTAN = np.array([[int(np.trace(a@b))//6 for b in HS] for a in HS])
+
+def dynkin_type(nodes):
+    """Type of the subdiagram on the given nodes, read off from the Cartan matrix."""
+    left = set(nodes); out = []
+    while left:
+        comp = [left.pop()]
+        for i in comp:
+            new = [j for j in left if CARTAN[i, j]]; comp += new; left -= set(new)
+        deg = sorted(sum(1 for j in comp if j != i and CARTAN[i, j]) for i in comp); n = len(comp)
+        if deg[-1] <= 2: out.append('A%d' % n)
+        else:
+            c = next(i for i in comp if sum(1 for j in comp if j != i and CARTAN[i, j]) == 3); arms = []
+            for s in [j for j in comp if j != c and CARTAN[c, j]]:
+                k = [c, s]
+                while True:
+                    nx = [j for j in comp if j not in k and CARTAN[k[-1], j]]
+                    if not nx: break
+                    k.append(nx[0])
+                arms.append(len(k) - 1)
+            arms.sort(); out.append('D%d' % n if arms[:2] == [1, 1] else 'E%d' % n if arms[:2] == [1, 2] else '?')
+    c = collections.Counter(out)
+    return '+'.join(('%d' % c[k] if c[k] > 1 else '') + k for k in sorted(c, key=lambda s: (-int(s[1:]), s)))
+
+assert dynkin_type(range(6)) == 'E6' and round(np.linalg.det(CARTAN)) == 3
+
+def nodes_of_type(name):
+    return next(list(q) for k in range(1, 7) for q in itertools.combinations(range(6), k) if dynkin_type(q) == name)
+
+def principal_sl2(nodes):
+    c = np.rint(np.linalg.solve(CARTAN[np.ix_(nodes, nodes)].astype(float), 2*np.ones(len(nodes)))).astype(int)
+    E = sum(ES[i] for i in nodes); F = sum(int(x)*ES[i].T for x, i in zip(c, nodes)); H = E@F - F@E
+    assert (H@E - E@H == 2*E).all() and (H@F - F@H == -2*F).all(); return E, F, H
+
+# ---- exact linear algebra
+def rref(rows):
+    """Reduced row echelon form over Q; returns (rows as lists of fmpq, pivots)."""
+    if not len(rows): return [], []
+    M, r = fmpq_mat([[x if isinstance(x, fmpq) else fmpq(int(x)) for x in q] for q in rows]).rref(); n = M.ncols(); out = []; piv = []
+    for i in range(r):
+        q = [M[i, j] for j in range(n)]; out.append(q); piv.append(next(j for j in range(n) if q[j] != 0))
+    return out, piv
+
+def nullspace(rows, n):
+    """Integer basis of the null space; the k-th vector is the only one with a non-zero entry at the k-th free column."""
+    R, piv = rref(rows); out = []; free = [j for j in range(n) if j not in piv]
+    for f in free:
+        v = [fmpq(0)]*n; v[f] = fmpq(1)
+        for q, p in zip(R, piv): v[p] = -q[f]
+        l = 1
+        for x in v: l = l*int(x.q)//int(np.gcd(l, int(x.q)))
+        out.append([int(x*l) for x in v])
+    return out, free
+
+class Sector:
+    """All embedding tensors invariant under the principal sl2 of the Levi subalgebra on the given nodes.
+    U: integer basis (weight vectors of the torus of the centraliser), W: weights, X: generators, eqs: consequences of the quadratic constraint
+    (as dictionaries {(i,j): coefficient}), lforms: the sl2-component of Theta as linear forms, cent: basis of the centraliser, act: its action on U."""
+    def __init__(self, nodes, seed=1):
+        self.nodes = list(nodes); self.type = dynkin_type(nodes); self.E, self.F, self.H = E, F, H = principal_sl2(self.nodes); h = np.diag(H)
+        lam = np.array([np.diag(x) for x in HS]).T; m3 = np.rint(3*lam@np.linalg.inv(CARTAN)).astype(int); assert (m3@CARTAN == 3*lam).all()
+        oth = [k for k in range(6) if k not in self.nodes]; tw = m3[:, oth]                                 # weights under the torus commuting with the sl2
+        bl = collections.defaultdict(list)
+        for a in range(27):
+            for b in range(a + 1, 27):
+                if h[a] + h[b] == 0: bl[tuple(int(x) for x in tw[a] + tw[b])].append((a, b))
+        U, W, P = [], [], []
+        for w, prs in sorted(bl.items()):
+            Zs = []
+            for a, b in prs: Z = np.zeros((27, 27), np.int64); Z[a, b] = 1; Z[b, a] = -1; Zs.append(Z)
+            M = np.array([(E@Z + Z@E.T).ravel() for Z in Zs]).T; M = np.unique(M[M.any(1)], axis=0)
+            vs, free = nullspace(M.tolist(), len(prs))
+            for v, f in zip(vs, free): U.append(sum(x*Z for x, Z in zip(v, Zs))); W.append(w); P.append((prs[f], v[f]))
+        for Z in U: assert not (E@Z + Z@E.T).any() and not (F@Z + Z@F.T).any()
+        self.U = np.array(U); self.W = W; self.P = P; self.n = n = len(U); self.X = np.array([X_of(Z) for Z in U])
+        # sl2-component of Theta: the numbers tr(X[M] s), s in the sl2
+        cov = np.stack([np.einsum('imab,ba->im', self.X, s) for s in (E, F, H)], 1).reshape(n, -1); self.lforms = rref(np.unique(cov.T, axis=0).tolist())[0]
+        # centraliser of the sl2: torus and root vectors
+        cen = [np.diag(tw[:, k]) for k in range(len(oth))]; ctype = ['t']*len(oth); rb = collections.defaultdict(list); cw = [(0,)*len(oth)]*len(oth)
+        for r, t in ROOT.items():
+            if (H@t == t@H).all():
+                a, b = np.argwhere(t)[0]; w = tuple(int(x) for x in tw[a] - tw[b])
+                if any(w): rb[w].append(t)
+        for w, ts in sorted(rb.items()):
+            M = np.array([(E@t - t@E).ravel() for t in ts]).T; M = np.unique(M[M.any(1)], axis=0)
+            for v in nullspace(M.tolist(), len(ts))[0]: cen.append(sum(x*t for x, t in zip(v, ts))); ctype.append('r'); cw.append(w)
+        self.cent, self.ctype, self.cw = cen, ctype, cw
+        for g in cen: assert not (g@E - E@g).any() and not (g@F - F@g).any() and in_e6(g)
+        self.act = [self.matrix(g) for g in cen]
+        # consequences of the quadratic constraint: random integer combinations of its components, weight by weight
+        rng = np.random.default_rng(seed); pr = rng.integers(-3, 4, size=(729, 84)); mr = rng.integers(-3, 4, size=(27*84, 400))
+        Xr = (self.X.reshape(n, 27, 729)@pr).astype(float); Uf = self.U.astype(float); wk = collections.defaultdict(list); self.eqs = []
+        for i in range(n):
+            for j in range(i, n): wk[tuple(x + y for x, y in zip(W[i], W[j]))].append((i, j))
+        for w, ks in sorted(wk.items()):
+            rows = []
+            for i, j in ks:
+                c = Uf[i]@Xr[j]; c = c + Uf[j]@Xr[i] if i != j else c; rows.append(np.rint(c).astype(np.int64).ravel())
+            M = np.array(rows)@mr[:, :min(400, len(ks) + 12)]
+            if M.any(): self.eqs += [{k: x for k, x in zip(ks, r) if x != 0} for r in rref(M.T.tolist())[0]]
+    def matrix(self, g):
+        """Action of g on U: list of rows of fmpq; checked to be exact."""
+        Y = [g@Z + Z@g.T for Z in self.U]; A = [[fmpq(int(y[p]), int(q)) for y in Y] for p, q in self.P]
+        l = 1
+        for r in A:
+            for x in r: l = l*int(x.q)//int(np.gcd(l, int(x.q)))
+        AI = np.array([[int(x*l) for x in r] for r in A], np.int64).reshape(self.n, self.n); assert (np.tensordot(AI.T, self.U, 1) == l*np.array(Y)).all(); return A
+    def tensor(self, c):
+        """Integer Z and X for coefficients c (rationals), scaled by the common denominator."""
+        c = [x if isinstance(x, fmpq) else fmpq(int(x)) for x in c]; l = 1
+        for x in c: l = l*int(x.q)//int(np.gcd(l, int(x.q)))
+        v = [int(x*l) for x in c]; Z = sum(a*u for a, u in zip(v, self.U)); return Z, sum(a*u for a, u in zip(v, self.X))
+
+def rank_mod(M, p=2147483629):
+    """Rank modulo the prime p: a lower bound for the rank over Q."""
+    M = np.array(M, dtype=np.int64) % p; r = 0
+    for k in range(M.shape[1]):
+        q = np.nonzero(M[r:, k])[0]
+        if len(q) == 0: continue
+        q = q[0] + r; M[[r, q]] = M[[q, r]]; M[r] = M[r]*pow(int(M[r, k]), p - 2, p) % p; o = np.nonzero(M[r+1:, k])[0] + r + 1
+        M[o] = (M[o] - M[o, k][:, None]*M[r] % p) % p; r += 1
+        if r == M.shape[0]: break
+    return r
