@@ -1,0 +1,26 @@
+name: Interval computations 4 (work in progress)
+on:
+  push:
+    branches: [interval-tests-4]
+permissions:
+  contents: read
+jobs:
+  weights:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd weights && CXX=clang++ python3 run.py 2>&1 | cut -c1-900
+  disc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        c: ['certA.py 3/16 1/8', 'certA.py 0 0', 'certB.py 3/16 1/8', 'certB.py 0 0']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy scipy python-flint mpmath
+      - run: set -o pipefail; python disc/${{ matrix.c }} 2>&1 | cut -c1-1200
