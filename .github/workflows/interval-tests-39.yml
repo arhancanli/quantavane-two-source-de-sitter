@@ -1,0 +1,27 @@
+name: Interval tests 43 (work in progress)
+on:
+  push:
+    branches: [interval-tests-43]
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 295
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {group: corner, shard: '0/3'}
+          - {group: corner, shard: '1/3'}
+          - {group: corner, shard: '2/3'}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Controls and search
+        shell: bash
+        env:
+          GROUP: ${{ matrix.group }}
+          SHARD: ${{ matrix.shard }}
+          PYTHONUNBUFFERED: '1'
+        run: python3 search/run.py 4.6 1200
