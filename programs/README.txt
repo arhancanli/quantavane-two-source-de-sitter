@@ -1,9 +1,9 @@
 Programs for "De Sitter solutions of the smeared type II equations with two intersecting source sets"
 (group manifolds, constant fluxes, smeared sources)
-Arhan Canli, Quantavane, preprint, version 3.1, 23 December 2026
+Arhan Canli, Quantavane, preprint, version 3.2, 23 December 2026
 
 Needs Python 3 with numpy, mpmath and python-flint (tested with python-flint 0.9.0). Each command runs in seconds to about a minute and
-under 150 MB; the two searches in o6d4 take a few minutes and need a C++ compiler (clang++). Lam is the cosmological constant, R_{mu nu} = Lam g_{mu nu}; g_s is absorbed in the RR fluxes; t = g_s T10/(p+1).
+under 150 MB; the searches in o6d4 take longer (see below) and need a C++ compiler (clang++). Lam is the cosmological constant, R_{mu nu} = Lam g_{mu nu}; g_s is absorbed in the RR fluxes; t = g_s T10/(p+1).
 Class names are those of arXiv:2201.04152: m57 = O5 along 12 and O7 along 2456, s66 = O6 along 123 and O6 along 145,
 s55 = O5 along 12 and 34, m46 = O4 along 4 and O6 along 123, m4 = O4 along 4 and D6 along 123, s6 = O6 along 123 and D6 along 145 (the paper and the programs for it use D6 along 345, the same up to
 the names of e1 and e3).
@@ -39,7 +39,7 @@ Files for the solutions with O4/D6, O5/D5 and O5/D7 (Sections 4, 5, 13 and 14 of
   torus_potential.py        the four-dimensional potential from scratch, its gradient in 84 directions, and a control; shares no code with the others
   torus_tachyon_cert.py     Proposition 12: second derivative of the potential in one direction, in ball arithmetic, for the three solutions
   torus_coupling.py         Proposition 14: kappa and the constants in ball arithmetic; the count of the O4-planes on 1500 random lattices
-  torus_family.py           floating point: the two surfaces of O4/D6 solutions, their smallest t4, |t6|, kappa, and the smallest mass^2/V at sampled points
+  torus_family.py           floating point: the first two of the three known surfaces of O4/D6 solutions, their smallest t4, |t6|, kappa, and the smallest mass^2/V at sampled points
   torus_branch2.txt         a point on the second surface (starting point for torus_family.py)
   torus_dual_frame_constants.py  Section 14: all constants in ball arithmetic, and the exponents of the rescaling in Proposition 15
   torus_dual_frame_integers.py   Section 14, the example with n_1 = 20: Newton iteration from the 18 integers and five-digit data (torus_dual_frame_start.txt),

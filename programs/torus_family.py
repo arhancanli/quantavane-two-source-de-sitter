@@ -2,7 +2,7 @@
 Frame: [X,e5]=al<e1,X>e4, [e4,e5]=nu e1+c e2; e2,e3,e6 central; the D6-branes are transverse to e4, e5 and n=(n1 e1+n2 e2+n6 e6)/|n|, T=-t6.
 Continuation: directed walks (to the smallest t4, |t6|, kappa and to large t4, T) and random walks.  At the sampled points:
 all residuals, the dimension of the solution set, kappa=t4/(om|C|) with |C|^2=H136^2+H236^2, and the smallest mass^2/V of the 33 scalars that enter V.
-The solutions form two surfaces; a point of the second one is in torus_branch2.txt (found by random starts with torus_search_restricted.py)."""
+This program samples the first two of the three surfaces of solutions that we know (Section 13); a point of the second one is in torus_branch2.txt (found by random starts with torus_search_restricted.py)."""
 import numpy as np
 from itertools import combinations
 import torus_search_restricted as R

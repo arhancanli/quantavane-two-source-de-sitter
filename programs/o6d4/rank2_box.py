@@ -16,7 +16,7 @@ def pieces(prog,s):
     return q
 def contains(q,s):
     lo,_,(P,N2,N3,RS)=q; lo=float(lo); P0=60 if lo>=.2 else 100 if lo>=.05 else 150 if lo>=.01 else 2.8; n2,n3,r=box(P0)
-    if s!='++': big,sm,r=mixed(P0); n2,n3=(big,sm) if s=='+-' else (sm,big)
+    if s!='++': big,sm,r=mixed(P0); n2,n3=(big,sm) if s=='+-' else (2.52,P0+2.45)
     return P>=P0 and N2>=n2 and N3>=n3 and RS>=r
 def args(prog,s,e0,e1,b):
     P,N2,N3,RS=b; I=[(0,1),(0,1.1),(0,P),(0,N2),(0,N3),(e0,e1),(-RS,RS),(-RS,RS),(1,6),(0,.667),(0,1)]

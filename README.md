@@ -66,7 +66,7 @@ This needs a correction: SL(2,R) has cocompact lattices (Borel 1963). The paper 
 - Structure (proved by hand): in every solution with Lambda >= 0 the Lie algebra is given by a symmetric 3x3 matrix Q, and tr Q < 0. Nilpotent algebras are excluded.
 - Rank of Q at most one: no de Sitter solution. This is computer-assisted: exact algebra reduces the problem to 15 numbers and 18 relations, bounds are found by hand, and two separately written programs with interval arithmetic show that nothing is left.
 - Rank three, with the direction of the D4-branes as an axis of rotation of algebra and metric: no solution with Lambda >= 0 (proved by hand).
-- New in version 3.2. Rank two, if the direction of the D4-branes is an eigenvector of Q and of the matrix of the metric: no de Sitter solution. This is computer-assisted: bounds by hand put every solution into a bounded box in 11 letters, and two programs with interval arithmetic that share no code show that the box is empty.
+- New in version 3.2. Rank two, if the direction of the D4-branes is an eigenvector of Q and of the matrix of the metric: no de Sitter solution. This is computer-assisted: bounds by hand put every solution into a bounded box in 11 letters, and two separately written programs with interval arithmetic show that the box is empty.
 - Open: the rest of rank two, and rank three without the symmetry above. Random searches there found nothing (numerical). Our earlier search missed four classes, so this proves nothing.
 - Nothing of this is in Lean.
 
@@ -77,7 +77,7 @@ In version 3.0 the numbers of the sections from 3 on and of the propositions fro
 **What is new in version 3.2.**
 
 - Section 17: O6-planes with D4-branes, rank two, one sector (Theorem 25).
-- Section 18: O4-planes with D6-branes. A sum rule for every solution (Theorem 31): with S the symmetric part of ad(e4), |S|^2 = 4 Lambda plus two squares, so |S|^2 > 4 Lambda, and |S|^2 < 6 Lambda implies a tachyon. A criterion for instability when ad(e4) has rank one (Theorem 33). A new solution on a third surface, proved to exist and to be unstable (Theorem 34).
+- Section 18: O4-planes with D6-branes. A sum rule for every solution (Theorem 31): with S the symmetric part of ad(e4), |S|^2 = 4 Lambda plus two squares, so |S|^2 > 4 Lambda, and |S|^2 < 6 Lambda implies a tachyon. A criterion for instability when ad(e4) has rank one (Theorem 33). A new solution, proved to exist and to be unstable (Theorem 34); numerically it lies on a third surface.
 - Correction: up to version 3.1 we said that the O4/D6 solutions we found form two surfaces. There are at least three; we had missed one.
 - The numbers of the earlier theorems and propositions do not change. The sections after Section 16 have new numbers.
 
@@ -156,6 +156,7 @@ python3 o6d4/relations.py       # Section 16, rank one: the 18 relations and the
 python3 o6d4/constraints.py     # Section 16, rank one: every line that the search uses, exact
 python3 o4d6_sum_rule.py        # Section 18, O4/D6: the sum rule, exact identities between polynomials
 python3 o4d6_tilt.py            # Section 18: the second derivatives in the tilted directions, exact
+python3 o4d6_normal_form.py     # Section 18: the 21 equations against all ten-dimensional equations, exact at four values of a
 python3 o4d6_third.py           # Section 18: the solution on the third surface: complete over the rationals, existence test, instability
 python3 o6d4/rank2_system.py    # Section 17, rank two: the system of the search, exact
 python3 o6d4/rank2_bounds.py    # Section 17: the constants of the bounds by hand
@@ -163,7 +164,7 @@ python3 o6d4/rank2_box.py first ++   # Section 17: the search with interval arit
 python3 o6d4/rank2_controls.py  # Section 17: the controls of both programs with known points
 python3 o6d4/search.py first    # Section 16, rank one: the search with interval arithmetic; second program: search.py second (needs clang++)
 ```
-`programs/README.txt` lists all commands and the last line each one must print. Each runs in seconds to about a minute, except the searches with interval arithmetic in `o6d4`, which take a few minutes each.
+`programs/README.txt` lists all commands and the last line each one must print. Each runs in seconds to about a minute, except the searches with interval arithmetic in `o6d4`, which take from some minutes to more than a quarter of an hour, depending on the processor.
 
 The companion paper on one source set is [quantavane-classical-de-sitter](https://github.com/arhancanli/quantavane-classical-de-sitter).
 
