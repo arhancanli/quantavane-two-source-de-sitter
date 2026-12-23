@@ -1,0 +1,17 @@
+ten-dimensional frames 12
+  IIA                          IIA {'1/g': '1/2', 'P': '1/2', 'n1': '1/2', 'Prop. 13': '1/2'}
+  IIA.TP                       IIA {'1/g': '1/2', 'P': '1/2', 'n1': '1/2', 'Prop. 13': '1/2'}
+  IIA.Tk                       IIB {'1/g': '1/3', 'P': '1/3', 'k': '1/3', 'n1': '1/3', 'Prop. 13': '1/3'}
+  IIA.Xk                       IIA {'1/g': '1/4', 'P': '1/4', 'k': '1/4', 'L5': '1/4', 'n1': '1/4', 'Prop. 17': '1/4'}
+  IIA.TP.Tk                    IIB {'1/g': '1/3', 'P': '1/3', 'k': '1/3', 'n1': '1/3', 'Prop. 13': '1/3'}
+  IIA.TP.Xk                    IIA {'A': '1/2', 'B': '1/2', 'n1': '1/2', 'Prop. 13': '1/2', 'Prop. 17': '1/2'}
+  IIA.Tk.S                     IIB {'P': '1/2', 'k': '1/2', 'n1': '1/2', 'Prop. 13': '1/2'}
+  IIA.Xk.TP                    IIA {'1/g': '1/4', 'P': '1/4', 'k': '1/4', 'L5': '1/4', 'n1': '1/4', 'Prop. 17': '1/4'}
+  IIA.TP.Tk.S                  IIB {'P': '1/2', 'k': '1/2', 'n1': '1/2', 'Prop. 13': '1/2'}
+  IIA.TP.Xk.TP                 IIA {'P': '1/4', 'k': '1/4', 'A': '1/4', 'B': '1/4', 'Prop. 17': '1/4'}
+  IIA.Tk.S.TP                  IIB {'1/g': '1/3', 'P': '1/3', 'L5': '1/3', 'n1': '1/3', 'Prop. 17': '1/3'}
+  IIA.TP.Tk.S.TP               IIB {'P': '1/2', 'L5': '1/2', 'n1': '1/2', 'Prop. 17': '1/2'}
+  eleven dimensions from IIA {'R11': '1/3', 'P': '1/3', 'L5': '1/3', 'n1': '1/3', 'Prop. 17': '1/3'}
+  eleven dimensions from IIA.TP {'k': '1/3', 'A': '1/3', 'B': '1/3', 'n1': '1/3', 'Prop. 13': '1/3', 'Prop. 17': '1/3'}
+  eleven dimensions from IIA.Xk.TP {'R11': '1/6', 'P': '1/6', 'k': '1/3', 'A': '1/6', 'B': '1/6', 'Prop. 17': '1/6'}
+RESULT frames 12 + 3, without certificate 0, certificates that do not use Proposition 17: 6

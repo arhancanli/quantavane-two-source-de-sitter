@@ -1,0 +1,10 @@
+t4 489.009063424 T 25.656156306; largest residual of each group: tr1 3e-14 tr2 0e+00 dH 2e-15 dF2 4e-15 BI4 6e-14 Ein 3e-14 Heq 3e-14 F2eq 0e+00 F4eq 2e-26
+periods - integers, largest |difference| 1.7e-10 | n1=20.0000000 Q=32.0000000 h12=342378.0000000 h13=-310686.0000000 h23=98474.0000000 m12=2.0000000 m13=0.0000000 m23=0.0000000 phi1=-2234.0000000 phi2=160.0000000 s12=0.0000000 s13=0.0000000 s23=2.0000000 psi1=-310.0000000 psi2=260.0000000 N3=4.0000000
+  final frame coupling                     min 0.019017 max 0.029779
+  final frame shortest loop (T^5, coeff<=2) min 9.3896 max 13.833
+  final frame dual circle                  min 39.306 max 43.123
+  final frame Lambda^(-1/2)                min 51962 max 62234
+  final frame V_K orthogonal to w,y4       min 3698.6 max 6354.3
+  final frame volume of M                  min 1.5491e+11 max 2.6482e+11
+H through the central torus at x->0+: half of 16 units / V_K = 0.002163 ; in units of Lambda^(1/2): squared 12632.2 = 25.83 t4 ; l_s*|H| = 0.00034
+RESULT field equations below 1e-11: True | integers to 1e-6: True | coupling from 0.0190 to 0.0298, every loop above 9.38: True | 25.83 t4 at the planes: True | all: True

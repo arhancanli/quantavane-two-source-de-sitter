@@ -1,0 +1,19 @@
+five-digit start: field equations 1.1e-02, integers off by at most 2.3e+01
+  Newton step 0: residual 1.1e-02, step 4.9e-04, rank 52 of 54 unknowns
+  Newton step 1: residual 1.4e-07, step 1.7e-04, rank 52 of 54 unknowns
+  Newton step 2: residual 6.6e-10, step 2.6e-10, rank 52 of 54 unknowns
+  Newton step 3: residual 8.5e-14, step 2.9e-12, rank 52 of 54 unknowns
+from the integers: field equations 2.0e-13, integers 2.9e-10, t4 489.0090634, -t6 25.6561563
+type IIA (units 2 pi l_s): g_s 0.1682, l 0.00320, l4 147.4, L5 3.464e+05, g_s/(n1 l) 2.6293
+  coupling g' after T-duality              40.019 to 52.585
+  g' |C0'|                                 0 to 0.43788
+  coupling g'' after S-duality             0.019017 to 0.029779
+  shortest closed loop on the fibre T^5    9.3896 to 13.833
+  dual circle                              39.306 to 43.123
+  L5                                       47772 to 57215
+  Lam^(-1/2)                               51962 to 62234
+F4 on (y4,x,ki,kj) and on (y4,K), means over x: largest 5e-10 (amplitudes up to 8.0e+06); F2 on (x,k3) 498.905 in the mean
+leg of F1' on k3: 1.8e-05 per circle, largest |C0'| 1.1e-02
+flux of F4 through w x K between the planes: smeared 2.620 sin; with 16 O4-planes 8 -2.473 sin (theta from 0 to pi)
+|F4|^2/(t4 Lam): smeared 0.466; with O4-planes at least 25.83 at the planes, 7.14 everywhere, 13.45 in the mean
+RESULT field equations below 1e-11: True | 18 even integers to 1e-6: True | g'' from 0.0190 to 0.0298, every loop above 9.38: True | 25.83 t4 at the planes, above 7.1 t4 everywhere: True | all: True

@@ -1,0 +1,26 @@
+theta=pi/3: c                                              [0.5556277839 +/- 4.38e-11]   between 0.5556 and 0.5557: True
+   constant in l V_K <= X/m_2                              [6.219848541 +/- 2.07e-10]   between 6.21 and 6.23: True
+   (theta/4 omega)^2 t4                                    [0.7175601846 +/- 4.69e-11]   between 0.717 and 0.718: True
+theta=pi/2: c                                              [0.7700921034 +/- 4.14e-12]   between 0.7700 and 0.7701: True
+   constant in l V_K <= X/m_2                              [5.608193699 +/- 2.59e-10]   between 5.60 and 5.61: True
+   (theta/4 omega)^2 t4                                    [1.614510415 +/- 4.56e-10]   between 1.61 and 1.62: True
+theta=2pi/3: c                                             [0.8764196346 +/- 2.71e-11]   between 0.8763 and 0.8765: True
+   constant in l V_K <= X/m_2                              [4.999810181 +/- 1.97e-11]   between 4.99 and 5.01: True
+   (theta/4 omega)^2 t4                                    [2.870240739 +/- 4.13e-10]   between 2.86 and 2.88: True
+theta=2pi: c                                               [2.629258904 +/- 2.82e-10]   between 2.6292 and 2.6293: True
+   (theta/4 omega)^2 t4                                    [25.83216665 +/- 2.72e-9]   between 25.83 and 25.84: True
+theta=pi: (theta/4 omega)^2 t4                             [6.458041662 +/- 1.79e-10]   between 6.45 and 6.46: True
+1/c, theta=pi/3                                            [1.799766010 +/- 4.44e-10]   between 1.79 and 1.80: True
+1/c, theta=2pi                                             [0.3803353099 +/- 1.78e-11]   between 0.380 and 0.381: True
+om/|a|                                                     [1.314000503 +/- 7.09e-11]   between 1.314 and 1.3141: True
+g'/n_1 on the torus, smallest                              [2.000957304 +/- 2.75e-10]   between 2.00 and 2.01: True
+g''n_1 on the torus, smallest                              [0.3803353099 +/- 1.78e-11]   between 0.380 and 0.381: True
+g''n_1 on the torus, largest                               [0.5955826381 +/- 4.06e-11]   between 0.595 and 0.596: True
+largest g'|C0'|                                            [0.4378760438 +/- 2.94e-11]   between 0.437 and 0.438: True
+smeared |F4|^2/t4                                          [0.4657092052 +/- 6.34e-12]   between 0.465 and 0.467: True
+t4 L5^2, theta=2pi                                         [413.3146664 +/- 4.35e-8]   between 413.3 and 413.4: True
+L5 Lam^(1/2), theta=2pi                                    [0.9193522397 +/- 2.14e-11]   between 0.919 and 0.920: True
+t4 L5^2/32                                                 [12.91608332 +/- 3.65e-9]   between 12.91 and 12.92: True
+F2(e5,.) on the kernel of F2 on K, modulus                 [4.381419009 +/- 8.06e-11]   between 4.38 and 4.39: True
+exponents of j: {'n1': '1', 'h': '1', 'h_shift': '1', 'm': '0', 'phi': '0', 'phi_shift': '0', 's': '0', 'psi': '0', 'N': '0', 'Q': '0'} g' 1 lengths in the S-dual frame {'dual_circle': '0', 'l4': '0', 'k': '0', 'L5': '0'}
+RESULT constants as printed: True | rescaling: True

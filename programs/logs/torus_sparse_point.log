@@ -1,0 +1,33 @@
+  4 Lam                4                    = t4+t6-PP-GG                                                         4.00000      4.00000
+  dilaton              3*PP+GG              = 2*HH+t4+3*t6                                                      648.30559    648.30559
+  dF2 on 456           -t6                  = n1*p2+n2*p4                                                        29.37516     29.37516
+  dF4-H F2 on 12356    t4                   = -a1*g4-a2*g3+a3*g1+h1*p6-h2*p4+h3*p3-h4*p1                        379.89201    379.89201
+  dH                   n1*h3                = -n2*h4                                                              3.33867      3.33867
+  F2 equation          a1*p1+a2*p5          = h1*g2+h4*g4                                                       -28.61898    -28.61898
+  H equation e14       a2*h2                = p3*g2+p4*g3                                                         5.77943      5.77943
+  H equation e24       a1*h1                = a3*h5+p1*g2+p2*g3-p6*g4                                           130.08764    130.08764
+  H equation e34       a1*h2                = p4*g4                                                               4.96523      4.96523
+  Einstein 12          n1*n2                = h3*h4+p1*p3+p2*p4                                                   5.18772      5.18772
+  Einstein 13          a1*a2                = g3*g4-p1*p5-p2*p6                                                 124.58902    124.58902
+  Einstein 16          a1*a3                = h1*h5-g1*g4                                                        48.99716     48.99716
+  Einstein 23          h1*h2                = -(p3*p5+p4*p6)                                                      6.03450      6.03450
+  Einstein 35          h4*h5                = g1*g2                                                               2.28326      2.28326
+  Einstein 36          a2*a3                = -g1*g3                                                             57.03176     57.03176
+  Einstein 56          h2*h3+g2*g3          = -(p1*p2+p3*p4+p5*p6)                                               -4.47597     -4.47597
+  Einstein 11          n1**2-a1**2          = h1**2+h2**2+h3**2+p1**2+p2**2+g1**2+g2**2+g3**2+t6-b              -60.12315    -60.12315
+  Einstein 22          n2**2                = h1**2+h4**2+h5**2+p3**2+p4**2+GG+t6-b                               0.57366      0.57366
+  Einstein 33          -a2**2               = h2**2+h3**2+h4**2+p5**2+p6**2+g1**2+g4**2+t6-b                   -145.01925   -145.01925
+  Einstein 44          AA-NN                = GG+t4-b                                                           226.99764    226.99764
+  Einstein 55          -AA-NN-2*a1*n1       = h1**2+h2**2+h5**2+p1**2+p3**2+p5**2+g2**2-b                      -180.24732   -180.24732
+  Einstein 66          -a3**2               = h3**2+h4**2+h5**2+p2**2+p4**2+p6**2+g3**2+g4**2-b                 -22.42890    -22.42890
+22 numbers, 22 equations; largest difference of the two sides: 1.3e-11 with twelve decimals, 1.7e-04 with five
+equations read from the Lean file 22; ranks: printed 22, Lean 22, together 22
+program A: non-zero residuals 22; ranks: residuals 22, printed 22, together 22
+program B: non-zero residuals 22; ranks: residuals 22, printed 22, together 22
+interval test: one zero within 2^-80 of the centre, t4>0>t6: True; shift of the printed numbers 7.4e-12
+torus_second_equations.py: 30 components, largest residual 5.0e-88, R4 4.00000000000, R6 -90.1236580813
+ad(e5) on <e1,e2,e3,e4,e6>: kernel of dimension 3, ad^3=-omega^2 ad with omega 8.417996: True (algebra e(2)+R^3)
+invariants: |C|^2/t4 0.0518 (below 0.066: first surface), kappa 10.1757, sine of the tilt 0.2859
+potential: V 1.000000000, gradient 2e-14, smallest second derivative in these seven directions -3.6981 V
+monomials in all equations: 153 here (degree at most 2), 257 in the 24 equations of the first point (degree up to 4)
+RESULT equations 22 unknowns 22, sides agree to 1e-9: True | same span as programs A, B and the Lean file: True | certified zero, t4>0>t6: True | second program below 1e-60: True | algebra: True | tachyon: True | all: True

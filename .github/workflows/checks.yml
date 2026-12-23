@@ -26,6 +26,12 @@ jobs:
           - {cmd: 'torus_tachyon_cert.py', last: 'at the three solutions: True'}
           - {cmd: 'torus_coupling.py', last: 'density formula right on all: True, bound never violated: True'}
           - {cmd: 'torus_family.py', last: 'smallest mass^2/V below -2.7 on all: True | first surface t4 >= 366.70, |t6| >= 25.23, kappa > 7.36: True | second surface t4 >= 887.6, kappa > 2.52: True | dimension 2: True'}
+          - {cmd: 'torus_sparse_point.py', last: 'all: True'}
+          - {cmd: 'torus_dual_frame_constants.py', last: 'constants as printed: True | rescaling: True'}
+          - {cmd: 'torus_dual_frame_integers.py', last: 'all: True'}
+          - {cmd: 'torus_dual_frame_check.py', last: 'all: True'}
+          - {cmd: 'torus_dual_frame_exclusion.py', last: 'frames 12 + 3, without certificate 0'}
+          - {cmd: 'torus_dual_frame_exclusion_check.py', last: 'allowed: 0 and 0; control without Proposition 17: 12 and 3'}
           - {cmd: 'hand_check.py', last: 'RESULT largest difference'}
           - {cmd: 'cert.py m57', last: 'certified zero: True, both'}
           - {cmd: 'cert.py s66', last: 'certified zero: True, both'}

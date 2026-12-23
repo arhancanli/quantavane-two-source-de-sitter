@@ -1,16 +1,18 @@
 Programs for "De Sitter solutions of the smeared type II equations with two intersecting source sets"
 (group manifolds, constant fluxes, smeared sources)
-Arhan Canli, Quantavane, preprint, version 2.0, 23 December 2026
+Arhan Canli, Quantavane, preprint, version 2.1, 23 December 2026
 
 Needs Python 3 with numpy, mpmath and python-flint (tested with python-flint 0.9.0). Each command runs in seconds to about a minute and
 under 150 MB. Lam is the cosmological constant, R_{mu nu} = Lam g_{mu nu}; g_s is absorbed in the RR fluxes; t = g_s T10/(p+1).
 Class names are those of arXiv:2201.04152: m57 = O5 along 12 and O7 along 2456, s66 = O6 along 123 and O6 along 145,
 s55 = O5 along 12 and 34, m46 = O4 along 4 and O6 along 123, m4 = O4 along 4 and D6 along 123.
 
-Files for the solutions with O4/D6, O5/D5 and O5/D7 (Sections 3, 4 and 12 of the paper; T = -t6)
+Files for the solutions with O4/D6, O5/D5 and O5/D7 (Sections 3, 4, 12 and 13 of the paper; T = -t6)
   torus_point.txt, torus_point60.txt   the 24 numbers of the O4/D6 solution with 20 and with 60 digits
   torus_hand_check.py       the 24 printed equations in plain arithmetic, both sides, with the printed numbers
   torus_printed_system.py   the same equations: they are the whole system (exact, compared with programs A and B), and the interval existence test
+  torus_sparse_point.py     the second member of the family, 22 numbers and 22 equations, the solution that is proved in Lean: both sides of each equation,
+                            the same span as programs A, B and the equations in ../lean/QGdSToCfg.lean (exact), the interval existence test, a second program, a tachyon
   torus_coframe.py          the metric on the six-torus: structure equations, periods, O4 involution, D6 leaves
   torus_cert.py             all residuals of program A or B over the rationals, the linear relation, and the interval existence test
   torus_dual.py             T-duality along e3 (O5/D5) and e6 (O5/D7): the dual systems span the same space of polynomials, exact, program A or B
@@ -26,6 +28,12 @@ Files for the solutions with O4/D6, O5/D5 and O5/D7 (Sections 3, 4 and 12 of the
   torus_coupling.py         Proposition 13: kappa and the constants in ball arithmetic; the count of the O4-planes on 1500 random lattices
   torus_family.py           floating point: the two surfaces of O4/D6 solutions, their smallest t4, |t6|, kappa, and the smallest mass^2/V at sampled points
   torus_branch2.txt         a point on the second surface (starting point for torus_family.py)
+  torus_dual_frame_constants.py  Section 13: all constants in ball arithmetic, and the exponents of the rescaling in Proposition 14
+  torus_dual_frame_integers.py   Section 13, the example with n_1 = 20: Newton iteration from the 18 integers and five-digit data (torus_dual_frame_start.txt),
+                            T-duality and S-duality, coupling, shortest loops, the periods that are not on the list, the flux of actual O4-planes
+  torus_dual_frame_check.py second program for the example, written separately; reads torus_dual_frame_solution.txt (17 digits)
+  torus_dual_frame_exclusion.py        Proposition 18: exact certificates for the 12 + 3 frames
+  torus_dual_frame_exclusion_check.py  second program for Proposition 18: rational simplex method, and a control without Proposition 17
   torus_search_minima.py    floating point: the search of version 1.2 for O4/D6, with a description of the minima where it stops
   torus_search_restricted.py  floating point: the search with the structure of Proposition 7 put in; more than half of the starts converge
 
@@ -57,6 +65,12 @@ Files for the other solutions and the theorems
 Commands and expected last lines
   python3 torus_hand_check.py           RESULT equations 24 unknowns 24 largest difference 6.5e-11 below 1e-9: True
   python3 torus_printed_system.py       RESULT same span as programs A and B: True | certified zero of the 24 printed equations: True | ...: True
+  python3 torus_sparse_point.py         RESULT equations 22 unknowns 22, sides agree to 1e-9: True | ... | all: True
+  python3 torus_dual_frame_constants.py RESULT constants as printed: True | rescaling: True
+  python3 torus_dual_frame_integers.py  RESULT field equations below 1e-11: True | 18 even integers to 1e-6: True | ... | all: True
+  python3 torus_dual_frame_check.py     RESULT field equations below 1e-11: True | integers to 1e-6: True | ... | all: True
+  python3 torus_dual_frame_exclusion.py RESULT frames 12 + 3, without certificate 0, certificates that do not use Proposition 17: 6
+  python3 torus_dual_frame_exclusion_check.py  RESULT frames 24 (12 classes) + 3; allowed: 0 and 0; control without Proposition 17: 12 and 3
   python3 torus_coframe.py              RESULT all defects below 1e-12: True
   python3 torus_cert.py A               RESULT O4/D6, program A certified zero: True | t4>0: True | D6 charge negative: True
   python3 torus_cert.py B               RESULT O4/D6, program B certified zero: True | t4>0: True | D6 charge negative: True
@@ -96,4 +110,5 @@ Commands and expected last lines
   python3 quant_check_o6o6.py           RESULT tuples 15 solutions 19 min g_s 28.543
 
 What the programs do not do: the case distinctions, the parity arguments and the inequalities of the no-go proofs, the group theory of
-the lattice sections, and the proofs of Propositions 8 to 10, Lemma 12 and Proposition 13 are done by hand in the paper.
+the lattice sections, the proofs of Propositions 8 to 10, Lemma 12 and Propositions 13, 14, 16 and 17, and of Theorem 15, are done by hand in the paper.
+The output of the programs for Section 13 and of torus_sparse_point.py is in logs/.
