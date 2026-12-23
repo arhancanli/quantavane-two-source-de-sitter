@@ -1,0 +1,61 @@
+# Put this file into .github/workflows/ of the test repository, explicit_symbol.py, equal_labels.py and float_symbols.c into programs/.
+name: Explicit 10j symbol
+on:
+  push:
+    paths: ['programs/explicit_symbol.py', 'programs/float_symbols.c', 'programs/equal_labels.py', '.github/workflows/explicit-symbol.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: main,           args: "7 1 4 1 7 5 1 expect=NEGATIVE"}
+          - {name: longer-r,       args: "7 1 4 1 7 5.4 0.8 expect=NEGATIVE"}
+          - {name: control-cut,    args: "7 1 4 1 7 5 1 cut=0.4 expect=UNDECIDED"}
+          - {name: control-short,  args: "7 1 4 1 7 3 1 expect=UNDECIDED"}
+          - {name: control-closed, args: "6 1/2 5 1/2 6 5 20 expect=POSITIVE"}
+          - {name: control-equal2, args: "2 2 2 2 2 5 200 expect=POSITIVE"}
+    defaults:
+      run: {shell: bash, working-directory: programs}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python3 -m pip install python-flint==0.9.0 numpy==2.5.5
+      - name: ${{ matrix.name }}
+        run: |
+          set -o pipefail
+          python3 explicit_symbol.py ${{ matrix.args }} | tee log.txt
+          grep -q '^RESULT' log.txt
+  equal-labels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        args: ["3/10 1 1.6e6 small", "1 2 1446", "2 3 1.387", "3 4 0.016", "4 5 6.2e-4"]
+    defaults:
+      run: {shell: bash, working-directory: programs}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python3 -m pip install python-flint==0.9.0 numpy==2.5.5
+      - name: positivity on an interval
+        run: |
+          set -o pipefail
+          python3 equal_labels.py ${{ matrix.args }} | tee log.txt
+          grep -q '^RESULT equal labels: T(p,...,p) > 0 certified' log.txt
+  floating-point:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run: {shell: bash, working-directory: programs}
+    steps:
+      - uses: actions/checkout@v4
+      - run: gcc -O3 -march=native -ffast-math -o fs float_symbols.c -lm && ./fs check 24 && ./fs G 34 1 7 4 4 1 1 1 4 4 7
