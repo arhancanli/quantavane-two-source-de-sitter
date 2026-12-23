@@ -1,0 +1,41 @@
+name: Interval tests 37 (work in progress)
+on:
+  push:
+    branches: [interval-tests-37]
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 295
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - {group: neg, shard: '0/12'}
+          - {group: neg, shard: '1/12'}
+          - {group: neg, shard: '2/12'}
+          - {group: neg, shard: '3/12'}
+          - {group: neg, shard: '4/12'}
+          - {group: neg, shard: '5/12'}
+          - {group: neg, shard: '6/12'}
+          - {group: neg, shard: '7/12'}
+          - {group: neg, shard: '8/12'}
+          - {group: neg, shard: '9/12'}
+          - {group: neg, shard: '10/12'}
+          - {group: neg, shard: '11/12'}
+          - {group: pos2, shard: '0/3'}
+          - {group: pos2, shard: '1/3'}
+          - {group: pos2, shard: '2/3'}
+          - {group: zero, shard: '0/2'}
+          - {group: zero, shard: '1/2'}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Controls and search
+        shell: bash
+        env:
+          GROUP: ${{ matrix.group }}
+          SHARD: ${{ matrix.shard }}
+          PYTHONUNBUFFERED: '1'
+        run: python3 search/run.py 4.6 1500
