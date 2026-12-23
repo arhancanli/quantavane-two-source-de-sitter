@@ -9,4 +9,4 @@ rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 
 [[lean_lib]]
 name = "QGdS"
-roots = ["QGdSBasic", "QGdSDef", "QGdSExCfg", "QGdSExForm", "QGdSExMain", "QGdSExNewton", "QGdSExSol", "QGdSForm", "QGdSRot", "QGdSTorus"]
+roots = ["QGdSBasic", "QGdSDef", "QGdSExCfg", "QGdSExForm", "QGdSExMain", "QGdSExNewton", "QGdSExSol", "QGdSForm", "QGdSForm2", "QGdSFourA", "QGdSFourB", "QGdSFourC", "QGdSFrame", "QGdSOsix", "QGdSRot", "QGdSToBiA", "QGdSToBiB", "QGdSToCfg", "QGdSToDiff", "QGdSToEin", "QGdSToEinA", "QGdSToFlux", "QGdSToForm", "QGdSToMain", "QGdSToNewton", "QGdSTorus", "QGdSTrace", "QGdSWedge"]
