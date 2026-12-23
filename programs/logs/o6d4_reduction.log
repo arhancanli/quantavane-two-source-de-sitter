@@ -1,0 +1,21 @@
+u24   = 0                      from BI124                    unit -F       ok
+u25   = 0                      from BI125                    unit -F       ok
+u34   = 0                      from dH1456                   unit -z       ok
+u35   = 0                      from BI135                    unit -F       ok
+c2345 = 0                      from eC145                    unit n*p      ok
+c2346 = 0                      from eC146                    unit n*p      ok
+c2356 = 0                      from eC156                    unit n*p      ok
+f36   = 0                      from eH36                     unit F        ok
+f26   = -a*w                   from eH26                     unit F        ok
+k5    = n*p*b                  from BI235                    unit -F       ok
+u26   = z*n*a                  from eC4                      unit -w       ok
+k4    = n*p*a                  from dH2456                   unit -z       ok
+f35   = a*q                    from eH35                     unit F        ok
+u36   = -y*n*a + x*n*b         from BI136                    unit -F       ok
+l5    = -a*F*h                 from E46 + eH16               unit 1/2*p    ok
+l4    = b*F*h                  from E56 + eH16 + BI12346 + BI236 unit -1/2*x*n*p ok
+f34   = z*n*k - z*h - b*q      from eH34                     unit F        ok
+f25   = -x*n*k + x*h + a*c     from eH25                     unit F        ok
+f24   = y*n*k - y*h - b*c + g*w from eH24                     unit F        ok
+unknowns without a value: [] | equations of program A 90 , not identically zero 19 : BI12346 BI12356 BI236 BI456 E11 E22 E23 E33 E44 E45 E46 E55 E56 E66 L1 L2 eH14 eH15 eH16
+RESULT 19 unknowns fixed by linear equations: True | 19 residuals left: True

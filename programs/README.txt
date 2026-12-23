@@ -1,9 +1,9 @@
 Programs for "De Sitter solutions of the smeared type II equations with two intersecting source sets"
 (group manifolds, constant fluxes, smeared sources)
-Arhan Canli, Quantavane, preprint, version 3.0, 23 December 2026
+Arhan Canli, Quantavane, preprint, version 3.1, 23 December 2026
 
 Needs Python 3 with numpy, mpmath and python-flint (tested with python-flint 0.9.0). Each command runs in seconds to about a minute and
-under 150 MB. Lam is the cosmological constant, R_{mu nu} = Lam g_{mu nu}; g_s is absorbed in the RR fluxes; t = g_s T10/(p+1).
+under 150 MB; the two searches in o6d4 take a few minutes and need a C++ compiler (clang++). Lam is the cosmological constant, R_{mu nu} = Lam g_{mu nu}; g_s is absorbed in the RR fluxes; t = g_s T10/(p+1).
 Class names are those of arXiv:2201.04152: m57 = O5 along 12 and O7 along 2456, s66 = O6 along 123 and O6 along 145,
 s55 = O5 along 12 and 34, m46 = O4 along 4 and O6 along 123, m4 = O4 along 4 and D6 along 123, s6 = O6 along 123 and D6 along 145 (the paper and the programs for it use D6 along 345, the same up to
 the names of e1 and e3).
@@ -16,6 +16,7 @@ Files for the solution with O6/D6 (Section 3 of the paper; the D6 charge is -T, 
                        existence test with exact fractions, and the frame in sl(2,R)+sl(2,R)
   curvecert.py         Proposition 6: the curve of solutions and its tachyon, ball arithmetic; arguments r0 r1 and a bound for the number of boxes
   size6.py             the algebra of the size bound (Proposition 6'): exact identities, volume factors, and the inequalities at r = -1/2
+  killing_bound.py     Theorem 20: the identities behind the bound from the Killing form, exact fractions, random fields, with a control
   tach.py              the potential in five fields: V=Lam and zero gradient (exact), and the bound for the tachyon at r = -1/2
   second_variation.py s6   floating point: the full mass matrix, 35 fields
 
@@ -74,11 +75,33 @@ Files for the other solutions and the theorems
   quant_check_o5o7.py  second program for O5/O7, written separately: coupling from Stokes and from volumes, sizes for products of triangle groups
   quant_check_o6o6.py  second program for O6/O6, written separately: own equations, own continuation, the 19 solutions
 
+Folder o6d4: O6-planes along 123 with D4-branes along a unit vector d of <e4,e5,e6>, class m6 (Section 16; the D4 charge is -T, T > 0)
+  matrix_form.py       from the matrices Q, P, phi, chi to brackets and fluxes in an orthonormal frame (module)
+  structure.py         Theorem 22: its identities, the Bianchi identities and the F4 equation in matrix form, exact fractions at random points off the solution set
+  sector.py            Theorem 24: the nine equations against program A, the short equations and the identities of the proof (exact), and a solution with Lam = -1 as a control
+ Theorem 23, rank one:
+  fields.py            the fields in 15 letters and the 18 relations (module)
+  reduction.py         every solution of rank one has these fields: 19 linear equations, each with the monomial by which it is divided
+  relations.py         the 18 relations as combinations of the 19 remaining equations, the identities used in the bounds by hand, the sign changes; writes relations.txt
+  constraints.py       each of the 99 + 94 lines of system_S.txt and system_U.txt from the 18 relations; constraints.txt has all lines with their proofs
+  first.cpp            program 1: branch and bound with intervals, round to nearest and then one step outward after every operation
+  second.cpp           program 2, separately written: directed rounding, own propagation and own bisection rule; reads system_S_91.txt and system_U_86.txt and derives the other 8 lines
+  search.py            compiles and runs one of them on the 17 slices of the regions region_Q.txt, region_V.txt, region_S.txt
+  rounding.py          control: the interval operations of both programs against exact rational arithmetic, with a deliberately wrong product
+  controls.py          control: points inside the regions that solve all relations but two, K1 and one other (relaxed_points.txt), points near the open end, arbitrary points;
+                       the programs must keep them when the lines are relaxed and discard them when they are not
+ Format of system_*.txt: number of variables and of lines; names of the variables; then for each line its name and number of terms, and for each term the coefficient, the number of factors, and pairs (variable, exponent).
+ Format of region_*.txt: variable, lower end, upper end, weight in the choice of the variable that is cut.
+ Floating point, for the open part (no proof):
+  rank3_search.py      rank three, all 15 letters: random starts (rank3_search.cpp); every zero is put into program A
+  rank2_search.py      rank two, F6 = 0: random starts inside the bounds for T > 0
+
 Commands and expected last lines
   python3 hand6.py                      RESULT equations 9 unknowns 10, the same with the Ricci tensor, largest difference 1.5e-11 below 1e-9: True
   python3 size6.py                      RESULT identities exact: True | control fails: True | volume factors r1 and R r1 to 1e-9: True | chain at r=-1/2: True
   python3 cert6.py                      RESULT span dimension 9 for A, B and the nine printed equations: True | control differs: True | certified zero ...: True | t>0 and T>0: True
   python3 check6.py                     RESULT same span: True | control differs: True | certified zero with t>0 and T>0: True | frame in sl(2,R)+sl(2,R) gives all brackets: True
+  python3 killing_bound.py              RESULT all identities True
   python3 tach.py                       RESULT V=Lam and zero gradient follow from the nine equations (exact): True | mass^2 below -3.95 Lam at r=-1/2: True
   python3 curvecert.py -97/100 -3/100 120       RESULT r in [-97/100,-3/100] complete: True | contains the point r=-1/2: True | T > 8 Lam: True | mass^2 below -2.87 Lam everywhere: True
   python3 curvecert.py -999/1000 -1/1000 300    RESULT r in [-999/1000,-1/1000] complete: True | contains the point r=-1/2: True | T > 8 Lam: True | mass^2 below -0.31 Lam everywhere: True
@@ -128,6 +151,21 @@ Commands and expected last lines
   python3 quant_check_o5o7.py           RESULT done     (C 13.7701065 twice, kappa0 0.00175094548, D/(sqrt gs ls)=3.4015)
   python3 quant_check_o6o6.py           RESULT tuples 15 solutions 19 min g_s 28.543
 
+  python3 o6d4/structure.py             RESULT Theorem 22, 84 exact checks at random points of rank 0 to 3, all true: True
+  python3 o6d4/sector.py                RESULT nine equations exact: True | identities exact: True | control with Lambda < 0 and T > 0 is a solution: True
+  python3 o6d4/reduction.py             RESULT 19 unknowns fixed by linear equations: True | 19 residuals left: True
+  python3 o6d4/relations.py             RESULT 18 relations proved over Q: True | identities of the bounds: True | signs: True
+  python3 o6d4/constraints.py           RESULT all 99 + 94 lines proved over Q, all changed lines rejected: True
+  python3 o6d4/search.py first          RESULT program 1: slices EMPTY 17 of 17 | regions cover: True | derived lines agree: True | boxes 597633      (about 2 minutes)
+  python3 o6d4/search.py second         RESULT program 2: slices EMPTY 17 of 17 | regions cover: True | derived lines agree: True | boxes 754985      (about 3 minutes)
+  python3 o6d4/rounding.py              RESULT violations: program 1 0, program 2 0 | the flawed product is seen: True
+  python3 o6d4/controls.py              RESULT C1, 12 points, both programs keep the relaxed solutions and discard the others: True | C2, C3: no point lost: True | the flawed product loses points: True
+  python3 o6d4/rank3_search.py 3000 3 -1 1      control, T < 0: 13 zeros here; the run quoted in the paper has 23027 starts, 117 zeros
+  python3 o6d4/rank3_search.py 3000 1 1 -1      control, T > 0 and Lam = -1: 28 zeros here; the run quoted in the paper has 50431 starts, 394 zeros
+  python3 o6d4/rank3_search.py 170432 2 1 1     T > 0 and Lam = 1: zeros 0 (some minutes)
+  python3 o6d4/rank2_search.py 1 50 1           arguments sign of T, seconds, seed; counts depend on the machine; -1 is the control
+
 What the programs do not do: the case distinctions, the parity arguments and the inequalities of the no-go proofs, the group theory of
 the lattice sections, the proofs of Propositions 9 to 11, Lemma 13 and Propositions 14, 15, 17 and 18, and of Theorem 16, are done by hand in the paper.
-The output of the programs for Sections 3 and 14 and of torus_sparse_point.py is in logs/.
+The same holds for the proofs of Theorems 22 and 24, and for the steps 1, 2 and 5 of the proof of Theorem 23; there the programs check the identities.
+The output of the programs for Sections 3, 14 and 16 and of torus_sparse_point.py is in logs/, except that of the two searches o6d4/search.py: it is in the public log of the workflow.

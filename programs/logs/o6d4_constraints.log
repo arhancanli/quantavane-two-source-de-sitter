@@ -1,0 +1,3 @@
+system_S.txt lines 99 variables 69 : definitions 52 , consequences 47 , failures [] , changed lines rejected 99
+system_U.txt lines 94 variables 66 : definitions 51 , consequences 43 , failures [] , changed lines rejected 94
+RESULT all 99 + 94 lines proved over Q, all changed lines rejected: True

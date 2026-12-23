@@ -5,7 +5,7 @@ import Mathlib.LinearAlgebra.LinearIndependent.Basic
 
 `X₁ = diag(1,-1)/2`, `X₂ = (0 1; 1 0)/2`, `X₀ = (0 -1; 1 0)/2`: `[X₀,X₁] = X₂`, `[X₀,X₂] = -X₁`, `[X₁,X₂] = -X₀`.
 With `β = √(av)`, `w = √2`: `e₁ = β (X₁,X₁)`, `e₂ = β (X₂,X₂)`, `e₃ = -u (X₀,X₀)`, `e₄ = wβ (X₁,-X₁)`, `e₅ = wβ (X₂,-X₂)`,
-`e₆ = wa (X₀,-X₀)`; `a = A/2`, `u = sA`, `v = sC`, `r = -1/2` (CLAIM.md, Section 3). -/
+`e₆ = wa (X₀,-X₀)`; `a = A/2`, `u = sA`, `v = sC`, `r = -1/2` (Section 3 of the paper). -/
 
 namespace QGdSs6
 open Finset QGdS QGdSTo QGdSTw

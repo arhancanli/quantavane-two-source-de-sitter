@@ -12,6 +12,7 @@ jobs:
           - {cmd: 'size6.py', last: 'identities exact: True | control fails: True | volume factors r1 and R r1 to 1e-9: True | chain at r=-1/2: True'}
           - {cmd: 'cert6.py', last: 'nine printed equations: True | control differs: True | certified zero at r=-1/2, radius 2^-100: True | t>0 and T>0: True'}
           - {cmd: 'check6.py', last: 'same span: True | control differs: True | certified zero with t>0 and T>0: True | frame in sl(2,R)+sl(2,R) gives all brackets: True'}
+          - {cmd: 'killing_bound.py', last: 'all identities True'}
           - {cmd: 'tach.py', last: '(exact): True | mass^2 below -3.95 Lam at r=-1/2: True'}
           - {cmd: 'curvecert.py -97/100 -3/100 120', last: 'complete: True | contains the point r=-1/2: True | T > 8 Lam: True | mass^2 below -2.87 Lam everywhere: True'}
           - {cmd: 'curvecert.py -999/1000 -1/1000 300', last: 'complete: True | contains the point r=-1/2: True | T > 8 Lam: True | mass^2 below -0.31 Lam everywhere: True'}
@@ -56,12 +57,23 @@ jobs:
           - {cmd: 'quant_family.py', last: 'tuples 15 solutions 19'}
           - {cmd: 'quant_check_o5o7.py', last: 'RESULT done'}
           - {cmd: 'quant_check_o6o6.py', last: 'tuples 15 solutions 19'}
+          - {cmd: 'o6d4/structure.py', last: 'at random points of rank 0 to 3, all true: True'}
+          - {cmd: 'o6d4/sector.py', last: 'nine equations exact: True | identities exact: True | control with Lambda < 0 and T > 0 is a solution: True'}
+          - {cmd: 'o6d4/reduction.py', last: '19 unknowns fixed by linear equations: True | 19 residuals left: True'}
+          - {cmd: 'o6d4/relations.py', last: '18 relations proved over Q: True | identities of the bounds: True | signs: True'}
+          - {cmd: 'o6d4/constraints.py', last: 'all 99 + 94 lines proved over Q, all changed lines rejected: True'}
+          - {cmd: 'o6d4/search.py first', last: 'program 1: slices EMPTY 17 of 17 | regions cover: True | derived lines agree: True'}
+          - {cmd: 'o6d4/search.py second', last: 'program 2: slices EMPTY 17 of 17 | regions cover: True | derived lines agree: True'}
+          - {cmd: 'o6d4/rounding.py', last: 'violations: program 1 0, program 2 0 | the flawed product is seen: True'}
+          - {cmd: 'o6d4/controls.py', last: 'discard the others: True | C2, C3: no point lost: True | the flawed product loses points: True'}
+          - {cmd: 'o6d4/rank3_search.py 3000 3 -1 1', last: 'at the zeros below 1e-6: True'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install numpy scipy mpmath python-flint
       - run: |
+          set -o pipefail
           cd programs
           python ${{ matrix.cmd }} | tee out.txt
           grep 'RESULT' out.txt | tail -1 | grep -qF '${{ matrix.last }}'

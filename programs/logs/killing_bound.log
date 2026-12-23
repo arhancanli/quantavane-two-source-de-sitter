@@ -1,0 +1,8 @@
+s66 directions [2, 3, 4, 5] I1 True weights [0, 2, 4] | first reflection only: weights [-2, 0, 2, 4, 6] I2 True | control violated True
+m57 directions [1, 4, 5, 6] I1 True weights [0, 2, 4] | first reflection only: weights [-2, 0, 2, 4, 6] I2 True | control violated True
+s55 directions [1, 2, 3, 4] I1 True weights [0, 2, 4] | first reflection only: weights [0, 2, 4, 6] I2 True | control violated True
+m46 directions [1, 2, 3, 4] I1 True weights [0, 2, 4] | first reflection only: weights [0, 2, 4, 6] I2 True | control violated True
+O7D5 directions [2, 3, 4, 5] I1 True weights [0, 2, 4] | first reflection only: weights [-2, 0, 2, 4, 6] I2 True | control violated True
+I3 True | trace positive on sl2+sl2 in random frames True
+I4 True
+RESULT all identities True

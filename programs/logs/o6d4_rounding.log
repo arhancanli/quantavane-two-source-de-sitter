@@ -1,0 +1,5 @@
+first         operations 30000, exact comparisons 270709 (exact value below 2^-1022 but not 0: 27107), nan 0, violations 0
+second        operations 30000, exact comparisons 270709 (exact value below 2^-1022 but not 0: 27102), nan 0, violations 0
+first_flawed  operations 30000, exact comparisons 256720 (exact value below 2^-1022 but not 0: 19836), nan 0, violations {'mul': 711, 'pow': 931, 'div': 118}
+     first one: ('mul', -4.2240730239552494e-247, -6.466653838666948e-262, -9.918572142773435e-162, 0.0, 2, 0.0, 0.0)
+RESULT violations: program 1 0, program 2 0 | the flawed product is seen: True

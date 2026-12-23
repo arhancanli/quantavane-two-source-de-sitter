@@ -1,0 +1,134 @@
+C2 definitions true, 60 points         region S first         POINTS 60, boxes on their paths 4229, points lost 0, nan 0 -> ALL KEPT
+C2 definitions true, 60 points         region S second        POINTS 60, boxes on their paths 3738, points lost 0, nan 0 -> ALL KEPT
+C2 definitions true, 60 points         region S first_flawed  POINTS 60, boxes on their paths 4209, points lost 3, nan 3949 -> LOST
+C3 arbitrary, 60 points                region S first         POINTS 60, boxes on their paths 2990, points lost 0, nan 0 -> ALL KEPT
+C3 arbitrary, 60 points                region S second        POINTS 60, boxes on their paths 4305, points lost 0, nan 0 -> ALL KEPT
+C3 arbitrary, 60 points                region S first_flawed  POINTS 60, boxes on their paths 2992, points lost 5, nan 1624 -> LOST
+C2 definitions true, 60 points         region V first         POINTS 60, boxes on their paths 3237, points lost 0, nan 0 -> ALL KEPT
+C2 definitions true, 60 points         region V second        POINTS 60, boxes on their paths 3441, points lost 0, nan 0 -> ALL KEPT
+C2 definitions true, 60 points         region V first_flawed  POINTS 60, boxes on their paths 3123, points lost 9, nan 5971 -> LOST
+C3 arbitrary, 60 points                region V first         POINTS 60, boxes on their paths 1662, points lost 0, nan 0 -> ALL KEPT
+C3 arbitrary, 60 points                region V second        POINTS 60, boxes on their paths 1576, points lost 0, nan 0 -> ALL KEPT
+C3 arbitrary, 60 points                region V first_flawed  POINTS 60, boxes on their paths 1576, points lost 1, nan 841 -> LOST
+C2 definitions true, 60 points         region Q first         POINTS 60, boxes on their paths 2688, points lost 0, nan 0 -> ALL KEPT
+C2 definitions true, 60 points         region Q second        POINTS 60, boxes on their paths 2958, points lost 0, nan 0 -> ALL KEPT
+C2 definitions true, 60 points         region Q first_flawed  POINTS 60, boxes on their paths 2626, points lost 3, nan 1256 -> LOST
+C3 arbitrary, 60 points                region Q first         POINTS 60, boxes on their paths 2690, points lost 0, nan 0 -> ALL KEPT
+C3 arbitrary, 60 points                region Q second        POINTS 60, boxes on their paths 2628, points lost 0, nan 0 -> ALL KEPT
+C3 arbitrary, 60 points                region Q first_flawed  POINTS 60, boxes on their paths 2697, points lost 0, nan 4201 -> ALL KEPT
+C1 VI  relaxed in 4 lines; n=0.3458 T=6.6707 V=0.286 Q3=3.367; largest residual of the other lines 2e-14
+   path, relaxed                       region S first         POINTS 1, boxes on their paths 380, points lost 0, nan 0 -> ALL KEPT
+   path, relaxed                       region S second        POINTS 1, boxes on their paths 375, points lost 0, nan 0 -> ALL KEPT
+   path, not relaxed                   region S first         POINTS 1, boxes on their paths 29, points lost 1, nan 0 -> LOST
+   path, not relaxed                   region S second        POINTS 1, boxes on their paths 28, points lost 1, nan 0 -> LOST
+   small box, relaxed      first    not EMPTY
+   small box, not relaxed  first    EMPTY
+   small box, relaxed      second   not EMPTY
+   small box, not relaxed  second   EMPTY
+C1 VI  relaxed in 4 lines; n=0.3737 T=6.7516 V=0.251 Q3=3.453; largest residual of the other lines 1e-14
+   path, relaxed                       region S first         POINTS 1, boxes on their paths 244, points lost 0, nan 0 -> ALL KEPT
+   path, relaxed                       region S second        POINTS 1, boxes on their paths 244, points lost 0, nan 0 -> ALL KEPT
+   path, not relaxed                   region S first         POINTS 1, boxes on their paths 29, points lost 1, nan 0 -> LOST
+   path, not relaxed                   region S second        POINTS 1, boxes on their paths 29, points lost 1, nan 0 -> LOST
+   small box, relaxed      first    not EMPTY
+   small box, not relaxed  first    EMPTY
+   small box, relaxed      second   not EMPTY
+   small box, not relaxed  second   EMPTY
+C1 E22 relaxed in 10 lines; n=0.8082 T=6.2970 V=1.135 Q3=3.955; largest residual of the other lines 4e-13
+   path, relaxed                       region S first         POINTS 1, boxes on their paths 244, points lost 0, nan 0 -> ALL KEPT
+   path, relaxed                       region S second        POINTS 1, boxes on their paths 244, points lost 0, nan 0 -> ALL KEPT
+   path, not relaxed                   region S first         POINTS 1, boxes on their paths 1, points lost 1, nan 0 -> LOST
+   path, not relaxed                   region S second        POINTS 1, boxes on their paths 1, points lost 1, nan 0 -> LOST
+   small box, relaxed      first    not EMPTY
+   small box, not relaxed  first    EMPTY
+   small box, relaxed      second   not EMPTY
+   small box, not relaxed  second   EMPTY
+C1 E22 relaxed in 10 lines; n=0.6435 T=5.2183 V=3.328 Q3=4.000; largest residual of the other lines 2e-14
+   path, relaxed                       region S first         POINTS 1, boxes on their paths 362, points lost 0, nan 0 -> ALL KEPT
+   path, relaxed                       region S second        POINTS 1, boxes on their paths 355, points lost 0, nan 0 -> ALL KEPT
+   path, not relaxed                   region S first         POINTS 1, boxes on their paths 1, points lost 1, nan 0 -> LOST
+   path, not relaxed                   region S second        POINTS 1, boxes on their paths 1, points lost 1, nan 0 -> LOST
+   small box, relaxed      first    not EMPTY
+   small box, not relaxed  first    EMPTY
+   small box, relaxed      second   not EMPTY
+   small box, not relaxed  second   EMPTY
+C1 E11 relaxed in 12 lines; n=0.6391 T=6.3769 V=2.475 Q3=4.000; largest residual of the other lines 6e-14
+   path, relaxed                       region S first         POINTS 1, boxes on their paths 239, points lost 0, nan 0 -> ALL KEPT
+   path, relaxed                       region S second        POINTS 1, boxes on their paths 233, points lost 0, nan 0 -> ALL KEPT
+   path, not relaxed                   region S first         POINTS 1, boxes on their paths 1, points lost 1, nan 0 -> LOST
+   path, not relaxed                   region S second        POINTS 1, boxes on their paths 1, points lost 1, nan 0 -> LOST
+   small box, relaxed      first    not EMPTY
+   small box, not relaxed  first    EMPTY
+   small box, relaxed      second   not EMPTY
+   small box, not relaxed  second   EMPTY
+C1 E11 relaxed in 12 lines; n=0.3327 T=5.9146 V=9.242 Q3=2.539; largest residual of the other lines 1e-13
+   path, relaxed                       region V first         POINTS 1, boxes on their paths 152, points lost 0, nan 0 -> ALL KEPT
+   path, relaxed                       region V second        POINTS 1, boxes on their paths 162, points lost 0, nan 0 -> ALL KEPT
+   path, not relaxed                   region V first         POINTS 1, boxes on their paths 1, points lost 1, nan 0 -> LOST
+   path, not relaxed                   region V second        POINTS 1, boxes on their paths 1, points lost 1, nan 0 -> LOST
+   small box, relaxed      first    not EMPTY
+   small box, not relaxed  first    EMPTY
+   small box, relaxed      second   not EMPTY
+   small box, not relaxed  second   EMPTY
+C1 Z4  point outside the start region: [('Th2', '15.4')]
+C1 Z4  point outside the start region: [('Th2', '16.7'), ('A', '-25.3'), ('cc', '10.8')]
+C1 Z5  point outside the start region: [('Th1', '16.3')]
+C1 Z5  point outside the start region: [('Th1', '17.4')]
+C1 III point outside the start region: [('I5', '-1.14')]
+C1 III point outside the start region: [('I5', '-0.91')]
+C1 II  relaxed in 10 lines; n=0.6849 T=7.6015 V=0.074 Q3=3.857; largest residual of the other lines 1e-13
+   path, relaxed                       region S first         POINTS 1, boxes on their paths 232, points lost 0, nan 0 -> ALL KEPT
+   path, relaxed                       region S second        POINTS 1, boxes on their paths 230, points lost 0, nan 0 -> ALL KEPT
+   path, not relaxed                   region S first         POINTS 1, boxes on their paths 21, points lost 1, nan 0 -> LOST
+   path, not relaxed                   region S second        POINTS 1, boxes on their paths 21, points lost 1, nan 0 -> LOST
+   small box, relaxed      first    not EMPTY
+   small box, not relaxed  first    EMPTY
+   small box, relaxed      second   not EMPTY
+   small box, not relaxed  second   EMPTY
+C1 II  relaxed in 10 lines; n=0.7257 T=7.6792 V=0.050 Q3=3.904; largest residual of the other lines 2e-13
+   path, relaxed                       region S first         POINTS 1, boxes on their paths 289, points lost 0, nan 0 -> ALL KEPT
+   path, relaxed                       region S second        POINTS 1, boxes on their paths 284, points lost 0, nan 0 -> ALL KEPT
+   path, not relaxed                   region S first         POINTS 1, boxes on their paths 22, points lost 1, nan 0 -> LOST
+   path, not relaxed                   region S second        POINTS 1, boxes on their paths 21, points lost 1, nan 0 -> LOST
+   small box, relaxed      first    not EMPTY
+   small box, not relaxed  first    EMPTY
+   small box, relaxed      second   not EMPTY
+   small box, not relaxed  second   EMPTY
+C1 J   relaxed in 6 lines; n=0.3076 T=5.5667 V=0.461 Q3=2.871; largest residual of the other lines 8e-15
+   path, relaxed                       region S first         POINTS 1, boxes on their paths 267, points lost 0, nan 0 -> ALL KEPT
+   path, relaxed                       region S second        POINTS 1, boxes on their paths 267, points lost 0, nan 0 -> ALL KEPT
+   path, not relaxed                   region S first         POINTS 1, boxes on their paths 22, points lost 1, nan 0 -> LOST
+   path, not relaxed                   region S second        POINTS 1, boxes on their paths 19, points lost 1, nan 0 -> LOST
+   small box, relaxed      first    not EMPTY
+   small box, not relaxed  first    EMPTY
+   small box, relaxed      second   not EMPTY
+   small box, not relaxed  second   EMPTY
+C1 J   relaxed in 6 lines; n=0.3894 T=6.2435 V=0.364 Q3=3.179; largest residual of the other lines 3e-14
+   path, relaxed                       region S first         POINTS 1, boxes on their paths 239, points lost 0, nan 0 -> ALL KEPT
+   path, relaxed                       region S second        POINTS 1, boxes on their paths 237, points lost 0, nan 0 -> ALL KEPT
+   path, not relaxed                   region S first         POINTS 1, boxes on their paths 24, points lost 1, nan 0 -> LOST
+   path, not relaxed                   region S second        POINTS 1, boxes on their paths 22, points lost 1, nan 0 -> LOST
+   small box, relaxed      first    not EMPTY
+   small box, not relaxed  first    EMPTY
+   small box, relaxed      second   not EMPTY
+   small box, not relaxed  second   EMPTY
+C1 B2  relaxed in 4 lines; n=0.2240 T=4.6291 V=0.264 Q3=3.251; largest residual of the other lines 1e-14
+   path, relaxed                       region S first         POINTS 1, boxes on their paths 368, points lost 0, nan 0 -> ALL KEPT
+   path, relaxed                       region S second        POINTS 1, boxes on their paths 237, points lost 0, nan 0 -> ALL KEPT
+   path, not relaxed                   region S first         POINTS 1, boxes on their paths 22, points lost 1, nan 0 -> LOST
+   path, not relaxed                   region S second        POINTS 1, boxes on their paths 24, points lost 1, nan 0 -> LOST
+   small box, relaxed      first    not EMPTY
+   small box, not relaxed  first    EMPTY
+   small box, relaxed      second   not EMPTY
+   small box, not relaxed  second   EMPTY
+C1 B2  relaxed in 4 lines; n=0.1028 T=3.8603 V=0.315 Q3=2.963; largest residual of the other lines 4e-14
+   path, relaxed                       region S first         POINTS 1, boxes on their paths 262, points lost 0, nan 0 -> ALL KEPT
+   path, relaxed                       region S second        POINTS 1, boxes on their paths 231, points lost 0, nan 0 -> ALL KEPT
+   path, not relaxed                   region S first         POINTS 1, boxes on their paths 20, points lost 1, nan 0 -> LOST
+   path, not relaxed                   region S second        POINTS 1, boxes on their paths 17, points lost 1, nan 0 -> LOST
+   small box, relaxed      first    not EMPTY
+   small box, not relaxed  first    EMPTY
+   small box, relaxed      second   not EMPTY
+   small box, not relaxed  second   EMPTY
+C1: 12 points; paths kept when relaxed 24, cut when not relaxed 24, small boxes not EMPTY when relaxed 24, EMPTY when not relaxed 24 | relations: VI E22 E11 II J B2
+RESULT C1, 12 points, both programs keep the relaxed solutions and discard the others: True | C2, C3: no point lost: True | the flawed product loses points: True

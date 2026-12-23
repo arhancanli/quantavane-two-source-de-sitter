@@ -1,0 +1,6 @@
+part 1: nine equations against program A and the Einstein equation of the paper: 1860 numbers at 12 points, not zero: 0
+        vector a of F4 for det Q not 0, 20 random matrices: True
+part 2: identities of rational functions 16 , failures 0
+part 3: Lambda = -1, T = 4.372809, t = 19.587486, equations 155, source components [('BI', 4, 5, 6), ('BI', 1, 2, 3, 5, 6)], largest residual of the others 2.6e-60
+part 3: Lambda = -1, T = 4.372809, t = 19.587486, equations 237, source components [('BI', 4, 5, 6), ('BI', 1, 2, 3, 5, 6)], largest residual of the others 2.2e-59
+RESULT nine equations exact: True | identities exact: True | control with Lambda < 0 and T > 0 is a solution: True

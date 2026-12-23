@@ -1,0 +1,9 @@
+rank 0 freedom of M 9 tr M -11/6 left side of (c) 217223309/2940000
+rank 1 freedom of M 6 tr M -117/4 left side of (c) -49056629413/12288000
+rank 1 freedom of M 6 tr M -131/240 left side of (c) -28451122517/45349632000
+rank 2 freedom of M 4 tr M 4 left side of (c) -18458427337847/512000000
+rank 2 freedom of M 4 tr M -791/156 left side of (c) 1671406135387/1006387200
+rank 3 freedom of M 3 tr M 0 left side of (c) 1369808668147994057/3534805575000000
+rank 3 freedom of M 3 tr M 0 left side of (c) -3289814935753/194565000
+Jacobi, unimodular, dH=0 7 | F2 Bianchi 7 | F4 Bianchi 7 | sum of Ric over g1 7 | right side on g0 7 | right side on g1 7 | formula for tr Q 7 | F4 equation 7 | derivation 7 | tr(delta Ric)=0 7 | action on F4 7 | identity (c) 7
+RESULT Theorem 22, 84 exact checks at random points of rank 0 to 3, all true: True

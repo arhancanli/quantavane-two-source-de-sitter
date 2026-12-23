@@ -1,0 +1,33 @@
+n*x*R1 multipliers of degree 1 in (n,a,b,g,h,k), 2 terms, exact over Q
+z*E12  multipliers of degree 0 in (n,a,b,g,h,k), 2 terms, exact over Q
+VI     multipliers of degree 0 in (n,a,b,g,h,k), 8 terms, exact over Q
+E22    multipliers of degree 1 in (n,a,b,g,h,k), 11 terms, exact over Q
+E11    multipliers of degree 1 in (n,a,b,g,h,k), 9 terms, exact over Q
+Tq     multipliers of degree 1 in (n,a,b,g,h,k), 10 terms, exact over Q
+Tn     multipliers of degree 1 in (n,a,b,g,h,k), 3 terms, exact over Q
+Q3     multipliers of degree 1 in (n,a,b,g,h,k), 7 terms, exact over Q
+VII    multipliers of degree 1 in (n,a,b,g,h,k), 8 terms, exact over Q
+Z4     multipliers of degree 0 in (n,a,b,g,h,k), 1 terms, exact over Q
+Z5     multipliers of degree 0 in (n,a,b,g,h,k), 1 terms, exact over Q
+Edb    multipliers of degree 0 in (n,a,b,g,h,k), 1 terms, exact over Q
+III    multipliers of degree 0 in (n,a,b,g,h,k), 7 terms, exact over Q
+II     multipliers of degree 0 in (n,a,b,g,h,k), 7 terms, exact over Q
+J      multipliers of degree 1 in (n,a,b,g,h,k), 9 terms, exact over Q
+B2     multipliers of degree 0 in (n,a,b,g,h,k), 1 terms, exact over Q
+n*K1   multipliers of degree 2 in (n,a,b,g,h,k), 16 terms, exact over Q
+Cor    multipliers of degree 0 in (n,a,b,g,h,k), 6 terms, exact over Q
+false statements found (must be none): []
+  ok     2u-2L-T = F^2(1+s)(1-h)^2+(p+Fg)^2+((1-sg)x-ac)^2+((1-sg)y-r)^2+((1-sg)z-bq)^2+W+c^2+(1+a^2)q^2
+  ok     T q = nz(8L-T)
+  ok     (1+s)(T+Th+q^2+c^2)+14Ls+sP+b^2w^2 = 8L(1+s)
+  ok     Pd = Pi-c^2-q^2-w^2 = 6L+T+Th+P
+  ok     x^2D = 2u+12L-t1^2-2t1 eta+Th2+a^2Pd
+  ok     z^2D = 2u+24L-2T-(1+s)q^2-Th2
+  ok     y^2D = 4L-Q3-Th2+2t1 eta-a^2Pd
+  ok     eta^2 z^2D = Th2 y^2D
+  ok     N(D-2n) = 40L-2V-2T-Th-Q1
+  ok     n(n-1)N+V = 6L-T-Th-P
+  ok     F^2((1-h^2)(1+s)-k^2) = 14L+W
+  ok     nu p^2 = F^2g^2+W+10L
+  sign group of order 32 , keeps the sign of nxz: True ; with nxz > 0 all signs of n, x, a can be made positive: True
+RESULT 18 relations proved over Q: True | identities of the bounds: True | signs: True

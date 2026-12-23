@@ -1,0 +1,11 @@
+Floating point searches quoted at the end of Section 16.  They prove nothing.
+Rank three, 15 letters.  The runs with seeds 3 and 1 are rank3_search.py 23027 3 -1 1 and 50431 1 1 -1; all 117 and 394 zeros solve the equations of program A (relative residual below 1e-6).
+The run with seed 2 was made with an earlier form of the program, with a time limit instead of a number of starts and with the same random numbers.
+  seed 2, T > 0, Lam = 1    starts 170432 zeros 0    smallest sum of squares 0.8, 5% quantile 1.3e+02, median 5.8e+07   (120 s)
+  seed 3, T < 0, Lam = 1    starts 23027 zeros 117   smallest sum of squares 5.1e-28, 5% quantile 0.8, median 4.8e+07   (25 s)   control
+  seed 1, T > 0, Lam = -1   starts 50431 zeros 394   smallest sum of squares 3.9e-30, 5% quantile 0.84, median 5.8e+07  (40 s)   control
+Rank two, F6 = 0, rank2_search.py, 50, 50 and 45 s.
+  T < 0, seed 1             starts 1320 zeros 57     all the same point T = -45.1696, t = 57.0096                                 control
+  T > 0, seed 1             starts 1320 zeros 0      sum of squares: smallest 28.1, 5% quantile 28.2, median 29.6
+  T > 0, seed 7             starts 1000 zeros 0      sum of squares: smallest 28.1, 5% quantile 28.2, median 29.6
+Rank two, F6 not 0: T > 0, 621 + 858 starts, zeros 0, smallest sum of squares 19.6; no zero is known there for any sign of T, so there is no control.  This program is not in the folder.

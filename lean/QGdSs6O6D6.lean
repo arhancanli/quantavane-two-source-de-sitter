@@ -3,7 +3,7 @@ import QGdSToNewton
 
 /-! # A de Sitter solution whose only sources are O6-planes along `e₁ e₂ e₃` and D6-branes along `e₃ e₄ e₅`
 
-Written by gen/gen_s6.py. Indices in Lean are the paper's minus one. The ansatz (CLAIM.md of the class `s₆`, Section 1) with `r = -1/2`; Newton unknowns
+Indices in Lean are the paper's minus one. The ansatz (Section 3 of the paper) with `r = -1/2`; Newton unknowns
 `a = A/2, c = C/2, u = sA, v = sC, F₀, p₁, p₃, h, k, m`, ten quadratic equations (S1) to (S9) and `a v = c u`. In the tables an entry `(c, i)` is
 `c * y i`, with `y 0 = 1`, `y 1, …, y 10` the Newton unknowns, `y 11 = t` (O6), `y 12 = -T` (D6). -/
 
