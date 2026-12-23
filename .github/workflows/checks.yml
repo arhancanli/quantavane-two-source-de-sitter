@@ -1,0 +1,95 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# run_and_check.sh requires status 0, exactly one RESULT line in the whole output, the line "RESULT ALL CHECKS PASSED", and that the word
+# FAILED does not occur. expect_failure.sh requires that a program refuses a wrong input. Every step stops the job if it does not succeed.
+jobs:
+  endpoint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet python-flint==0.9.0
+      - name: End point at lambda = 1, first program (ball arithmetic)
+        run: ./run_and_check.sh python3 cert_q.py
+      - name: End point at lambda = 1 and Theorem 3, second program (rational intervals, standard library)
+        run: ./run_and_check.sh python3 endpoint_second.py
+  fixed_points:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet python-flint==0.9.0
+      - name: The four equations in one parameter
+        run: ./run_and_check.sh python3 gen.py
+      - name: The 13 points exist (Krawczyk test) and the signs of beta_G
+        run: ./run_and_check.sh python3 lift.py
+      - name: The two eliminants, modulo primes
+        run: |
+          cc -O2 -o norm norm.c
+          ./norm sys_inf.txt 290 70 inf.bin
+          ./norm sys_fin.txt 520 110 fin.bin
+      - name: Reconstruction and zeros, lambda = infinity
+        run: ./run_and_check.sh python3 recon.py inf.bin 290 inf reduced
+      - name: Reconstruction and zeros, lambda finite
+        run: ./run_and_check.sh python3 recon.py fin.bin 520 fin reduced
+      - name: Second count of the zeros (Descartes, integers only)
+        run: ./run_and_check.sh python3 count.py
+      - name: The eliminant is proved, lambda = infinity
+        run: ./run_and_check.sh python3 verify_elim.py inf
+      - name: The eliminant is proved, lambda finite
+        run: ./run_and_check.sh python3 verify_elim.py fin
+      - name: Exactly one solution at each zero, equal to the published point
+        run: ./run_and_check.sh python3 unique.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eliminants
+          path: programs/Q_*.txt
+  trajectories:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet python-flint==0.9.0 numpy
+      - run: c++ -O2 -std=c++17 -ffp-contract=off -o orbit orbit.cpp
+      - name: Tables and approximate bases
+        run: ./run_and_check.sh python3 prep.py
+      - name: Control, a changed coefficient must be refused
+        run: ./expect_failure.sh ./orbit 84 AB 1e-7 1
+      - name: From A to B in the plane lambda = infinity
+        run: ./run_and_check.sh ./orbit 84 AB | tee orbit_AB.log
+      - name: From B towards lambda = 1
+        run: ./run_and_check.sh ./orbit 84 BQ | tee orbit_BQ.log
+      - name: The end set lies in a trapping ball around Q+
+        run: ./run_and_check.sh python3 cert_end.py orbit_BQ.log
+      - name: Numerical trajectory, table of the paper, comparison with the certified enclosures
+        run: ./run_and_check.sh python3 trajectory.py 1e-10 orbit_BQ.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orbits
+          path: programs/orbit_*.log
