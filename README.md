@@ -1,12 +1,12 @@
 # De Sitter solutions of the smeared type II equations with two intersecting source sets
 
-**Arhan Canli** (Quantavane). Preprint, December 2026, version 2.1: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, December 2026, version 2.2: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 Can string theory give a universe that expands in an accelerated way already at the classical level? Andriot, Horer and Marconnet conjectured
 ([arXiv 2201.04152](https://arxiv.org/abs/2201.04152), Conjecture 4) that this never happens with only two intersecting families of orientifold planes and D-branes.
 
 **Result.** The ten-dimensional type II supergravity equations with smeared sources, as in arXiv:2201.04152, have de Sitter solutions on compact six-dimensional solvmanifolds whose only sources are one set of O-planes and one set of D-branes:
-O4/D6 (on a quotient diffeomorphic to T^6), O5/D5 and O5/D7. Existence is proved with interval arithmetic and, for a member of the same O4/D6 family, in Lean 4. This contradicts Conjecture 4 of that paper within its own ansatz. The solutions are unstable, and they are not controlled string backgrounds (see below).
+O4/D6 (on a quotient diffeomorphic to T^6), O5/D5 and O5/D7. Existence is proved with interval arithmetic and, at other points with the same sources, in Lean 4. This contradicts Conjecture 4 of that paper within its own ansatz. The solutions are unstable, and they are not controlled string backgrounds (see below).
 
 **The first example.** The space is diffeomorphic to a six-torus, with a metric that is not flat and coordinates (y1, y2, y3, y4, x, y6). With al = 16.806, nu = -2.779, c = 4.396, om = sqrt(-al nu) and th = om x the metric is the sum of the squares of
 
@@ -49,15 +49,21 @@ De Sitter points on so(2,2) with four intersecting O6 directions were found nume
 If you know an earlier source, please open an issue and it will be credited.
 
 ## What is checked by Lean
-Two solutions are proved to exist in Lean 4 with Mathlib, with nothing assumed and only the three standard axioms.
+Six statements are proved in Lean 4 with Mathlib, with nothing assumed and only the three standard axioms. Four say that a solution with cosmological constant 1 exists whose sources are exactly the two sets; two say that no solution with positive cosmological constant exists.
 
-**O4/D6.** `QGdSTo.exists_deSitter_O4_D6` in `lean/QGdSToMain.lean`: the smeared equations in four dimensions have a solution with cosmological constant 1 whose sources are exactly two sets, O4-planes along 4 with positive charge and D6-branes along 123 with negative charge. It is the second member of the family in Section 3 of the paper, not the point with 24 numbers.
+| Sources | Result | Lean name |
+|---|---|---|
+| O4-planes along 4, D6-branes along 123 | exists | `QGdSTo.exists_deSitter_O4_D6` |
+| O5-planes along 34, D5-branes along 12 | exists | `QGdSTw.exists_deSitter_O5_D5` |
+| O5-planes along 46, D7-branes along 1236 | exists | `QGdSTw.exists_deSitter_O5_D7` |
+| O5-planes along 12, O7-planes along 2456 | exists | `QGdSEx.exists_deSitter_O5_O7` |
+| O5-planes along 12 and along 34, charges of any sign | impossible | `QGdS.no_deSitter_O5_O5` |
+| O4-planes along 4, O6-planes along 123, charges of any sign | impossible | `QGdS.no_deSitter_O4_O6` |
 
-**O5/O7.** `QGdSEx.exists_deSitter_O5_O7` in `lean/QGdSExMain.lean`: the same with sources that are exactly two sets, O5-planes along 12 and O7-planes along 2456, both with positive charge.
-(The Lean files call it Theorem 1; since version 2.0 it is Theorem 2 of the paper.)
+The Lean files count directions from 0. The first solution is the second member of the family in Section 3 of the paper; the O5/D5 and O5/D7 solutions in Lean are other points than the ones in Section 4 of the paper.
 
-[The workflow "Lean proof"](https://github.com/arhancanli/quantavane-two-source-de-sitter/actions/workflows/lean.yml) builds both from the sources on a GitHub machine and replays them through Lean's kernel. What Lean cannot check is whether the definitions say what they should: see `Config`, `Core` and `IsSolution` in
-`lean/QGdSDef.lean`. They are the ones used for the no-go theorems in [quantavane-classical-de-sitter](https://github.com/arhancanli/quantavane-classical-de-sitter). Not in Lean: that the algebra of the O4/D6 solution is e(2) + R^3, the compact quotients, uniqueness, O5/D5 and O5/D7, the point with 24 numbers, the O6/O6 family, the two no-go theorems and Sections 11 to 13.
+[The workflow "Lean proof"](https://github.com/arhancanli/quantavane-two-source-de-sitter/actions/workflows/lean.yml) builds everything from the sources on a GitHub machine and replays it through Lean's kernel. What Lean cannot check is whether the definitions say what they should: see `Config`, `Core` and `IsSolution` in
+`lean/QGdSDef.lean`. They are the ones used for the no-go theorems in [quantavane-classical-de-sitter](https://github.com/arhancanli/quantavane-classical-de-sitter). Not in Lean: which Lie algebras these are, the compact quotients, uniqueness, the O6/O6 family, and Sections 11 to 13.
 
 ## Check it
 Python 3; `pip install numpy mpmath python-flint`.
