@@ -1,0 +1,33 @@
+name: kk8
+on: {push: {branches: [interval-tests-15h]}, workflow_dispatch: {}}
+defaults: {run: {shell: 'bash -eo pipefail {0}'}}
+jobs:
+  second:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: {fail-fast: false, matrix: {key: [G2, a, b, c, d, e, f]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy scipy
+      - run: cp points_seven.json points.json; python second_cert.py ${{ matrix.key }} auto 2>&1 | tee out_second_${{ matrix.key }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "kk8-${{ matrix.key }}", path: "out_*.txt"}
+  control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy scipy
+      - run: python explore.py 3 so7 2>&1 | tee out_explore_so7.txt
+      - run: python prepare.py 2>&1 | tee out_prepare_so7.txt
+      - run: python cert.py so7 auto --eig 2>&1 | tee out_cert_so7.txt
+      - run: python second_cert.py so7 auto 2>&1 | tee out_second_so7.txt
+      - run: grep "RESULT" out_cert_so7.txt | grep "not certified" && grep "RESULT 2" out_second_so7.txt | grep "not confirmed" && echo "CONTROL FAILS AS IT MUST" | tee out_control.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: kk8-control, path: "out_*.txt\n*.json"}
