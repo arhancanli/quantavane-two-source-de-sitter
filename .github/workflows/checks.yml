@@ -1,0 +1,41 @@
+name: Checks
+on:
+  push:
+    branches: [interval-tests-10b]
+  workflow_dispatch:
+permissions:
+  contents: read
+# One job for each program or class.  run_and_check.sh requires exactly one RESULT line in the output of a program, the line
+# "RESULT ALL CHECKS PASSED", and stops if the program ends with an error or if the word FAILED occurs.
+jobs:
+  exact:
+    name: ${{ matrix.run }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        run:
+          - foundations.py
+          - potential.py
+          - solvable.py
+          - sl2_classes.py
+          - controls.py
+          - classes_complete.py A4 A3+A1 2A2+A1 A2+2A1 2A2 A2+A1
+          - classes_complete.py 3A1
+          - classes_complete.py A2
+          - classes_complete.py 2A1
+          - second_solver.py A4 A3+A1 2A2+A1 A2+2A1 2A2 A2+A1
+          - second_solver.py 3A1
+          - second_solver.py A2
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install numpy python-flint==0.9.0
+      - run: ./run_and_check.sh python3 -u ${{ matrix.run }}
