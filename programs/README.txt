@@ -1,6 +1,6 @@
 Programs for "De Sitter solutions of the smeared type II equations with two intersecting source sets"
 (group manifolds, constant fluxes, smeared sources)
-Arhan Canli, Quantavane, preprint, version 3.3, 23 December 2026
+Arhan Canli, Quantavane, preprint, version 3.4, 23 December 2026
 
 Needs Python 3 with numpy, mpmath and python-flint (tested with python-flint 0.9.0). Each command runs in seconds to about a minute and
 under 150 MB; the searches in o6d4 take longer (see below) and need a C++ compiler (clang++); o4d6_curves/second.py controls takes some minutes. Lam is the cosmological constant, R_{mu nu} = Lam g_{mu nu}; g_s is absorbed in the RR fluxes; t = g_s T10/(p+1).

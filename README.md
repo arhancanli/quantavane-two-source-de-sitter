@@ -1,6 +1,6 @@
 # De Sitter solutions of the smeared type II equations with two intersecting source sets
 
-**Arhan Canli** (Quantavane). Preprint, December 2026, version 3.3: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, December 2026, version 3.4: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 Can string theory give a universe that expands in an accelerated way already at the classical level? Andriot, Horer and Marconnet conjectured
 ([arXiv 2201.04152](https://arxiv.org/abs/2201.04152), Conjecture 4) that this never happens with only two intersecting families of orientifold planes and D-branes.
@@ -73,6 +73,8 @@ This needs a correction: SL(2,R) has cocompact lattices (Borel 1963). The paper 
 **Correction.** Versions 1.0 to 1.2 said that all five classes with one set of O-planes and one set of D-branes stay open, and reported a random search that found nothing in them. Versions 2.0 to 2.3 gave solutions for three of them and said that O6/D6 and O6/D4 stay open.
 O6/D6 has solutions too, the one above. So the search had missed four classes: for O4/D6 nearly all starts end in minima with ad(e4) = 0, where no solution can be; for O6/D6 we did not analyse the minima. Section 11 of the paper has the details. The theorems of the earlier versions are not affected.
 In version 3.0 the numbers of the sections from 3 on and of the propositions from 6 on are larger by one than in version 2.3.
+
+**What is new in version 3.4.** Only references: the conjecture for one source set is now proved in this ansatz for every p in the [companion paper](https://github.com/arhancanli/quantavane-classical-de-sitter), version 2.0. No theorem and no number changes.
 
 **What is new in version 3.3.** The three known families of solutions with O4-planes and D6-branes are now proved, not only sampled (end of Section 18, Proposition 36 and Theorem 37).
 

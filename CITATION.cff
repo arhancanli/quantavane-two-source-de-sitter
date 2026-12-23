@@ -8,6 +8,6 @@ authors:
     affiliation: Quantavane
     email: arhan@quantavane.com
 date-released: 2026-12-23
-version: "3.3"
+version: "3.4"
 license: CC-BY-4.0
 repository-code: "https://github.com/arhancanli/quantavane-two-source-de-sitter"
