@@ -1,0 +1,32 @@
+name: checks
+on:
+  push:
+    branches: [interval-tests-47]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy==2.1.3
+      - run: python programs/check_exact.py
+      - run: python programs/d6_lower.py
+      - run: python programs/numerical_check.py 200
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ["5 2", "6 2", "7 2", "8 2", "9 2", "6 3", "6 4", "7 3", "7 4", "7 5", "8 3", "8 4", "8 5", "8 6", "9 3", "9 4", "9 5", "9 6", "9 7"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy==2.1.3
+      - run: python programs/certify_all.py ${{ matrix.job }} 480 4000 | tee result.txt
