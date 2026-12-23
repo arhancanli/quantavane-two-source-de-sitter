@@ -1,0 +1,39 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# run_and_check.sh requires exactly one RESULT line in the whole output of a program, the line "RESULT ALL CHECKS PASSED",
+# and stops if the program ends with an error or if the word FAILED occurs.
+jobs:
+  programs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Linearised Einstein equations from the full metric
+        run: |
+          for seed in 7 1 2; do ./run_and_check.sh python3 check_einstein.py $seed; done
+      - name: Identities and inequalities of Sections 4 and 5
+        run: ./run_and_check.sh python3 check_identities.py
+      - name: Sign of the deformed potential at exact points
+        run: |
+          for seed in 1 2 3; do ./run_and_check.sh python3 check_direct.py $seed 60; done
+      - name: Metric and master variable, inversion formula
+        run: ./run_and_check.sh python3 check_boundary.py
+      - name: Charged holes without cosmological constant (Theorem 5)
+        run: |
+          for seed in 1 2 3; do ./run_and_check.sh python3 check_charged_flat.py $seed; done
+      - name: Examples of growing modes (Theorem 4)
+        run: ./run_and_check.sh python3 check_instability.py
+      - name: Static modes and Newton's equation
+        run: ./run_and_check.sh python3 check_static.py
