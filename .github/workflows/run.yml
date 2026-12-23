@@ -1,0 +1,59 @@
+name: run
+on:
+  push:
+    branches: [interval-tests-7]
+permissions:
+  contents: read
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy
+      - run: python selftest.py
+  search:
+    needs: selftest
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        job:
+          - "true 0 S 2700"
+          - "bump 0 S 2700"
+          - "true 1 S 1200"
+          - "bump 1 S 1200"
+          - "kerr 0 S 2700 0.6 4.0 0.45"
+          - "kerr 0 S 2700 0.9 2.7 0.3"
+          - "kerr 0 S 2700 0.3 7.0 0.7"
+          - "kerr 0 S 2700 0.8 15.0 0.55"
+          - "kerr 1 S 2700 0.6 4.0 0.45"
+          - "kerr 1 S 2700 0.9 2.7 0.3"
+          - "kerr 1 S 2700 0.3 7.0 0.7"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy
+      - name: four seeds in parallel
+        env: {OMP_NUM_THREADS: 1, OPENBLAS_NUM_THREADS: 1, JOB: "${{ matrix.job }}"}
+        run: |
+          for s in 1 2 3 4; do python search.py ${JOB/S/$s} > log$s.txt 2>&1 & done; wait
+          for s in 1 2 3 4; do echo "== seed $s"; head -c 6000 log$s.txt; done; grep -h RESULT log*.txt
+  jets:
+    needs: selftest
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ["true 4 1 1500", "true 5 1 2700", "bump 5 1 2700", "null 5 1 1500", "kerr 4 1 1500", "kerr 5 1 2700", "kerr 5 2 2700", "kerr 5 3 2700 0.9"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy
+      - run: python jets.py ${{ matrix.job }} > log.txt 2>&1; tail -n 40 log.txt
