@@ -1,0 +1,31 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# run_and_check.sh requires exactly one RESULT line in the whole output of a program, the line "RESULT ALL CHECKS PASSED",
+# and stops if the program ends with an error or if the word FAILED occurs.
+jobs:
+  programs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install numpy scipy sympy
+      - name: Symbols and curvature at the edge (Lemma 9, Section 1.4), exact, with controls
+        run: ./run_and_check.sh python3 check_symbols.py
+      - name: Algebra of the edge theorem (Section 5), exact, with controls
+        run: ./run_and_check.sh python3 check_edge.py
+      - name: Partial waves of the ball in D = 4, floating point, with controls
+        run: ./run_and_check.sh python3 ball_waves.py
+      - name: The limit problem at the edge in D = 4, floating point, with controls
+        run: ./run_and_check.sh python3 edge_response.py
