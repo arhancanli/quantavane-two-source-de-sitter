@@ -1,6 +1,6 @@
 # De Sitter solutions of the smeared type II equations with two intersecting source sets
 
-**Arhan Canli** (Quantavane). Preprint, December 2026, version 2.2: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, December 2026, version 2.3: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 Can string theory give a universe that expands in an accelerated way already at the classical level? Andriot, Horer and Marconnet conjectured
 ([arXiv 2201.04152](https://arxiv.org/abs/2201.04152), Conjecture 4) that this never happens with only two intersecting families of orientifold planes and D-branes.
@@ -19,7 +19,7 @@ The y_i have any periods, x has period 2 pi/om.
 
 The sources are O4-planes along e4 and D6-branes along e1, e2, e3. The solution consists of 24 numbers that solve 24 equations. Section 3 of the paper prints all of them, and a calculator is enough to check them. T-duality gives the solutions with O5/D5 and O5/D7.
 
-**The easiest one to check.** A second member of the same family consists of 22 numbers that solve 22 quadratic equations, with nothing left over. They are printed at the end of Section 3 (t4 = 379.892, t6 = -29.375), and this is the solution that is proved to exist in Lean 4.
+**The easiest one to check.** A second member of the same family consists of 22 numbers that solve 22 quadratic equations, with nothing left over. They are printed at the end of Section 3 (t4 = 379.892, t6 = -29.375), and this is the O4/D6 solution that is proved to exist in Lean 4.
 
 **Two sets of O-planes.** There are also solutions with O5-planes along 12 and O7-planes along 2456 (proved to exist in Lean 4), and a one-parameter family with O6-planes along 123 and 145. They live on compact quotients of PSL(2,R) x PSL(2,R).
 Recent papers on this ansatz ([2204.05327](https://arxiv.org/abs/2204.05327), Table 1; [2603.25797](https://arxiv.org/abs/2603.25797), p. 100; [2101.06251](https://arxiv.org/abs/2101.06251), p. 23) say that sl(2,R) gives no compact manifold.
@@ -63,7 +63,7 @@ Six statements are proved in Lean 4 with Mathlib, with nothing assumed and only 
 The Lean files count directions from 0. The first solution is the second member of the family in Section 3 of the paper; the O5/D5 and O5/D7 solutions in Lean are other points than the ones in Section 4 of the paper.
 
 [The workflow "Lean proof"](https://github.com/arhancanli/quantavane-two-source-de-sitter/actions/workflows/lean.yml) builds everything from the sources on a GitHub machine and replays it through Lean's kernel. What Lean cannot check is whether the definitions say what they should: see `Config`, `Core` and `IsSolution` in
-`lean/QGdSDef.lean`. They are the ones used for the no-go theorems in [quantavane-classical-de-sitter](https://github.com/arhancanli/quantavane-classical-de-sitter). Not in Lean: which Lie algebras these are, the compact quotients, uniqueness, the O6/O6 family, and Sections 11 to 13.
+`lean/QGdSDef.lean`. They are the ones used for the no-go theorems in [quantavane-classical-de-sitter](https://github.com/arhancanli/quantavane-classical-de-sitter). Not in Lean: which Lie algebras these are, the compact quotients, uniqueness, the first O4/D6 point and its T-duals (interval arithmetic), the O6/O6 family, the list of possible pairs in Section 2, and Sections 9 to 13.
 
 ## Check it
 Python 3; `pip install numpy mpmath python-flint`.

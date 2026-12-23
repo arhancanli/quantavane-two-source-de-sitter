@@ -11,7 +11,7 @@
 \newcommand{\Ad}{\mathrm{Ad}}\newcommand{\hyp}{\mathbb H}\newcommand{\US}{T^1\!S}
 \title{\bf De Sitter solutions of the smeared type II equations\\ with two intersecting source sets}
 \author{Arhan Canli\\ Quantavane\\ \texttt{arhan@quantavane.com}}
-\date{Preprint, version 2.2, 23 December 2026}
+\date{Preprint, version 2.3, 23 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -43,7 +43,7 @@ In (b) and (c) the Lie algebra is $\mathfrak e(2)\oplus\mathfrak{heis}_3$. In al
 \begin{theorem}\label{s66} The same holds for two sets of O6-planes, along $e_1,e_2,e_3$ and along $e_1,e_4,e_5$. The solutions with $\La=1$ contain a one-parameter family.\end{theorem}
 \begin{theorem}\label{s55} There is no solution with $\La>0$ whose sources are two sets along $e_1,e_2$ and $e_3,e_4$ with O5-planes in both. The charges may have any sign.\end{theorem}
 \begin{theorem}\label{m46} There is no solution with $\La>0$ whose sources are one set along $e_4$ with O4-planes and one set along $e_1,e_2,e_3$ with O6-planes. The charges may have any sign.\end{theorem}
-\noindent Theorems \ref{od}, \ref{m57} and \ref{s66} use a computer-assisted existence test (interval Newton). For Theorem \ref{od}(a) and Theorem \ref{m57} the existence of a solution of the equations is also proved in Lean~4 (Section \ref{lean}). Theorems \ref{s55} and \ref{m46} are proved by hand; the polynomial identities in them were checked in exact arithmetic. There is no contradiction between Theorem \ref{od} and these two: they need O-planes in both sets, because they use both projections.
+\noindent Theorems \ref{od}, \ref{m57} and \ref{s66} use a computer-assisted existence test (interval Newton). For all three cases of Theorem \ref{od} and for Theorem \ref{m57} the existence of a solution of the equations is also proved in Lean~4 (Section \ref{lean}); for Theorem \ref{od} at other points. Theorems \ref{s55} and \ref{m46} are proved by hand and in Lean~4. There is no contradiction between Theorem \ref{od} and these two: they need O-planes in both sets, because they use both projections.
 Proposition \ref{m4} describes the structure that every solution with O4-planes and D6-branes must have. The solution in Theorem \ref{od}(a) has it. The classes O6 with D6 and O6 with D4 stay open (Section \ref{open}).
 
 \paragraph{Correction of versions 1.0 to 1.2.} The earlier versions contained Theorems \ref{m57} to \ref{m46} only. They said that the five classes with one set of O-planes and one set of D-branes stay open, and they reported a random search that found no solution in any of them. Theorem \ref{od} shows that three of these classes, O4/D6, O5/D5 and O5/D7, do have solutions. The search had missed them; Section \ref{open} explains why. The theorems of the earlier versions are not affected.
@@ -613,7 +613,7 @@ The following statements on the equations of Section \ref{setting} are formalise
 
 The definitions contain the antisymmetry and Jacobi identities, unimodularity, the O-plane projections, the dilaton and all Einstein equations, $dH=0$, all RR Bianchi identities, and the flux equations for all left-invariant variations. They are the same definitions with which the theorems for one source set and for $d\ge5$ are proved in \cite{one}. The existence step differs from Sections \ref{torus} and \ref{point}: a general lemma of Newton type for systems of quadratic equations with integer coefficients reduces it to finitely many integer inequalities, which Lean's kernel evaluates.
 
-\emph{Not in Lean.} Which Lie algebras these are; the compact quotients; uniqueness; the points of Theorem \ref{od} that Sections \ref{torus} and \ref{duals} treat with interval arithmetic; Theorem \ref{s66}; everything on stability, coupling, size and dual frames. The files, and a public log of a build from the sources with a replay through Lean's kernel, are in the repository of this paper.
+\emph{Not in Lean.} Which Lie algebras these are; the compact quotients; uniqueness; the points of Theorem \ref{od} that Sections \ref{torus} and \ref{duals} treat with interval arithmetic; Theorem \ref{s66}; Proposition \ref{m4}; the table of possible pairs in Section \ref{setting} and the two exclusions below it; everything on stability, coupling, size and dual frames. The files, and a public log of a build from the sources with a replay through Lean's kernel, are in the repository of this paper.
 
 \fussy
 \section{Computer calculations}\label{comp}
