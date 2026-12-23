@@ -1,0 +1,23 @@
+name: kk1
+on: {push: {branches: [interval-tests-15]}, workflow_dispatch: {}}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy scipy
+      - run: python explore.py 2 G2 2>&1 | tee out_g2.txt
+      - run: python explore.py 7 a b c d e f 2>&1 | tee out_six.txt
+        if: always()
+      - run: |
+          export OPENBLAS_NUM_THREADS=1
+          for s in 1 2 3 4; do python search22.py $s 1800 > out_search_$s.txt 2>&1 & done; wait; tail -n 5 out_search_*.txt
+        if: always()
+      - run: python explore.py 7 g h 2>&1 | tee out_two.txt
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: kk1-out, path: "out_*.txt\n*.npz\n*.npy\nsigns.json"}
