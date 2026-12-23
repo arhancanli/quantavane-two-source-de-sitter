@@ -3,7 +3,7 @@
 // rho_12=rho_34=-cos A, rho_13=rho_24=-cos B, rho_14=rho_23=cos(A+B).  Set: a1>=a2>=a3>=a4>=0, a3<=4, a2<=a3+a4+4.5, a1<=a2+a3+a4+8, A,B>=0, A+B<=pi.
 // Method: interval second-order Taylor form on boxes with adaptive bisection. Four algebraically equal forms of h divided by a positive factor.
 // Rounding: IEEE double, every operation is widened by at least one unit in the last place; exp has relative and sin, cos have absolute error < 1e-15
-// (an assumption on the C library, documented errors are smaller); cosh, sinh, sqrt and the 70-term series are taken with relative error 3e-14 and are
+// (an assumption on the C library, documented errors are smaller); (1-exp(-t))/t with derivatives is taken with 1e-13; cosh, sinh, sqrt and the 70-term series are taken with relative error 3e-14 and are
 // used only for arguments u <= 1e4 (measured there: < 1e-14). Do not compile with -ffast-math.
 // Build: g++ -O3 -march=native -std=c++17 first.cpp -o first     Use: ./first MODE PART PARTS SECONDS     MODE: 0 = main, 1 = three charges (index 1 removed),
 // 2 = control that must fail (cosines times 1.25), 3 = size estimate, 5 = two-variable lemma, 9 = self test.
@@ -77,11 +77,11 @@ static J ref(J x){if(O==1){REC[nr++]=x;return x;}const J&c=REC[nr++];double t1=0
 static J TT[3][45];static double LB[45];static int nt; // terms of the current form; LB = extra zero-order lower bound of a term
 static void term(const J&x,double lb=-INFINITY){TT[O][nt]=x;LB[nt]=lb;nt++;}
 static J total(){J r=TT[O][0];for(int i=1;i<nt;i++)r=r+TT[O][i];return r;}
-static J f2(Ctx&c){ // h (four-charge terms replaced by the lower bound psi)
+static J f2(Ctx&c){ // h (four-charge terms exp(-m) replaced by the smaller 7.389 psi(m+2): 7.389 < e^2 and psi(x) <= exp(-x))
   J G[6];for(int e=0;e<6;e++)G[e]=2.*(c.a[E1[e]]*c.a[E2[e]]*c.rho[e]);term(cst(1));
   for(int k=1;k<81;k++){int n[4],x=k,nz=0,f=0;for(int i=0;i<4;i++){n[i]=x%3;x/=3;if(n[i]==2)n[i]=-1;if(n[i]){nz++;if(!f)f=n[i];}}if(f<0)continue;if(drop1&&n[0])continue;
     J m=cst(0);for(int i=0;i<4;i++)if(n[i])m=m+c.T[i];for(int e=0;e<6;e++){int q=n[E1[e]]*n[E2[e]];if(q>0)m=m+G[e];if(q<0)m=m-G[e];}
-    m=ref(m);term((2*pow(-.5,nz))*(nz==4&&!EXACT?low(m):exm(m)),nz==4?0:-INFINITY);}return total();}
+    m=ref(m);term((2*pow(-.5,nz))*(nz==4&&!EXACT?7.389*low(m+cst(2)):exm(m)),nz==4?0:-INFINITY);}return total();}
 static J f4(Ctx&c){ // h/T4
   J G[6];for(int e=0;e<6;e++)G[e]=2.*(c.a[E1[e]]*c.a[E2[e]]*c.rho[e]);J y[3];for(int i=0;i<3;i++)y[i]=c.a[i]*c.r(i,3);J w=exm(c.T[3]),p=pj(c.T[3]);term(p);
   for(int k=1;k<27;k++){int n[3],x=k,nz=0,f=0;for(int i=0;i<3;i++){n[i]=x%3;x/=3;if(n[i]==2)n[i]=-1;if(n[i]){nz++;if(!f)f=n[i];}}if(f<0)continue;if(drop1&&n[0])continue;
@@ -159,6 +159,7 @@ int main(int ac,char**av){int mode=ac>1?atoi(av[1]):9;long part=ac>2?atol(av[2])
   vector<Box> init;for(long k=0;k<tot;k++){long x=k;Box b;for(int i=0;i<6;i++){int j=x%N[i];x/=N[i];b.l[i]=j*W[i];b.h[i]=(j+1)*W[i];}if(!outside(b))init.push_back(b);}
   // deterministic shuffle so that parts are comparable
   {unsigned long s=12345;for(size_t i=init.size()-1;i>0;i--){s=s*6364136223846793005UL+1442695040888963407UL;swap(init[i],init[(s>>33)%(i+1)]);}}
+  if(mode==2){double y[6]={12.5,3.75,2.25,.25,2.7489,.3927};for(size_t q=0;q<init.size();q++){bool in=true;for(int i=0;i<6;i++)in=in&&init[q].l[i]<y[i]&&y[i]<init[q].h[i];if(in)swap(init[0],init[q]);}} // control: the centre of this box is in the set and the changed function is about -1.06 there
   double mn=1e300;long nb=0;bool stop=false;
   if(mode==3){ // Knuth estimate of the size of the whole bisection tree by random descents (no certificate)
     unsigned long r=777+part;auto rnd=[&]{r=r*6364136223846793005UL+1442695040888963407UL;return r>>33;};double S=0,S2=0;long n=0,ev=0;double by[4]={0,0,0,0},reg[6]={0,0,0,0,0,0};
@@ -169,7 +170,7 @@ int main(int ac,char**av){int mode=ac>1?atoi(av[1]):9;long part=ac>2?atol(av[2])
     while(!st.empty()){if((nb&255)==0&&el()>lim){stop=true;break;}Box x=st.back();st.pop_back();if(outside(x))continue;nb++;int s;double v;double lb=bound(x,s,v);
       if(lb>need){leaves++;mn=min(mn,lb);double c[6];for(int i=0;i<6;i++)c[i]=.5*(x.l[i]+x.h[i]);int k=form(c);cnt[k==2?0:k==4?1:k==34?2:3]++;continue;}
       double w=0;for(int i=0;i<6;i++)if(!(drop1&&i==0))w=max(w,x.h[i]-x.l[i]);
-      if(v<=need&&!outside(centre(x))){fails++;if(fails<4){printf("FAIL: value at the centre is at most %.4g, a1..a4 A B =",v);for(int i=0;i<6;i++)printf(" %.4f",.5*(x.l[i]+x.h[i]));printf("\n");}if(fails>=4){stop=true;break;}continue;}
+      if(v<=need&&!outside(centre(x))){fails++;if(fails<4){printf("FAIL: value at the centre is at most %.4g, a1..a4 A B =",v);for(int i=0;i<6;i++)printf(" %.4f",.5*(x.l[i]+x.h[i]));printf("\n");}if(fails>=(mode==2?1:4)){stop=true;break;}continue;}
       if(w<1e-4){fails++;printf("FAIL: box too small\n");stop=true;break;}
       Box y=x;double m=.5*(x.l[s]+x.h[s]);x.h[s]=m;y.l[s]=m;st.push_back(x);st.push_back(y);}
     if(!stop)used++;}
