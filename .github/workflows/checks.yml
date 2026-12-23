@@ -1,0 +1,26 @@
+name: checks
+on: [push, workflow_dispatch]
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy
+      - run: cd programs && python torus_exact.py | tee exact.log && grep -q "formula A at all 81 nodes x 6: (True, None)" exact.log && grep -q "formula B at all nodes: (True, None)" exact.log && grep -q "must fail): False" exact.log
+      - run: cd programs && python torus_second.py
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: {sign: ["1", "-1"], seed: ["11", "12", "13"]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy
+      - run: cd programs && python su31.py && python su31b.py && python su31c.py > basis.log
+      - run: cd programs && python su31_scan.py ${{ matrix.seed }} ${{ matrix.sign }} 20000 1500
