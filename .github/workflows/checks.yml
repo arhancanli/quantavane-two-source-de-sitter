@@ -1,0 +1,60 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# run_and_check.sh stops with an error if the program fails (pipefail) or if no line
+# of its whole output begins with the RESULT text that is given as first argument.
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numpy
+        run: python3 -m pip install numpy==2.5.4
+      - name: Sign of J, interval arithmetic (Proposition 9, used in Theorems 1 and 2)
+        run: |
+          ./run_and_check.sh "RESULT certJ J in [0.82, 3.88], J > 0" python3 certJ.py
+      - name: Sign of J, control on a coarse grid
+        run: |
+          ./run_and_check.sh "RESULT certJ control coarse grid: no certificate, as it must" python3 certJ.py coarse
+      - name: Exact identities, rational arithmetic
+        run: |
+          ./run_and_check.sh "RESULT exact all identities hold" python3 exact.py
+      - name: Exact identities, control with one changed coefficient
+        run: |
+          ./run_and_check.sh "RESULT exact control: identities fail, as they must" python3 exact.py wrong
+      - name: Value of J from two sections, floating point
+        run: |
+          ./run_and_check.sh "RESULT valueJ J = 2.3659, the two sections agree" python3 valueJ.py
+      - name: Value of J, control with another exponent
+        run: |
+          ./run_and_check.sh "RESULT valueJ control: the two sections disagree, as they must" python3 valueJ.py 1.2
+      - name: Constant I without finite parts, floating point
+        run: |
+          ./run_and_check.sh "RESULT directI I = 0.0195 by two routes" python3 directI.py
+      - name: Constant I, control with five layers
+        run: |
+          ./run_and_check.sh "RESULT directI control five layers: constant 0, no growth found, as it must" python3 directI.py five
+      - name: Volume near a cusp by brute force, floating point (Lemma 7)
+        run: |
+          ./run_and_check.sh "RESULT volume V = sum A_i U_i^2 (1+O(s))" python3 volume.py
+      - name: Volume, control with a wrong factor
+        run: |
+          ./run_and_check.sh "RESULT volume control: the quotient is not 1+O(s), as it must be" python3 volume.py wrong
+      - name: Theorem 1 from end to end at density 1e8, floating point
+        run: |
+          ./run_and_check.sh "RESULT endtoend rho 1e+08: rho^{9/7} E is within 10 per cent of the limit in Theorem 1" python3 endtoend.py 1e8
+      - name: Theorem 1 from end to end, control with five layers
+        run: |
+          ./run_and_check.sh "RESULT endtoend control five layers: the leading term is absent, as it must be" python3 endtoend.py 1e8 five
