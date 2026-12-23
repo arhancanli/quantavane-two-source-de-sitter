@@ -1,0 +1,97 @@
+name: Interval tests 9
+on:
+  push:
+    branches: [interval-tests-9]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  first:
+    name: first program (${{ matrix.args }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 57
+    strategy:
+      fail-fast: false
+      matrix:
+        args: ['P prove', 'M1 prove', 'M2 prove', 'N prove', 'M1 fbar', 'P fbar']
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install --quiet -r requirements.txt
+      - run: python ${{ matrix.prog || 'prove.py' }} ${{ matrix.args }} --seconds 3200
+  second:
+    name: second program (${{ matrix.args }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 57
+    strategy:
+      fail-fast: false
+      matrix:
+        prog: ['prove2.py']
+        args: ['P prove', 'N prove --part 0/4', 'N prove --part 1/4', 'N prove --part 2/4', 'N prove --part 3/4',
+               'M1 prove --part 0/6', 'M1 prove --part 1/6', 'M1 prove --part 2/6', 'M1 prove --part 3/6', 'M1 prove --part 4/6', 'M1 prove --part 5/6',
+               'M2 prove --part 0/4', 'M2 prove --part 1/4', 'M2 prove --part 2/4', 'M2 prove --part 3/4', 'M1 fbar', 'P match', 'N match', 'M1 match', 'M2 match']
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install --quiet -r requirements.txt
+      - run: python ${{ matrix.prog || 'prove.py' }} ${{ matrix.args }} --seconds 3200
+  controls:
+    name: control (${{ matrix.prog }} ${{ matrix.args }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 57
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {prog: prove.py, args: 'P prove --control 1 --stop 2 --expect-fail'}
+          - {prog: prove.py, args: 'P prove --control 2 --stop 2 --expect-fail'}
+          - {prog: prove.py, args: 'P prove --control 3 --stop 2 --expect-fail'}
+          - {prog: prove2.py, args: 'P prove --control 1 --stop 2 --expect-fail'}
+          - {prog: prove2.py, args: 'N prove --control 2 --expect-fail'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install --quiet -r requirements.txt
+      - run: python ${{ matrix.prog || 'prove.py' }} ${{ matrix.args }} --seconds 3200
+  sample:
+    name: sample, decides nothing (${{ matrix.args }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        args: ['P sample', 'M1 sample', 'M2 sample', 'N sample']
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install --quiet -r requirements.txt
+      - run: python ${{ matrix.prog || 'prove.py' }} ${{ matrix.args }} --seconds 3200
+  search:
+    name: numerical search, proves nothing
+    runs-on: ubuntu-latest
+    timeout-minutes: 57
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install --quiet -r requirements.txt
+      - run: python search.py 700 4 4 pos1 pos0 pos1_c pos0_c
+  verdict:
+    name: all together
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: [first, second, controls]
+    if: always()
+    steps:
+      - run: |
+          echo "first ${{ needs.first.result }}, second ${{ needs.second.result }}, controls ${{ needs.controls.result }}"
+          test "${{ needs.first.result }} ${{ needs.second.result }} ${{ needs.controls.result }}" = "success success success" && echo "VERDICT ALL=True" || { echo "VERDICT ALL=False"; exit 1; }
