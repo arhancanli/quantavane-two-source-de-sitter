@@ -1,0 +1,38 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# run_and_check.sh requires exactly one RESULT line in the whole output of a program, the line "RESULT ALL CHECKS PASSED",
+# and stops if the program ends with an error or if the word FAILED occurs.
+jobs:
+  programs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install "numpy>=2,<3"
+      - name: Identities and inequalities of the proofs, exact
+        run: |
+          for seed in 11 12 13; do ./run_and_check.sh python3 check_identities.py $seed; done
+      - name: Linearised Einstein-Maxwell equations from the full metric
+        run: |
+          for seed in 1 2 3 4 5 6; do ./run_and_check.sh python3 check_einstein_maxwell.py $seed general; done
+          for seed in 1 2 3; do ./run_and_check.sh python3 check_einstein_maxwell.py $seed l1; done
+      - name: Growth rates
+        run: |
+          ./run_and_check.sh python3 check_growth.py rates
+          ./run_and_check.sh python3 check_growth.py threshold
+      - name: Static solutions, about 2600 holes at two step sizes
+        run: |
+          ./run_and_check.sh python3 check_static.py full 600 0.06
+          ./run_and_check.sh python3 check_static.py full 1200 0.03
