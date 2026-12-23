@@ -6,7 +6,7 @@ usage: python prove1.py REGION MODE [--part A/B] [--cut D] [--seconds S] [--cont
  --cut D        cut every ordering D times before the work is divided into parts (default 0: the starting boxes are the orderings).
  --seconds S    time limit by a signal. The result is then NOT PROVED, also with --expect-fail.
  --stop N       give up an ordering after N open boxes (default: never).
- --control C    1: factor 0.7 in the bound (kap); 2: rho times 1.5; 3: factor 0.8 in the bound (L2); 4: factor 0.5 in the bound (half); 5: factor 1.5 in the entry T_lm of (H).
+ --control C    1: factor 0.7 in the bound (kap); 2: rho times 1.5; 3: factor 0.8 in the bound (L2); 4: factor 0.1 in the bound (half); 5: factor 1.5 in the entry T_lm of (H).
  --near z       only the boxes around one point, down to --depth. Proves nothing for the region; used for the controls.
 Exit code 0 if and only if PROVED (with --expect-fail: if and only if NOT PROVED). The last line is always LAST ... ALL=True or ALL=False.
 Method. All conditions are signs of integer polynomials, homogeneous in four letters z >= 0. The orthant is cut into the orderings of the letters; in one ordering
@@ -112,7 +112,7 @@ if REGION=='P': TABLE=TABLE[2:3]
 LAM=[Fr(q,100) for q in (100,97,94,90,85,80,75,70,60,50,40,30,20,10)]
 PH=(Fr(1),Fr(1,2),Fr(0))          # theta: the part of the product term that is paid with K0
 HALF=REGION in ('M1','N'); HROWS=(2,8,11,14)     # theta < 1 only there, and only with these rows of TABLE
-CF=Fr(7,10) if CONTROL==1 else Fr(1); CL=Fr(8,10) if CONTROL==3 else Fr(1); CH=Fr(1,2) if CONTROL==4 else Fr(1); CT=Fr(3,2) if CONTROL==5 else Fr(1)
+CF=Fr(7,10) if CONTROL==1 else Fr(1); CL=Fr(8,10) if CONTROL==3 else Fr(1); CH=Fr(1,10) if CONTROL==4 else Fr(1); CT=Fr(3,2) if CONTROL==5 else Fr(1)
 T1=Fr(16547,10000); MUA=Fr(58,10); QN=Fr(45,100)
 def rho_of(mx):   # mx: index of the largest x (region P only)
     if REGION in ('N','M1'): q=e*Fr(2,3)

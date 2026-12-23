@@ -1,4 +1,4 @@
-"""Second program for the theorem on one set of O6-planes. It shares no code with prove1.py. Needs python-flint, and numpy only as a container of Python integers.
+"""Second program for the theorem on one set of O6-planes. Its formulas and its arithmetic were written separately from prove1.py; the loop over the boxes and the command line follow the same plan. Needs python-flint, and numpy only as a container of Python integers.
  Same regions, same conditions, same formula for rho, for the numbers k_i of (C) and for the matrices T_a of (H). Different in the rest:
  the matrices of (L2), (K), (kap), (half) are built from b = N P, the products of two entries of b and the weights c_i, by inserting unit vectors into the trilinear form E1
  (prove1.py uses the letters nu, h of the paper); rational functions with gcd and factorisation; no floating point number enters a decision;

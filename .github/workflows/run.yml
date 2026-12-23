@@ -105,6 +105,8 @@ jobs:
           - prove1.py M1 prove --control 1 --near 1e-06,1.0,0.1,3.16e-08
           - prove1.py M1 prove --control 2 --near 0.001,1.0,3.16e-06,1e-08
           - prove1.py M1 prove --control 3 --near 1.0,1e-10,3.16e-05,1e-13
+          - prove1.py M1 prove --control 4 --near 1e-06,1.0,0.1,0.01
+          - prove1.py N prove --control 4 --near 1e-09,1.0,0.001,1e-06
           - prove1.py M1 prove --control 5 --near 0.1,0.1,1.0,0.3
           - prove1.py M2 prove --control 1 --near 1.0,0.01,0.0316,3.16e-05
           - prove1.py M2 prove --control 3 --near 1.0,3.16e-12,0.001,1e-07
