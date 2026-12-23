@@ -1,9 +1,9 @@
 Programs for "De Sitter solutions of the smeared type II equations with two intersecting source sets"
 (group manifolds, constant fluxes, smeared sources)
-Arhan Canli, Quantavane, preprint, version 3.2, 23 December 2026
+Arhan Canli, Quantavane, preprint, version 3.3, 23 December 2026
 
 Needs Python 3 with numpy, mpmath and python-flint (tested with python-flint 0.9.0). Each command runs in seconds to about a minute and
-under 150 MB; the searches in o6d4 take longer (see below) and need a C++ compiler (clang++). Lam is the cosmological constant, R_{mu nu} = Lam g_{mu nu}; g_s is absorbed in the RR fluxes; t = g_s T10/(p+1).
+under 150 MB; the searches in o6d4 take longer (see below) and need a C++ compiler (clang++); o4d6_curves/second.py controls takes some minutes. Lam is the cosmological constant, R_{mu nu} = Lam g_{mu nu}; g_s is absorbed in the RR fluxes; t = g_s T10/(p+1).
 Class names are those of arXiv:2201.04152: m57 = O5 along 12 and O7 along 2456, s66 = O6 along 123 and O6 along 145,
 s55 = O5 along 12 and 34, m46 = O4 along 4 and O6 along 123, m4 = O4 along 4 and D6 along 123, s6 = O6 along 123 and D6 along 145 (the paper and the programs for it use D6 along 345, the same up to
 the names of e1 and e3).
@@ -39,7 +39,7 @@ Files for the solutions with O4/D6, O5/D5 and O5/D7 (Sections 4, 5, 13 and 14 of
   torus_potential.py        the four-dimensional potential from scratch, its gradient in 84 directions, and a control; shares no code with the others
   torus_tachyon_cert.py     Proposition 12: second derivative of the potential in one direction, in ball arithmetic, for the three solutions
   torus_coupling.py         Proposition 14: kappa and the constants in ball arithmetic; the count of the O4-planes on 1500 random lattices
-  torus_family.py           floating point: the first two of the three known surfaces of O4/D6 solutions, their smallest t4, |t6|, kappa, and the smallest mass^2/V at sampled points
+  torus_family.py           floating point: the first two of the three known surfaces of O4/D6 solutions (proofs for all three: o4d6_curves), their smallest t4, |t6|, kappa, and the smallest mass^2/V at sampled points
   torus_branch2.txt         a point on the second surface (starting point for torus_family.py)
   torus_dual_frame_constants.py  Section 14: all constants in ball arithmetic, and the exponents of the rescaling in Proposition 15
   torus_dual_frame_integers.py   Section 14, the example with n_1 = 20: Newton iteration from the 18 integers and five-digit data (torus_dual_frame_start.txt),
@@ -169,6 +169,14 @@ Commands and expected last lines
   python3 o4d6_tilt.py                  RESULT three identities exact over Q: True | control fails: True      (Theorem 33)
   python3 o4d6_normal_form.py           RESULT the 21 equations are equivalent to all equations at four values of a: True | control fails: True      (Section 18)
   python3 o4d6_third.py                 RESULT same span over Q: True | control differs: True | certified zero of the 21 equations, radius 2^-100: True | ... | Theorem 33 does not apply: True      (Theorem 34)
+  python3 o4d6_curves/exact.py          RESULT for every a: printed equations and charts: same span over Q: True | printed equations and all ten-dimensional equations: same span over Q: True | controls differ: True      (Section 18)
+  python3 o4d6_curves/table.py          RESULT table: scalars 33, entries different from zero 4231, largest 4, multiples of 1/8: True
+  python3 o4d6_curves/first.py 1        RESULT first program, family 1: one curve over all a^2 in (8,oo), T>0: True | |C|^2/t4 in [0,0.067]: True | mass^2 <= -2.82 V for a^2>=10: True      (Theorem 37; the same with 2 and 3)
+  python3 o4d6_curves/first.py controls     RESULT first program, controls: one coefficient changed, not joined: True | upper chart of another family, not joined: True | random directions, no negative bound: True
+  python3 o4d6_curves/second.py exact   RESULT second program, exact part: 22 independent equations: True | ... | controls differ: True
+  python3 o4d6_curves/second.py 1       RESULT second program, family 1: one curve over all a^2 in (8,oo), T>0: True | |C|^2/t4 in [0,0.067]: True | mass^2 <= -2.82 V for a^2>=10: True      (Theorem 37; the same with 2 and 3)
+  python3 o4d6_curves/second.py controls    RESULT second program, controls: one constant changed, not joined: True | lower half of another family, not joined: True | random directions, no negative bound: True      (some minutes)
+                                        the folder has its own README.md
   python3 o6d4/rank2_system.py          RESULT algebra, base relations and all 30 lines proved over Q for the three sign cases, changed lines rejected: True      (Lemma 26)
   python3 o6d4/rank2_bounds.py          RESULT all constants of Lemmas 28 to 30 hold: True
   python3 o6d4/rank2_box.py first ++    RESULT program 1, signs ++: pieces EMPTY 10 of 10 | pieces cover the range of e: True | start boxes contain the bounds of the lemmas: True | boxes 29856176
@@ -178,6 +186,6 @@ Commands and expected last lines
 
 What the programs do not do: the case distinctions, the parity arguments and the inequalities of the no-go proofs, the group theory of
 the lattice sections, the proofs of Propositions 9 to 11, Lemma 13 and Propositions 14, 15, 17 and 18, and of Theorem 16, are done by hand in the paper.
-The same holds for Lemmas 26 to 30 except the identities and the constants, for the normal form in Section 18, and for Proposition 35.
+The same holds for Lemmas 26 to 30 except the identities and the constants, for the normal form in Section 18, and for Propositions 35 and 36; and for the steps in the proof of Theorem 37 that are not bounds on intervals.
 The same holds for the proofs of Theorems 22 and 24, and for the steps 1, 2 and 5 of the proof of Theorem 23; there the programs check the identities.
 The output of the programs for Sections 3, 14 and 16 and of torus_sparse_point.py is in logs/, except that of the searches o6d4/search.py and o6d4/rank2_box.py and of o6d4/rank2_controls.py: it is in the public log of the workflow.

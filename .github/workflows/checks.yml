@@ -79,6 +79,17 @@ jobs:
           - {cmd: 'o4d6_tilt.py', last: 'three identities exact over Q: True | control fails: True'}
           - {cmd: 'o4d6_normal_form.py', last: 'the 21 equations are equivalent to all equations at four values of a: True | control fails: True'}
           - {cmd: 'o4d6_third.py', last: 'same span over Q: True | control differs: True | certified zero of the 21 equations, radius 2^-100: True | control has none: True | t4>0>t6 and e(2)+R^3: True | |C|^2/t4 in (0.3055,0.3056): True | mass^2 below -4.0886 V: True | Theorem 33 does not apply: True'}
+          - {cmd: 'o4d6_curves/exact.py', last: 'printed equations and charts: same span over Q: True | printed equations and all ten-dimensional equations: same span over Q: True | controls differ: True'}
+          - {cmd: 'o4d6_curves/table.py', last: 'scalars 33, entries different from zero 4231, largest 4, multiples of 1/8: True'}
+          - {cmd: 'o4d6_curves/first.py 1', last: 'first program, family 1: one curve over all a^2 in (8,oo), T>0: True | |C|^2/t4 in [0,0.067]: True | mass^2 <= -2.82 V for a^2>=10: True'}
+          - {cmd: 'o4d6_curves/first.py 2', last: 'first program, family 2: one curve over all a^2 in (8,oo), T>0: True | |C|^2/t4 in [0.541,0.741]: True | mass^2 <= -2.89 V for a^2>=10: True'}
+          - {cmd: 'o4d6_curves/first.py 3', last: 'first program, family 3: one curve over all a^2 in (8,oo), T>0: True | |C|^2/t4 in [0.29,0.386]: True | mass^2 <= -2.97 V for a^2>=10: True'}
+          - {cmd: 'o4d6_curves/second.py 1', last: 'second program, family 1: one curve over all a^2 in (8,oo), T>0: True | |C|^2/t4 in [0,0.067]: True | mass^2 <= -2.82 V for a^2>=10: True'}
+          - {cmd: 'o4d6_curves/second.py 2', last: 'second program, family 2: one curve over all a^2 in (8,oo), T>0: True | |C|^2/t4 in [0.541,0.741]: True | mass^2 <= -2.89 V for a^2>=10: True'}
+          - {cmd: 'o4d6_curves/second.py 3', last: 'second program, family 3: one curve over all a^2 in (8,oo), T>0: True | |C|^2/t4 in [0.29,0.386]: True | mass^2 <= -2.97 V for a^2>=10: True'}
+          - {cmd: 'o4d6_curves/first.py controls', last: 'one coefficient changed, not joined: True | upper chart of another family, not joined: True | random directions, no negative bound: True'}
+          - {cmd: 'o4d6_curves/second.py exact', last: '22 independent equations: True | t4, al and T as in the paper: True | bound for a^2<=10: True | two identities of Proposition 36: True | controls differ: True'}
+          - {cmd: 'o4d6_curves/second.py controls', last: 'one constant changed, not joined: True | lower half of another family, not joined: True | random directions, no negative bound: True'}
           - {cmd: 'o6d4/rank3_search.py 3000 3 -1 1', last: 'at the zeros below 1e-6: True'}
     steps:
       - uses: actions/checkout@v4

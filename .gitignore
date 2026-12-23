@@ -4,6 +4,3 @@ __pycache__/
 lake-manifest.json
 *.olean
 programs/o6d4/build/
-.claude-flow/
-.swarm/
-ruvector.db

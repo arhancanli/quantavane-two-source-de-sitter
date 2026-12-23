@@ -1,0 +1,5 @@
+ranks: printed, charge components, together (21, 21, 21)
+ranks: ten-dimensional (22 residuals), together with the printed ones (21, 21) 
+ranks: ten-dimensional (22 residuals), together with the printed ones (21, 22) control: sign of t4 in the Bianchi identity
+ranks: ten-dimensional (23 residuals), together with the printed ones (22, 22) control: sign of T in the Einstein equations
+RESULT for every a: printed equations and charts: same span over Q: True | printed equations and all ten-dimensional equations: same span over Q: True | controls differ: True
