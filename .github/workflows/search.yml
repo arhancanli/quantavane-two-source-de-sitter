@@ -1,0 +1,34 @@
+name: Interval searches (work in progress)
+on:
+  push:
+    branches: [interval-tests]
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {dir: two, shard: '0/7'}
+          - {dir: two, shard: '1/7'}
+          - {dir: two, shard: '2/7'}
+          - {dir: two, shard: '3/7'}
+          - {dir: two, shard: '4/7'}
+          - {dir: two, shard: '5/7'}
+          - {dir: two, shard: '6/7'}
+          - {dir: one, shard: '0/3'}
+          - {dir: one, shard: '1/3'}
+          - {dir: one, shard: '2/3'}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Controls and search
+        shell: bash
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -o pipefail
+          python3 ${{ matrix.dir }}/run.py 5.3 900 | cut -c1-1500

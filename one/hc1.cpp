@@ -1,0 +1,56 @@
+// Branch and prune (interval constraint propagation, outward rounded doubles) for the block sector, k > 0, WITH the flux relations.  All letters divided by P, P itself in (0,PM] (chart 1) or u = 1/P in [0,1/PM] (chart 2).
+// Every relation is one expression graph; forward evaluation, intersection with the required value, backward projection.  A box is removed only if some interval becomes empty.  All modes use the same graph (switch = bit list of relations).
+// use: hc chart k0 k1 seconds mask [seed]        with a seed: random diving (estimate of the number of boxes);  hc P file : point control (true solutions)
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <cstdint>
+#include <cmath>
+#include <vector>
+#include <string>
+#include <chrono>
+using namespace std; static const double INF=INFINITY;
+static inline double st(double x,int s){int64_t u;memcpy(&u,&x,8);u+=s;memcpy(&x,&u,8);return x;}
+static inline double dn(double x){ if(x==0)return -4.9406564584124654e-324; if(isinf(x))return x>0?1.7976931348623157e308:x; return st(x,x>0?-1:1);} static inline double up(double x){return -dn(-x);}
+struct I{double l,h;}; static inline double mi(double a,double b){return a<b?a:b;} static inline double ma(double a,double b){return a>b?a:b;}
+static inline double pr(double a,double b){ return (a==0||b==0)?0:a*b; }
+static inline I add(I a,I b){return{dn(a.l+b.l),up(a.h+b.h)};} static inline I sub(I a,I b){return{dn(a.l-b.h),up(a.h-b.l)};}
+static inline I mul(I a,I b){double p=pr(a.l,b.l),q=pr(a.l,b.h),r=pr(a.h,b.l),s=pr(a.h,b.h);double lo=mi(mi(p,q),mi(r,s)),hi=ma(ma(p,q),ma(r,s));return{lo==0&&((a.l>=0&&b.l>=0)||(a.h<=0&&b.h<=0))?0:dn(lo),up(hi)};}
+static inline I sq(I a){double p=a.l*a.l,q=a.h*a.h;if(a.l<=0&&a.h>=0)return{0,up(ma(p,q))};double l=dn(mi(p,q));return{l>0?l:0,up(ma(p,q))};}
+static inline I quo(I z,I b){ // superset of { a : a*b in z }
+ if(b.l>0||b.h<0){ double p=z.l/b.l,q=z.l/b.h,r=z.h/b.l,s=z.h/b.h; if(isnan(p)||isnan(q)||isnan(r)||isnan(s))return{-INF,INF}; return{dn(mi(mi(p,q),mi(r,s))),up(ma(ma(p,q),ma(r,s)))}; }
+ if(b.l>=0&&b.h>0){ if(z.l>0)return{dn(z.l/b.h),INF}; if(z.h<0)return{-INF,up(z.h/b.h)}; } if(b.h<=0&&b.l<0){ if(z.l>0)return{-INF,up(z.l/b.l)}; if(z.h<0)return{dn(z.h/b.l),INF}; } return{-INF,INF}; }
+enum{VAR,CON,ADD,SUB,MUL,SQR}; struct N{int op,a,b;I req;}; static vector<N> G; static vector<string> nm; static int NV=0; static unsigned MASK=~0u;
+struct X{int i;}; static X mk(int op,int a,int b,I r={-INF,INF}){G.push_back({op,a,b,r});return{(int)G.size()-1};} static X var(const char*n){nm.push_back(n);NV++;return mk(VAR,0,0);} static X cn(double v){return mk(CON,0,0,{v,v});}
+static X operator+(X a,X b){return mk(ADD,a.i,b.i);} static X operator-(X a,X b){return mk(SUB,a.i,b.i);} static X operator*(X a,X b){return mk(MUL,a.i,b.i);} static X S(X a){return mk(SQR,a.i,0);} static X operator*(double c,X a){return cn(c)*a;}
+static void eq(int bit,X a,X b){ if(MASK>>bit&1){X d=a-b;G[d.i].req={0,0};} } static void ge(int bit,X a,X b){ if(MASK>>bit&1){X d=a-b;G[d.i].req={0,INF};} }
+enum{D_,mu,l_,i_,u_,s_,U_,Ea,ra,E_,r_,g_,T_,W_,h_,x_,a_,w0,w1,w2,c_,d_,p1_,p2_,tau_,N_,Q1,Q2,Qb,h1,h2,ep_,th,VN}; static const char*VN_[]={"dl","mu","l","il","u","s","U","Ea","ra","E","r","g","T","W","eta","x","al","w0","w1","w2","c","d","pi1","pi2","tau","N","Q11","Q22","Qb","h1","h2","etap","th"};
+static vector<pair<int,int>> RT; static void eqr(int bit,X a,X b){X d=a-b;RT.push_back({bit,d.i});if(MASK>>bit&1)G[d.i].req={0,0};} static void ger(int bit,X a,X b){X d=a-b;RT.push_back({bit,d.i});if(MASK>>bit&1)G[d.i].req={0,INF};}
+static void build(){ vector<X> v; for(int i=0;i<VN;i++)v.push_back(var(VN_[i])); X D=v[D_],m=v[mu],l=v[l_],il=v[i_],u=v[u_],s=v[s_],U=v[U_],EA=v[Ea],RA=v[ra],E=v[E_],r=v[r_],g=v[g_],T=v[T_],W=v[W_],h=v[h_],x=v[x_],al=v[a_],y0=v[w0],y1=v[w1],y2=v[w2],c=v[c_],d=v[d_],p1=v[p1_],p2=v[p2_],tau=v[tau_],n=v[N_],q1=v[Q1],q2=v[Q2],qb=v[Qb],H1=v[h1],H2=v[h2],ep=v[ep_],t=v[th]; X one=cn(1),two=cn(2);
+ X D2=S(D),k=one-D,k2=S(k),kk=one+k2,m2=S(m)*il,sg1=.5*(S(D2)*m2),sg=one+sg1,om=one-.5*(k*(D*D2)*m2),sh=.5*(D2*(m*(one+il)))/*sh*/,a1=s*y1,y=s*y0,a11=al+a1,a22=al-a1,be=S(s)*S(y2),A1=S(a11)+be,A2=S(a22)+be,l2=S(l),il2=S(il),U1=one-U,V=one-EA-k*RA,f=l*c+il*d,v2=l*(S(c)+p1)+il*(S(d)+p2),Z=4*(y0*(k*s+x)),G0=4*g+T,z1=4*(y1*(s+al)),U2=S(U);
+ eqr(0,l,one+D2*m); eqr(0,l*il,one); eqr(0,E,u*EA); eqr(0,r,u*RA); eqr(0,al,sg*x-sh*y); eqr(0,a1,sg*y-sh*x); eqr(0,l*a11+il*a22,2*x);
+ eqr(1,E*(two-EA)-r*RA,D*(6*g+T+h+W)); eqr(2,s*(kk-U2),D*(2*g+T+W+h)+2*n); eqr(3,D*(T+tau+h)+2*n,4*(D*g-al-k*x)); eqr(4,k2*s+r*RA+4*(k*x),2*(D*g)+2*(k*om)); eqr(5,r,k*(f-s*U)); eqr(5,D*(c+d),2*V); eqr(5,s*(U*U1)+f-D*v2,E+D*(4*g+T+W));
+ eqr(6,2*sg+2*(k*(D2*m2)),8*g+2*T+v2+tau+h+W); eqr(7,D*(one-2*(k*m)),l*Z+D*(l*G0+l2*A1+(q2+qb)+l2*H1+S(d)+p2)); eqr(8,D*(one+2*(k*(m*il))),D*(il*G0+il2*A2+(q1+qb)+il2*H2+S(c)+p1)-il*Z);
+ eqr(9,W,l*(q1+qb)+il*(q2+qb)); eqr(9,tau,l*A1+il*A2); eqr(9,h,l*H1+il*H2); eqr(9,n,2*(s*(S(y0)+S(y1)+2*S(y2))));
+ eqr(10,s*(U*(U-one+EA-k*RA))+ep,t-D*W); eqr(11,D*v2-f*V+D*h-ep,t-D*W); eqr(12,S(t)*tau,D2*(S(T)*W)); ger(13,D2*((h*s)*(U2*tau)),S(ep)*u);
+ eqr(14,k*(s*(S(U1)+k2-2*(k*(U*RA)))),E*(RA-k)+k*(r*RA)-2*(D*(g*k))+2*(k*(D*h-ep+n))); eqr(15,-1*(two+(D*D2)*m2)-4*al,D*(2*g+T+W)+s*S(U1)+E*EA-2*f+D*v2);
+ eqr(16,t,s*(kk-U*(one-EA+k*RA))-(D*(2*g+T+h)-ep+2*n)); eqr(17,2*(k*(s*(kk-U*(one+k*RA)))),E*(k*(one-EA)+RA)-6*(D*(g*k))+2*(k*(D*h-ep))+4*(k*n));
+ ger(18,D*(one+kk*m-G0)-z1,D*(l*S(a11)+il*be+l*S(c)+il*p2+l*qb+il*q2)); ger(18,D*(one-kk*(m*il)-G0)+z1,D*(l*be+il*S(a22)+l*p1+il*S(d)+l*q1+il*qb)); }
+static bool sweep(I*v){ static vector<I> z; int n=G.size(); z.resize(n); for(int i=0;i<n;i++){ const N&q=G[i]; I r; switch(q.op){case VAR:r=v[i];break;case CON:r=q.req;break;case ADD:r=add(z[q.a],z[q.b]);break;case SUB:r=sub(z[q.a],z[q.b]);break;case MUL:r=mul(z[q.a],z[q.b]);break;default:r=sq(z[q.a]);} r.l=ma(r.l,q.req.l);r.h=mi(r.h,q.req.h); if(!(r.l<=r.h))return false; z[i]=r; }
+ auto cut=[&](int i,I a){ z[i].l=ma(z[i].l,a.l);z[i].h=mi(z[i].h,a.h);return z[i].l<=z[i].h;};
+ for(int i=n-1;i>=NV;i--){ const N&q=G[i]; I r=z[i]; switch(q.op){case ADD:if(!cut(q.a,sub(r,z[q.b]))||!cut(q.b,sub(r,z[q.a])))return false;break;case SUB:if(!cut(q.a,add(r,z[q.b]))||!cut(q.b,sub(z[q.a],r)))return false;break;case MUL:if(!cut(q.a,quo(r,z[q.b]))||!cut(q.b,quo(r,z[q.a])))return false;break;
+   case SQR:{ if(r.h<0)return false; double R=up(sqrt(r.h)),L=r.l>0?dn(sqrt(r.l)):0; I a={-R,R}; if(z[q.a].l>-L)a.l=L; if(z[q.a].h<L)a.h=-L; if(!cut(q.a,a))return false; } } }
+ for(int i=0;i<NV;i++)v[i]=z[i]; return true; }
+struct B{I v[VN];int d;}; static double W0[VN];
+static bool contract(B&b){ for(int q=0;q<6;q++){ double a=0; I o[VN]; memcpy(o,b.v,sizeof o); if(!sweep(b.v))return false; for(int i=0;i<VN;i++){double p=o[i].h-o[i].l,n=b.v[i].h-b.v[i].l; if(p>0&&W0[i]>0)a=ma(a,(p-n)/(p+.01/W0[i]));} if(a<.15)break; } return true; }
+static bool split(const B&b,B&x,B&y){ int j=-1;double g=1e-7;for(int i=0;i<VN;i++){double w=(b.v[i].h-b.v[i].l)*W0[i]; if(w>g){g=w;j=i;}} if(j<0)return false; double m=b.v[j].l+(b.v[j].h-b.v[j].l)/2; x=y=b; x.v[j].h=m;y.v[j].l=m;x.d=y.d=b.d+1; return true; }
+int main(int ac,char**av){ bool tst=av[1][0]=='T'; double d1=tst?.05:atof(av[1]),cap=tst?1:atof(av[2]),d0=0,mm=8.5; if(!tst)MASK=strtoul(av[3],0,0); if(ac>4){d0=atof(av[4]);mm=atof(av[5]);} build();
+ if(tst){ srand(5); auto R=[&](double a,double b){return a+(b-a)*(rand()/(double)RAND_MAX);}; int bad=0,cnt=0; for(int q=0;q<50;q++){ double z[64]; for(int i=0;i<VN;i++)z[i]=R(.2,1.3); double dl=z[D_]=R(.05,.3),k=1-dl; z[l_]=1+dl*dl*z[mu]; z[i_]=1/z[l_]; vector<double> v(G.size()); for(size_t i=0;i<G.size();i++){N&n=G[i];v[i]=n.op==VAR?z[i]:n.op==CON?n.req.l:n.op==ADD?v[n.a]+v[n.b]:n.op==SUB?v[n.a]-v[n.b]:n.op==MUL?v[n.a]*v[n.b]:v[n.a]*v[n.a];}
+   // the relations of hc.cpp in the unscaled letters, typed again
+   double l=z[l_],il=1/l,s=dl*z[s_],U=z[U_],EA=z[Ea],RA=z[ra],E=dl*z[E_],r=dl*z[r_],d2=dl*dl,g=d2*z[g_],T=d2*z[T_],W=d2*z[W_],h=d2*z[h_],x=dl*z[x_],al=dl*z[a_],y0=z[w0],y1=z[w1],y2=z[w2],c=dl*z[c_],d=dl*z[d_],p1=d2*z[p1_],p2=d2*z[p2_],tau=d2*z[tau_],n=dl*z[N_],q1=d2*z[Q1],q2=d2*z[Q2],qb=d2*z[Qb],H1=d2*z[h1],H2=d2*z[h2],ep=dl*z[ep_],t=dl*z[th],u=dl*z[u_],kk=1+k*k,sg=(l+il)/2,sh=(l-il)/2,K=k*sg,y=s*y0,a1=s*y1,a11=al+a1,a22=al-a1,be=s*s*y2*y2,A1=a11*a11+be,A2=a22*a22+be,V=1-EA-k*RA,f=l*c+il*d,v2=l*(c*c+p1)+il*(d*d+p2),Y=4*(k*y+x*y0),G0=2*k+4*g+T;
+   double e[]={0,0,E-u*EA,r-u*RA,al-(sg*x-sh*y),a1-(sg*y-sh*x),l*a11+il*a22-2*x, E*(2-EA)-r*RA-(6*g+T+h+W), s*(kk-U*U)-(2*g+T+W+h+2*n), T+tau+h+2*n-4*(g-al-k*x), k*k*s+r*RA+4*k*x-2*g-2*k*(1-K), r-k*(f-s*U), c+d-2*V, s*U*(1-U)+f-v2-(E+4*g+T+W), 2*sg*kk-4*k-(8*g+2*T+v2+tau+h+W), kk-(l*(G0+Y)+l*l*A1+q2+qb+l*l*H1+d*d+p2), kk-(il*(G0-Y)+il*il*A2+q1+qb+il*il*H2+c*c+p1), W-l*(q1+qb)-il*(q2+qb), tau-l*A1-il*A2, h-l*H1-il*H2, n-2*s*(y0*y0+y1*y1+2*y2*y2), s*U*(U-1+EA-k*RA)+ep-(t-W), v2-f*V+h-ep-(t-W), t*t*tau-T*T*W, h/u*s*U*U*tau-ep*ep, k*s*((1-U)*(1-U)+k*k-2*k*U*RA)-(E*(RA-k)+k*r*RA-2*g*k+2*k*(h-ep+n)), 2*k-4*al-(2*g+T+W+s*(1-U)*(1-U)+l*((1-c)*(1-c)+p1)+il*((1-d)*(1-d)+p2)+E*EA), t-(s*(kk-U*(1-EA+k*RA))-(2*g+T+h-ep+2*n)), 2*k*s*(kk-U*(1+k*RA))-(E*(k*(1-EA)+RA)-6*g*k+2*k*(h-ep)+4*k*n), l*kk-G0-4*(a1+al*y1)-(l*a11*a11+il*be+l*c*c+il*p2+l*qb+il*q2), il*kk-G0+4*(a1+al*y1)-(l*be+il*a22*a22+l*p1+il*d*d+l*q1+il*qb)};
+   int pw[]={0,0,1,1,1,1,1,1,1,1,1,1,0,1,2,1,1,2,2,2,1,1,1,4,2,1,1,1,1,1,1}; if(RT.size()!=sizeof(pw)/sizeof(int)){puts("count");return 1;} for(size_t j=0;j<RT.size();j++){ double a=v[RT[j].second],b=e[j]/pow(dl,pw[j]); if(j==24)a/=z[u_]; cnt++; if(fabs(a-b)>1e-9*(1+fabs(a))){ if(bad<5)printf("mismatch relation %zu bit %d: %.6g %.6g\n",j,RT[j].first,a,b); bad++; } } } printf("SELF TEST scaled against unscaled relations: %d mismatches of %d\n",bad,cnt); return 0; }
+ B r; r.d=0; auto set=[&](int i,double lo,double hi,double w){r.v[i]={lo,hi};W0[i]=w;}; set(D_,d0,d1,3);set(mu,0,mm,mm>1?.15:1);set(l_,1,1+mm*d1*d1+1e-9,0);set(i_,.5,1,0);set(u_,0,30,.15);set(s_,0,16,.3);set(U_,-1.5,1.5,1);set(Ea,0,2,1);set(ra,-1,1,1.2);set(E_,0,7,.3);set(r_,-17.5,17.5,.15);set(g_,0,.4,1.5);set(T_,0,1.5,.7);set(W_,0,3,.5);set(h_,0,3,.5);set(x_,-1.7,1.7,1);set(a_,-1.9,1.9,1);set(w0,-.75,.75,1);set(w1,-.75,.75,1);set(w2,0,.75,.6);set(c_,-1.85,1.85,.8);set(d_,-2.1,2.1,.8);set(p1_,0,3.4,.3);set(p2_,0,4.3,.3);set(tau_,0,3,.5);set(N_,0,6.8,.3);for(int i:{Q1,Q2,Qb,h1,h2})set(i,0,4.3,0);set(ep_,-300,300,0);set(th,-300,300,.1);
+ auto t0=chrono::steady_clock::now();auto el=[&]{return chrono::duration<double>(chrono::steady_clock::now()-t0).count();}; auto show=[&](const B&b){printf("   box:");for(int i=0;i<VN;i++)if(W0[i]>0)printf(" %s %.3g:%.3g",VN_[i],b.v[i].l,b.v[i].h);puts("");};
+ vector<B> Z{r};long k=0,left=0;int md=0;bool to=false;B ex=r;while(!Z.empty()){B b=Z.back(),p,q;Z.pop_back();k++;if((k&255)==0&&el()>cap){to=true;ex=b;break;}if(b.d>md)md=b.d;if(!contract(b))continue;if(b.d>110||!split(b,p,q)){ex=b;if(++left>3)break;continue;}Z.push_back(p);Z.push_back(q);}
+ printf("%s chart k -> 1, 1-k in [%g,%g], mu <= %g, mask %x: boxes %ld depth %d open %zu undecided %ld -> %s %.1f s\n",to?"TIME":"RESULT",d0,d1,mm,MASK,k,md,Z.size(),left,(!to&&!left&&Z.empty())?"EMPTY":"not decided",el()); if(left||to)show(ex); }
