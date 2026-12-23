@@ -1,0 +1,5 @@
+.claude-flow/
+.swarm/
+ruvector.db
+__pycache__/
+out/
