@@ -1,0 +1,63 @@
+name: Interval computations, adaptive forms
+on:
+  push:
+    branches: [interval-tests-6c]
+  workflow_dispatch:
+permissions:
+  contents: read
+# Two independent programs for the same statement. Every job stops with an error if one of its parts is not certified (or if the control does not fail).
+# The last job reads the result lines of all parts; its last line is the logical AND of everything.
+# If a job was stopped before the end: "Re-run failed jobs" repeats only the jobs that are missing, and then the last job.
+jobs:
+  first:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [0, 1, 2, 3, 4, 5, 6, 7]
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 run_job.py first ${{ matrix.job }} 8 2>&1 | cut -c1-600
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lines-first-${{ matrix.job }}
+          path: programs/lines_first_${{ matrix.job }}.txt
+          overwrite: true
+  second:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [0, 1, 2, 3, 4, 5, 6, 7]
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libflint-dev
+      - run: python3 run_job.py second ${{ matrix.job }} 8 2>&1 | cut -c1-600
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lines-second-${{ matrix.job }}
+          path: programs/lines_second_${{ matrix.job }}.txt
+          overwrite: true
+  result:
+    needs: [first, second]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: lines
+      - run: python3 programs/combine.py lines
