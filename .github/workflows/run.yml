@@ -1,0 +1,34 @@
+name: Interval computations (work in progress)
+on:
+  push:
+    branches: [interval-tests-2]
+permissions:
+  contents: read
+jobs:
+  curves:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy python-flint
+      - name: Certificates
+        shell: bash
+        run: |
+          set -o pipefail
+          python curves/run.py 2>&1 | cut -c1-1500
+  boxes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy scipy
+      - name: Controls, estimates, pieces
+        shell: bash
+        env: {SCALE: '0.63', NPROC: '4'}
+        run: |
+          set -o pipefail
+          mkdir -p work && cd work && python ../boxes/run.py 2>&1 | cut -c1-1500
