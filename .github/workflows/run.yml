@@ -1,0 +1,35 @@
+name: Curve checks (work in progress)
+on:
+  push:
+    branches: [interval-tests-11]
+permissions:
+  contents: read
+jobs:
+  curves:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {cmd: 'o4d6_curves/exact.py', last: 'printed equations and charts: same span over Q: True | printed equations and all ten-dimensional equations: same span over Q: True | controls differ: True'}
+          - {cmd: 'o4d6_curves/table.py', last: 'scalars 33, entries different from zero 4231, largest 4, multiples of 1/8: True'}
+          - {cmd: 'o4d6_curves/first.py 1', last: 'first program, family 1: one curve over all a^2 in (8,oo), T>0: True | |C|^2/t4 in [0,0.067]: True | mass^2 <= -2.82 V for a^2>=10: True'}
+          - {cmd: 'o4d6_curves/first.py 2', last: 'first program, family 2: one curve over all a^2 in (8,oo), T>0: True | |C|^2/t4 in [0.541,0.741]: True | mass^2 <= -2.89 V for a^2>=10: True'}
+          - {cmd: 'o4d6_curves/first.py 3', last: 'first program, family 3: one curve over all a^2 in (8,oo), T>0: True | |C|^2/t4 in [0.29,0.386]: True | mass^2 <= -2.97 V for a^2>=10: True'}
+          - {cmd: 'o4d6_curves/second.py 1', last: 'second program, family 1: one curve over all a^2 in (8,oo), T>0: True | |C|^2/t4 in [0,0.067]: True | mass^2 <= -2.82 V for a^2>=10: True'}
+          - {cmd: 'o4d6_curves/second.py 2', last: 'second program, family 2: one curve over all a^2 in (8,oo), T>0: True | |C|^2/t4 in [0.541,0.741]: True | mass^2 <= -2.89 V for a^2>=10: True'}
+          - {cmd: 'o4d6_curves/second.py 3', last: 'second program, family 3: one curve over all a^2 in (8,oo), T>0: True | |C|^2/t4 in [0.29,0.386]: True | mass^2 <= -2.97 V for a^2>=10: True'}
+          - {cmd: 'o4d6_curves/first.py controls', last: 'one coefficient changed, not joined: True | upper chart of another family, not joined: True | random directions, no negative bound: True'}
+          - {cmd: 'o4d6_curves/second.py exact', last: '22 independent equations: True | t4, al and T as in the paper: True | bound for a^2<=10: True | two identities of Proposition 36: True | controls differ: True'}
+          - {cmd: 'o4d6_curves/second.py controls', last: 'one constant changed, not joined: True | lower half of another family, not joined: True | random directions, no negative bound: True'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy scipy mpmath python-flint
+      - run: |
+          set -o pipefail
+          cd programs
+          python ${{ matrix.cmd }} | tee out.txt
+          grep 'RESULT' out.txt | tail -1 | grep -qF '${{ matrix.last }}'
