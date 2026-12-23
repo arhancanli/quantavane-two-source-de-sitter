@@ -1,0 +1,35 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# run_and_check.sh requires exactly one RESULT line in the whole output of a program, the line "RESULT ALL CHECKS PASSED",
+# and stops if the program ends with an error or if the word FAILED occurs.
+jobs:
+  programs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install numpy scipy python-flint
+      - name: Commutator matrices of both fields (Lemma 5), exact, with controls
+        run: ./run_and_check.sh python3 symbol_exact.py
+      - name: Table 1 with error bounds and tests, with a control
+        run: ./run_and_check.sh python3 density_table.py
+      - name: Sections 2 and 4 and Appendix A, floating point, with controls
+        run: ./run_and_check.sh python3 check_construction.py
+      - name: Constants for Lorentzian sampling, with a control
+        run: ./run_and_check.sh python3 constants.py
+      - name: Certified lower bounds, ball arithmetic, with a control
+        run: ./run_and_check.sh python3 modes_exact.py
+      - name: Doubly smeared null energy, with a control
+        run: ./run_and_check.sh python3 double_null.py
