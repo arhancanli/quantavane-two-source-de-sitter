@@ -128,6 +128,8 @@ static double bound(const Box&x,int&s,double&val){I b[6],m[6];double c[6],r[6];f
   if(BAD||!isfinite(best)){best=-1e300;}
   return best;}
 static bool outside(const Box&x){for(int i=drop1?1:0;i<3;i++)if(x.h[i]<x.l[i+1])return true;if(x.l[1]>=x.h[2]+x.h[3]+4.5)return true;if(!drop1&&x.l[0]>=x.h[1]+x.h[2]+x.h[3]+8.)return true;if(x.l[4]+x.l[5]>3.1416)return true;return false;}
+// the centre of a box as a box of width 0; a box whose centre is not in the set is never called a failure, it is cut again
+static Box centre(const Box&x){Box y;for(int i=0;i<6;i++)y.l[i]=y.h[i]=.5*(x.l[i]+x.h[i]);return y;}
 int main(int ac,char**av){int mode=ac>1?atoi(av[1]):9;long part=ac>2?atol(av[2]):0,np=ac>3?atol(av[3]):1;double lim=ac>4?atof(av[4]):1.5;
   {int k=0;for(int i=0;i<6;i++)for(int j=i;j<6;j++,k++)IX[i][j]=IX[j][i]=k;} for(int e=0;e<6;e++)ED[E1[e]][E2[e]]=ED[E2[e]][E1[e]]=e;
   {long double f=1;vector<long double>F0(2*M+12);F0[0]=1;for(int i=1;i<2*M+12;i++)F0[i]=(f*=i);for(int m=0;m<M+3;m++){cC[m]=1/F0[2*m];cS[m]=1/F0[2*m+1];cK[m]=2/F0[2*m+2];}}
@@ -167,7 +169,7 @@ int main(int ac,char**av){int mode=ac>1?atoi(av[1]):9;long part=ac>2?atol(av[2])
     while(!st.empty()){if((nb&255)==0&&el()>lim){stop=true;break;}Box x=st.back();st.pop_back();if(outside(x))continue;nb++;int s;double v;double lb=bound(x,s,v);
       if(lb>need){leaves++;mn=min(mn,lb);double c[6];for(int i=0;i<6;i++)c[i]=.5*(x.l[i]+x.h[i]);int k=form(c);cnt[k==2?0:k==4?1:k==34?2:3]++;continue;}
       double w=0;for(int i=0;i<6;i++)if(!(drop1&&i==0))w=max(w,x.h[i]-x.l[i]);
-      if(v<=need){fails++;if(fails<4){printf("FAIL: value at the centre is at most %.4g, a1..a4 A B =",v);for(int i=0;i<6;i++)printf(" %.4f",.5*(x.l[i]+x.h[i]));printf("\n");}if(fails>=4){stop=true;break;}continue;}
+      if(v<=need&&!outside(centre(x))){fails++;if(fails<4){printf("FAIL: value at the centre is at most %.4g, a1..a4 A B =",v);for(int i=0;i<6;i++)printf(" %.4f",.5*(x.l[i]+x.h[i]));printf("\n");}if(fails>=4){stop=true;break;}continue;}
       if(w<1e-4){fails++;printf("FAIL: box too small\n");stop=true;break;}
       Box y=x;double m=.5*(x.l[s]+x.h[s]);x.h[s]=m;y.l[s]=m;st.push_back(x);st.push_back(y);}
     if(!stop)used++;}

@@ -14,7 +14,7 @@ M = dict(main="0", three="1", control="2", lemma="5", self="9") if name == "firs
 def run(a):
     mode, part, of = a; r = subprocess.run(["./" + name, M[mode], str(part), str(of), "3000"], capture_output=True, text=True)
     lines = [l for l in r.stdout.splitlines() if l.startswith("LINE ")]; other = [l for l in r.stdout.splitlines() if not l.startswith("LINE ")]
-    if other and mode == "self": print("\n".join(other), flush=True)
+    if other and (mode == "self" or r.returncode): print("\n".join(other), flush=True)
     line = lines[0] if len(lines) == 1 else "LINE mode=%s part=%s of=%s status=NO_RESULT" % (mode, part, of); print(line, "exit", r.returncode, flush=True); return r.returncode == 0 and len(lines) == 1, line
 todo = ([("self", 0, 1), ("lemma", 0, 1), ("control", 0, 1)] + [("three", p, 8) for p in range(8)] if job == 0 else []) + [("main", p, PARTS) for p in range(PARTS) if p % jobs == job]
 with ThreadPool(os.cpu_count()) as pool: res = pool.map(run, todo, chunksize=1)

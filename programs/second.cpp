@@ -165,7 +165,8 @@ int main(int ac,char**av){const char*mode=ac>1?av[1]:"self";long part=ac>2?atol(
   for(size_t q=0;q<V.size()&&!status;q++){if((long)(q%np)!=part)continue;mine++;st.assign(1,V[q]);while(!st.empty()){if((nb&63)==0&&el()>lim){status=2;break;}Box x=st.back();st.pop_back();if(outside(x))continue;nb++;Out o=eval<double>(x,op,true);
       if(o.lb>need){Out z=eval<R>(x,op,false);if(z.lb>need){leaves++;mn=min(mn,z.lb);continue;}}
       double c[6],w=0;for(int i=0;i<6;i++){c[i]=.5*(x.l[i]+x.h[i]);w=max(w,x.h[i]-x.l[i]);}
-      if(!(o.val>need+1e-6)){R f=point(c);if(hi(f)<=need){status=1;snprintf(msg,sizeof msg," value<=%.4g at a=(%.5f,%.5f,%.5f,%.5f) A=%.5f B=%.5f",hi(f),c[0],c[1],c[2],c[3],c[4],c[5]);break;}}
+      Box z0;for(int i=0;i<6;i++)z0.l[i]=z0.h[i]=c[i]; // a box whose centre is not in the set is never called a failure, it is cut again
+      if(!(o.val>need+1e-6)&&!outside(z0)){R f=point(c);if(hi(f)<=need){status=1;snprintf(msg,sizeof msg," value<=%.4g at a=(%.5f,%.5f,%.5f,%.5f) A=%.5f B=%.5f",hi(f),c[0],c[1],c[2],c[3],c[4],c[5]);break;}}
       if(w<1e-5){status=1;snprintf(msg,sizeof msg," box too small at a=(%.5f,%.5f,%.5f,%.5f) A=%.5f B=%.5f",c[0],c[1],c[2],c[3],c[4],c[5]);break;}
       int s=pick(o);Box y=x;double m=.5*(x.l[s]+x.h[s]);x.h[s]=m;y.l[s]=m;st.push_back(x);st.push_back(y);}if(!status)done++;}
   const char*res=status==0?"CERTIFIED":status==1?"FAILED":"INCOMPLETE";printf("LINE mode=%s part=%ld of=%ld start=%ld finished=%ld boxes=%ld accepted=%ld smallest=%.3g seconds=%.0f status=%s%s\n",mode,part,np,mine,done,nb,leaves,mn,el(),res,msg);
