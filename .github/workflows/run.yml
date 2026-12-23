@@ -1,0 +1,22 @@
+name: Interval computations 5 (work in progress)
+on:
+  push:
+    branches: [interval-tests-5]
+permissions:
+  contents: read
+jobs:
+  supertrace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: set -o pipefail; python3 supertrace/run_cert.py 4 2>&1 | cut -c1-900
+  inequality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy
+      - run: set -o pipefail; python inequality/run.py 600 4 2>&1 | cut -c1-900
