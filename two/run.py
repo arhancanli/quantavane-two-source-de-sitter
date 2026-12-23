@@ -34,17 +34,17 @@ Q=[]; seq=[0]
 def put(pr,c,a=None,b=None,d=0,env=None): seq[0]+=1; heapq.heappush(Q,(pr,seq[0],d,c,a,b,env))
 MK={1:'0x33ffff',-1:'0x3fffff'}; FULL='0x3fffff'                              # k > 0 away from 0 without the off-diagonal equations; k < 0 with them
 CH=[(s,z) for s in (1,2) for z in (1,2)]
-# k = 0 charts.  T0: size of the neighbourhood of the nilpotent family; HH: size of the corner (l, Zc -> infinity) inside it; K0: the outer search covers 0 <= |k| <= K0
-T0,K0='0.1','0.01'
+# k = 0 charts.  TN: size of the neighbourhood of the nilpotent family; HH: size of the corner (l, Zc -> infinity) inside it; K0: the outer search covers 0 <= |k| <= K0
+TN,K0='0.1','0.01'
 def charts(sg):     # (program, arguments without the time, environment).  Union of the regions: by hand
     z=[]
-    for e in ({'H2':'1','H0':'0.3'},{'CUT':'0.3'}): z.append((['./nil',str(sg),'2','2','0',T0],e))
-    z.append((['./nil',str(sg),'2','1','0',T0],{}))
-    for q in (1,2): z.append((['./scal',str(sg),'2',str(q),'0',K0],{'CUT':T0}))
+    for e in ({'H2':'1','H0':'0.3'},{'CUT':'0.3'}): z.append((['./nil',str(sg),'2','2','0',TN],e))
+    z.append((['./nil',str(sg),'2','1','0',TN],{}))
+    for q in (1,2): z.append((['./scal',str(sg),'2',str(q),'0',K0],{'CUT':TN}))
     for ps in ('1','2'):
         for e in ({'H2':'1','H0':'0.4245','PS':ps},{'CUT':'0.21','PS':ps}): z.append((['./nil',str(sg),'1','2','0','0.1415'],e))
         z.append((['./nil',str(sg),'1','1','0','0.1415'],{'PS':ps}))
-    for q in (1,2): z.append((['./scal',str(sg),'1',str(q),'0',K0],{'CUT':T0}))
+    for q in (1,2): z.append((['./scal',str(sg),'1',str(q),'0',K0],{'CUT':TN}))
     return z
 for sg in (1,-1):
     for c,e in charts(sg):
