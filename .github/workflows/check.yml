@@ -1,0 +1,23 @@
+name: check
+on: [push, workflow_dispatch]
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install python-flint numpy
+      - run: python check_exact.py
+      - run: python check_kernel.py
+      - run: python allowed_region.py
+  pointwise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: {matrix: {mode: [table, negative, allowed]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy
+      - run: python pointwise.py 9 ${{ matrix.mode }}
