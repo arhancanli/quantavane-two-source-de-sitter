@@ -1,0 +1,46 @@
+name: boxes
+on:
+  push:
+    branches: [interval-tests-69]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m pip install "numpy==2.2.6"
+      - name: comparison with the direct formulas, controls
+        working-directory: programs
+        run: |
+          set -eo pipefail
+          for n in 6 7 8 9 10; do python3 boxes.py $n test; done
+  share:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 295
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        n: [6, 7, 8, 9, 10]
+        i: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m pip install "numpy==2.2.6"
+      - name: one share
+        working-directory: programs
+        run: python3 -u boxes.py ${{ matrix.n }} ${{ matrix.i }} 6
+  all:
+    needs: share
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "RESULT every share for n = 6 to 10 CLOSED"
