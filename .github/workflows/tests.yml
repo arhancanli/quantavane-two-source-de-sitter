@@ -1,0 +1,48 @@
+name: interval tests 83
+on:
+  push:
+    branches: [interval-tests-83]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  zone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [low 0 8, low 1 8, low 2 8, low 3 8, low 4 8, low 5 8, low 6 8, low 7 8, mid 0 4, mid 1 4, mid 2 4, mid 3 4, high 0 7, high 1 7, high 2 7, high 3 7, high 4 7, high 5 7, high 6 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python3 -m pip install --quiet numpy==2.1.3
+      - run: programs/ci.sh zone ${{ matrix.part }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'zone_${{ strategy.job-index }}', path: 'out/zone_*.txt' }
+  test:                    # controls that must fail, one solution compared with an independent integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python3 -m pip install --quiet numpy==2.1.3
+      - run: programs/ci.sh test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'test', path: 'out/test.txt' }
+  complete:                # exact comparison of all cells
+    needs: [zone, test]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with: { merge-multiple: true, path: 'all' }
+      - run: programs/ci.sh verdict ${{ needs.zone.result }} ${{ needs.test.result }}
