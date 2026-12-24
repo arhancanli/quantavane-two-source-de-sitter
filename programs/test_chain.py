@@ -1,5 +1,5 @@
-"""Numerical test (high precision floating point, not a proof) of the steps in the proof of Theorem 1, units r_+ = 1, l = 3 and 5, lambda up to 1/2.
-Tested: b(r_b) <= 0 (step 2), |b(r_a)| against (7), w(|J^U|+|J^D|) against (8), with S from its closed form. Every point is computed twice
+"""Numerical test (high precision floating point, not a proof) of the steps in the proof of the explicit region, units r_+ = 1, l = 2, 3, 5, lambda up to 1/2.
+Tested: b(r_b) <= 0 (Step 2), |b(r_a)| against its bound (Step 3, here called (7)), w(|J^U|+|J^D|) against its bound (Step 4, here called (8)). Every point is computed twice
 (560 bits, 140 terms; 760 bits, 180 terms). Control: bound (7) times exp(-S) must fail somewhere."""
 import sys, math, time, traceback
 from radial_hp import *
@@ -21,7 +21,8 @@ def main():
     t0 = time.time(); bad = pts = control = 0; drift = 0; r7 = []; r8 = []
     for a, p, c, m in HOLES:
         ctx.prec = 760; b = Hole(a, p, c); print('hole', a, p, c, 'm', m, 'k_c/k_-/(c+1/c) = %.3f (hypothesis: >= 2)' % (b.kc/b.km/(c+1/c)), flush=True)
-        for l in (3, 5):
+        for l in (2, 3, 5):
+            if l*(l+1) < 6*m*c*c: continue                      # outside the range l >= N(m) of the proof
             for lam in (.02, .1, .25, .5):
                 v0 = point(b, l, m, lam, 560, 140)[0]; ctx.prec = 760; v, b7, b8, S, nu, n, S6 = point(b, l, m, lam, 760, 180)
                 dr = max(f(abs(x-y)/abs(y)) for x, y in zip(v0, v)); drift = max(drift, dr)

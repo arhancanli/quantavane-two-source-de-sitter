@@ -3,7 +3,9 @@ enclosure: only midpoints are kept, because ball radii explode in the Taylor rec
 and more terms.  chi = psi/r solves F(F chi')' + (w^2 r^4 - F(l(l+1)+m r^2)) chi = 0.
 Why not double precision: at a distance 0.4 (r_+ - r_-) from r_+ both solutions exp(+-i w r*) have grown by about exp(1.2 n), n = sqrt(L/P0),
 and their Wronskian is smaller than the products by exp(-2.4 n). For n > 15 that is below 1e-16. Here the splitting point moves to a distance
-(r_+ - r_-)/(1+n^2) of the horizon, and the working precision is several hundred bits."""
+(r_+ - r_-)/(1+n^2) of the horizon, and the working precision is several hundred bits.
+Number of terms: the series at a horizon contain |x|^(i w/2k); for w/k_- near 90 they need far more than 72 terms, and more bits do not help.
+So 160 terms are the default, and every solution is tested with the exact laws |T|^2+|R|^2 = 1 and |T_2|^2-|R_2|^2 = 1 (class Lost)."""
 import cmath, math
 from flint import arb, acb, ctx
 
@@ -40,9 +42,11 @@ def local(b, w, l, m, a):
     for i, c in enumerate(r4): G[i] += w*w*c
     return mul(F, F), mul(F, [i*F[i] for i in range(1, 5)]), G
 
+class Lost(ArithmeticError): pass
+
 class Solver:
-    def __init__(s, b, w, l, m, NT=130, th=0.35):
-        s.b, s.w, s.l, s.m, s.NT, s.th = b, arb(w), l, arb(m), NT, th
+    def __init__(s, b, w, l, m, NT=160, th=0.35, tol=1e-12):
+        s.b, s.w, s.l, s.m, s.NT, s.th, s.tol = b, arb(w), l, arb(m), NT, th, tol
         s.n = math.sqrt((l*(l+1)+m*b.x0**2)/b.P0); s.wf = w
         s.dz = (b.rp-b.rm)/(1+s.n**2) if l else (b.rp-b.rm)*0.3
     def step(s, a, y, dy, h):
@@ -90,6 +94,9 @@ class Solver:
     def split(s, q, r, y, dy):
         u, du = s.series(q, +1, r); v, dv = s.series(q, -1, r); D = u*dv-du*v
         return ((y*dv-dy*v)/D).mid(), ((u*dy-du*y)/D).mid()
+    def law(s, x, name):
+        d = abs(float((x-1).mid())); s.defect = max(getattr(s, 'defect', 0.0), d)
+        if not d < s.tol: raise Lost('%s violated by %.1e: r_- %g r_c %g l %d w %.6g, %d terms' % (name, d, s.b.rm, s.b.rc, s.l, s.wf, s.NT))
     def exterior(s, stops=()):
         """T, R and psi = T u_c^+ (value, derivative) at the given points, which must decrease from r_c to r_+"""
         b = s.b; a = b.rc-s.th*min(b.rc-b.rp, b.rc); y, dy = s.series(b.rc, +1, a); out = []
@@ -97,11 +104,11 @@ class Solver:
             if r > a: y1, d1 = s.series(b.rc, +1, r); out.append((y1, d1)); continue
             y, dy = s.go([a, r], y, dy); a = r; out.append((y, dy))
         e = b.rp+s.dz; y, dy = s.go([a, e], y, dy); cp, cm = s.split(b.rp, e, y, dy)
-        return 1/cp, cm/cp, [(y/cp, d/cp) for y, d in out]
+        s.law((1+abs(cm)**2)/abs(cp)**2, '|T|^2+|R|^2 = 1'); return 1/cp, cm/cp, [(y/cp, d/cp) for y, d in out]
     def interior(s):
         b = s.b; g = b.rp-b.rm; i, e = b.rp-s.th*g, b.rm+s.th*g
         z, dz = s.series(b.rp, -1, i); z, dz = s.go([i, e], z, dz); R2, T2 = s.split(b.rm, e, z, dz)
-        return T2, R2
+        s.law(abs(T2)**2-abs(R2)**2, '|T_2|^2-|R_2|^2 = 1'); return T2, R2
     def fluxes(s, y, dy, wb):
         """w J^U, w J^D at x0 - q cosh(wb) from psi at x0 + q cosh(wb), along the half ellipses"""
         b = s.b; out = []; r2, r1 = b.x0+b.q*math.cosh(wb), b.x0-b.q*math.cosh(wb)
