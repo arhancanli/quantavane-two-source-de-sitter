@@ -1,0 +1,79 @@
+name: Equal labels from 5 to 100, all values
+# Computes the 985 enclosures of programs/values_5_100.txt again (Theorem 5 for 5 <= p <= 100) and repeats the step to the interval. Takes about two hours.
+# Every job prints one line that begins with RESULT and ends with exit code 1 if anything fails.
+on:
+  push:
+    paths: ['programs/equal_large.py', 'programs/kern.c', 'programs/points.py', 'programs/check_points.py', '.github/workflows/equal-large.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run: {shell: bash, working-directory: programs}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python3 -m pip install numpy==2.5.5 python-flint==0.9.0
+      - name: known values (labels 2 and 5), cut-offs that are too small, two large labels
+        env: {OPENBLAS_NUM_THREADS: 4}
+        run: |
+          set -euo pipefail
+          python3 -I equal_large.py 2 beta=8 alpha=3 R1=3.5 > a.log
+          python3 -I equal_large.py 5 > b.log
+          python3 -I equal_large.py 20 beta=0.2 alpha=0.1 R1=0.3 > c.log
+          python3 -I equal_large.py 100 > d.log
+          python3 -I equal_large.py 160 > e.log
+          grep -h '^p=' a.log b.log c.log d.log e.log | cut -c1-230
+          python3 -I control.py a.log b.log c.log d.log e.log
+  points:
+    needs: control
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]
+    defaults:
+      run: {shell: bash, working-directory: programs}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python3 -m pip install numpy==2.5.5 python-flint==0.9.0
+      - name: enclosures of g and g' at the points of this job
+        env: {OPENBLAS_NUM_THREADS: 1, OMP_NUM_THREADS: 1}
+        run: |
+          set -euo pipefail
+          python3 -I points.py 5 100 10 19 ${{ matrix.job }} 4 > lines.txt
+          n=0; while read -r l; do n=$((n+1)); python3 -I -u equal_large.py $l quiet=1 > out_${{ matrix.job }}_$n.txt 2> err_$n.txt & done < lines.txt; wait
+          cat err_*.txt
+          python3 -I check_points.py values_5_100.txt lines.txt out_*.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: values-${{ matrix.job }}
+          path: programs/out_*.txt
+          if-no-files-found: error
+  interval:
+    needs: points
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run: {shell: bash, working-directory: programs}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python3 -m pip install numpy==2.5.5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: values-*
+          merge-multiple: true
+          path: programs/new
+      - name: from the new values to the interval, with two controls
+        run: |
+          ./run_and_check.sh "RESULT equal labels: T(p,...,p) > 0 certified for all p in [5,100]" ./interval_check.sh new/*.txt

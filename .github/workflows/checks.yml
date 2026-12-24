@@ -1,0 +1,195 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# run_and_check.sh stops with an error if the program fails (pipefail) or if no line
+# of its whole output begins with the RESULT text that is given as first argument.
+jobs:
+  sums:
+    name: Theorems 1 and 2(b), and floating point values
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install python-flint and numpy
+        run: python3 -m pip install python-flint==0.9.0 numpy==2.5.5
+      - name: Theorem 1, residues, with controls
+        run: |
+          ./run_and_check.sh "RESULT collapse by residues: U(4,1) < 0 certified, both controls positive" python3 collapse_exact.py
+      - name: Theorem 1, quadrature, with controls
+        run: |
+          ./run_and_check.sh "RESULT collapse by quadrature: U(4,1) < 0 certified, both controls positive" python3 collapse_quadrature.py
+      - name: Theorem 2(b), residues, with controls
+        run: |
+          ./run_and_check.sh "RESULT limit sum by residues: all signs certified, U(5/2,24/5) < 0" python3 limit_sum_exact.py
+      - name: Theorem 2(b), quadrature, with controls
+        run: |
+          ./run_and_check.sh "RESULT limit sum by quadrature: all signs certified, U(5/2,24/5) < 0" python3 limit_sum_quadrature.py
+      - name: Floating point, averages and symbols by other formulas
+        run: |
+          ./run_and_check.sh "RESULT floating point check: both single symbols negative at both centres" python3 float_check.py 16
+      - name: Floating point, published values
+        run: |
+          ./run_and_check.sh "RESULT symbols controls: published values reproduced within 1 per cent" python3 symbols.py controls 14
+      - name: Floating point, labels of Theorem 1
+        run: |
+          ./run_and_check.sh "RESULT symbols thm1: negative at p12 = 1/2, 1, 2 and positive at p12 = 4" python3 symbols.py thm1 12
+      - name: Floating point, strict labels
+        run: |
+          ./run_and_check.sh "RESULT symbols strict: three strict label sets negative, two centres agree within 5 per cent" python3 symbols.py strict 24
+      - name: Floating point, control sets
+        run: |
+          ./run_and_check.sh "RESULT symbols closed: control sets positive" python3 symbols.py closed 16
+  window:
+    name: Theorem 2(a), ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: labels p, 119/5, 20, 2
+            args: 20 19/5 2 34 9/2 40 60 expect=NEGATIVE
+            want: 'RESULT a=119/5 b=20 c=2 delta=19/5, p12 in (0,60): NEGATIVE, the 10j symbol is negative for some p12'
+          - name: labels p, 124/5, 20, 5/2
+            args: 20 24/5 5/2 30 5 38 60 expect=NEGATIVE
+            want: 'RESULT a=124/5 b=20 c=5/2 delta=24/5, p12 in (0,60): NEGATIVE, the 10j symbol is negative for some p12'
+          - name: labels p, 169/5, 30, 2
+            args: 30 19/5 2 50 7 31 40 expect=NEGATIVE
+            want: 'RESULT a=169/5 b=30 c=2 delta=19/5, p12 in (0,90): NEGATIVE, the 10j symbol is negative for some p12'
+          - name: control p, 22, 20, 2, positive average
+            args: 20 2 2 34 9/2 40 60 expect=NOT-NEGATIVE
+            want: 'RESULT a=22 b=20 c=2 delta=2, p12 in (0,60): UNDECIDED (average over all p12>0 certified positive), no negative value certified'
+          - name: control with cut-offs that are too small
+            args: 20 19/5 2 34 9/2 12 14 expect=NOT-NEGATIVE
+            want: 'RESULT a=119/5 b=20 c=2 delta=19/5, p12 in (0,60): UNDECIDED, no negative value certified'
+    defaults:
+      run:
+        shell: bash
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install python-flint
+        run: python3 -m pip install python-flint==0.9.0
+      - name: Certificate or control in ball arithmetic
+        env:
+          WANT: ${{ matrix.want }}
+        run: |
+          ./run_and_check.sh "$WANT" python3 certify_window.py ${{ matrix.args }}
+  explicit:
+    name: Theorem 4, ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: explicit labels, r up to 5
+            args: "7 1 4 1 7 5 1 expect=NEGATIVE"
+            want: "RESULT 10j symbol p12=1 p13=7 p14=4 p15=4 p23=1 p24=1 p25=1 p34=4 p35=4 p45=7: NEGATIVE"
+          - name: explicit labels, r up to 5.4
+            args: "7 1 4 1 7 5.4 0.8 expect=NEGATIVE"
+            want: "RESULT 10j symbol p12=1 p13=7 p14=4 p15=4 p23=1 p24=1 p25=1 p34=4 p35=4 p45=7: NEGATIVE"
+          - name: control, cut-offs too small, must be refused
+            args: "7 1 4 1 7 5 1 cut=0.4 expect=UNDECIDED"
+            want: "RESULT 10j symbol p12=1 p13=7 p14=4 p15=4 p23=1 p24=1 p25=1 p34=4 p35=4 p45=7: UNDECIDED"
+          - name: control, r only up to 3, must be refused
+            args: "7 1 4 1 7 3 1 expect=UNDECIDED"
+            want: "RESULT 10j symbol p12=1 p13=7 p14=4 p15=4 p23=1 p24=1 p25=1 p34=4 p35=4 p45=7: UNDECIDED"
+          - name: control, labels with a positive symbol
+            args: "6 1/2 5 1/2 6 5 20 expect=POSITIVE"
+            want: "RESULT 10j symbol p12=1/2 p13=6 p14=5 p15=5 p23=1/2 p24=1/2 p25=1/2 p34=5 p35=5 p45=6: POSITIVE"
+          - name: control, all labels 2
+            args: "2 2 2 2 2 5 200 expect=POSITIVE"
+            want: "RESULT 10j symbol p12=2 p13=2 p14=2 p15=2 p23=2 p24=2 p25=2 p34=2 p35=2 p45=2: POSITIVE"
+    defaults:
+      run: {shell: bash, working-directory: programs}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python3 -m pip install python-flint==0.9.0 numpy==2.5.5
+      - name: certificate or control
+        env: {WANT: '${{ matrix.want }}'}
+        run: ./run_and_check.sh "$WANT" python3 explicit_symbol.py ${{ matrix.args }}
+  equal:
+    name: Theorem 5, equal labels up to 5, ${{ matrix.want }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {args: "3/10 1 1.6e6 small", want: "[0,1]"}
+          - {args: "1 2 1446", want: "[1,2]"}
+          - {args: "2 3 1.387", want: "[2,3]"}
+          - {args: "3 7/2 0.016", want: "[3,7/2]"}
+          - {args: "7/2 4 2.9e-3", want: "[7/2,4]"}
+          - {args: "4 17/4 6.2e-4", want: "[4,17/4]"}
+          - {args: "17/4 9/2 3.4e-4", want: "[17/4,9/2]"}
+          - {args: "9/2 19/4 1.9e-4", want: "[9/2,19/4]"}
+          - {args: "19/4 5 1e-4", want: "[19/4,5]"}
+    defaults:
+      run: {shell: bash, working-directory: programs}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python3 -m pip install python-flint==0.9.0 numpy==2.5.5
+      - name: positivity on an interval
+        env: {WANT: 'RESULT equal labels: T(p,...,p) > 0 certified for all p in ${{ matrix.want }}, '}
+        run: ./run_and_check.sh "$WANT" python3 equal_labels.py ${{ matrix.args }}
+  equal_interval:
+    name: Theorem 5, equal labels from 5 to 100, stored values, with controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run: {shell: bash, working-directory: programs}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python3 -m pip install numpy==2.5.5
+      - name: from 985 stored values to the interval, two controls must be refused
+        env: {WANT: 'RESULT equal labels: T(p,...,p) > 0 certified for all p in [5,100]'}
+        run: ./run_and_check.sh "$WANT" ./interval_check.sh values_5_100.txt
+  equal_values:
+    name: Theorem 5, three of the stored values computed again
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run: {shell: bash, working-directory: programs}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python3 -m pip install python-flint==0.9.0 numpy==2.5.5
+      - name: labels 5, 99/10 and 30
+        run: |
+          set -euo pipefail
+          python3 -I equal_large.py 5 99/10 30 quiet=1 > new.txt
+          ./run_and_check.sh "RESULT 3 values computed again: all F > 0, all in agreement" python3 -I check_points.py values_5_100.txt any new.txt
+  floating:
+    name: Theorem 4, comparison in floating point
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run: {shell: bash, working-directory: programs}
+    steps:
+      - uses: actions/checkout@v4
+      - run: gcc -O3 -march=native -ffast-math -o fs float_symbols.c -lm && ./fs check 24
+      - run: |
+          ./run_and_check.sh "RESULT floating point, centre x_1, no error bound: (2 pi^2)^4 T = -1.767" ./fs G 34 1 7 4 4 1 1 1 4 4 7
