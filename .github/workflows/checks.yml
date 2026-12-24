@@ -1,0 +1,61 @@
+name: checks
+on: [push, workflow_dispatch]
+jobs:
+  identities:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd programs && set -e && python3 check_theorem1.py && for s in 1 2 3; do python3 check_charged_identity.py $s; done
+  threshold:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [3, 4, 5, 6, 7, 8, 9]
+        r: ["0.0527 0.2 24 8 20000 0.1,0.3,1,3", "0.1116 0.2 40 10 20000 0.3,1,3,10,30"]
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd programs && python3 -u check_threshold.py ${{ matrix.n }} ${{ matrix.r }}
+  charged_d6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        j:
+          - a1_near1_low 0 1 0.05 0.2 30 0.02 1 10 0 1 0 0.3
+          - a1_near1_high 0 1 0.2 3.02 30 0.02 1 10 0 1 0 0.3
+          - a1_near2_low 0 2 0.05 0.2 30 0.02 1 10 0 1 0 0.3
+          - a1_near2_high 0 2 0.2 3.02 30 0.02 1 10 0 1 0 0.3
+          - a1_mid 0 3 0.05 3.02 60 0.02 1 10 0 1 0 0.3
+          - a1_far 0 4 0.05 3.02 60 0.02 1 10 0 1 0 0.3
+          - a2_near1 1 1 0 0.05 10 0 1 10 0.15 1 0 0.3
+          - a2_near2 1 2 0 0.05 10 0 1 10 0.15 1 0 0.3
+          - a2_mid 1 3 0 0.05 10 0 1 10 0.15 1 0 0.3
+          - a2_far 1 4 0 0.05 10 0 1 10 0.15 1 0 0.3
+          - a3_near1 2 1 0 0.25 25 0 1 10 0.15 1 0 0.3
+          - a3_near2 2 2 0 0.25 25 0 1 10 0.15 1 0 0.3
+          - a3_mid 2 3 0 0.25 25 0 1 10 0.15 1 0 0.3
+          - a3_far 2 4 0 0.25 25 0 1 10 0.15 1 0 0.3
+          - c1_near1 1 1 0 0.05 20 0 1 20 0 0.15 1 0.1
+          - c1_near2 1 2 0 0.05 20 0 1 20 0 0.15 1 0.1
+          - c1_mid 1 3 0 0.05 20 0 1 20 0 0.15 1 0.1
+          - c1_far 1 4 0 0.05 20 0 1 20 0 0.15 1 0.1
+          - c2_near1 1 1 0 0.05 20 1 5 40 0 0.15 1 0.1
+          - c2_near2 1 2 0 0.05 20 1 5 40 0 0.15 1 0.1
+          - c2_mid 1 3 0 0.05 20 1 5 40 0 0.15 1 0.1
+          - c2_far 1 4 0 0.05 20 1 5 40 0 0.15 1 0.1
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd programs && ./run_d6.sh ${{ matrix.j }}
+  control_must_fail:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd programs && g++ -O2 -std=c++17 -w -ffp-contract=off -o charged_d6 charged_d6.cpp
+          ./charged_d6 sample 0 2 0.05 3.1 0.02 1 0 1 200000 0 1 0 2 0 0.3
+          if ./charged_d6 1 1 0 0.002 0 0.05 0 0.0001 3e6 0 1 0 2 0 0.3; then echo "FAILED: first deformation accepted at the extremal corner"; exit 1; fi
+          if ./charged_d6 0 3 0.05 0.06 0.9 1 0 0.1 3e6 0 1 10 0 0 0.3; then echo "FAILED: sg=1/2 accepted"; exit 1; fi
+          echo "RESULT ALL CHECKS PASSED"
