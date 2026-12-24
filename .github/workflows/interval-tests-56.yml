@@ -1,0 +1,51 @@
+name: Interval tests 56
+on:
+  push:
+    branches: [interval-tests-56]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Identities, exact fractions
+        run: |
+          for s in 1 2 3; do python3 check_identity_ds.py $s 150 | tee out.txt; grep -qx 'RESULT ALL CHECKS PASSED' out.txt; python3 check_general_ds.py $s | tee out.txt; grep -qx 'RESULT ALL CHECKS PASSED' out.txt; done
+      - name: Double horizons, computer algebra
+        run: |
+          python3 -m pip install --quiet sympy==1.14.0
+          python3 check_extremal.py | tee out.txt; grep -qx 'RESULT ALL CHECKS PASSED' out.txt
+      - name: Charged cubic counterexample, exact and intervals
+        run: |
+          python3 corner_signs.py
+          python3 check_counterexample.py | tee out.txt; grep -qx 'RESULT ALL CHECKS PASSED' out.txt
+          for s in 1 2 3; do python3 check_charged_system.py $s | tee out.txt; grep -qx 'RESULT ALL CHECKS PASSED' out.txt; done
+      - name: Floating point illustrations
+        run: |
+          for p in thresholds_ds family_c family_ck rate_ds small_holes charged_modes charged_general cubic_modes; do gcc -O2 -w -o $p $p.c -lm; echo "== $p"; timeout 600 ./$p | tail -40; done
+          python3 extremal_charged.py | cut -c1-300
+  certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Two-sided bounds, interval arithmetic
+        run: |
+          python3 -u check_certificates.py certificates.json | tee out.txt; grep -qx 'RESULT ALL CHECKS PASSED' out.txt
