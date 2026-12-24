@@ -1,5 +1,5 @@
 # check_formula.py : a second way of computing the numbers that check2_12c.py tests: all derivatives by differences in 90 digits,
-# no formula of check2_12c.py is used except the names of the shares and the definition of the variables. check2_12c.py test reads the part before the line random.seed(int...
+# no formula of check2_12c.py is used except the names of the shares and the definition of the variables. check2_12c.py test reads only its first part, the definitions.
 import random, subprocess, sys
 from decimal import Decimal as D, getcontext
 getcontext().prec=90; n=4; h1=D(10)**-20; h2=D(10)**-14
