@@ -84,14 +84,14 @@ def partC(store):
             for e in (dict(g,W=W),dict(g,b=-(6-q)*g['a']/q-1),dict(g,th=[g['th'][0]+1e3*max(map(abs,g['m']))*np.cosh(hi).prod()]+g['th'][1:]),dict(g,a=g['a']+1e3*(1+abs(g['a'])))): nw+=1; ns+=c5.check_G(e,q,L,H,cap=2)>0
     say('C: S and G certificates valid for check5, (pieces, seconds): %s'%t,not bad and t); say('C: %d damaged S and G certificates; accepted by check5: %d'%(nw,ns),nw>5 and ns==0)
 def partD(tmp):
-    H=cv.HMIN; cv.HMIN=.07; codes=[]; op=0
+    H=cv.HMIN; cv.HMIN=.07; codes=[]; ops=[]
     def stub(lo,hi): return dict(t='S',mode='stub',p=[]) if rng.random()<.45 else None
-    for part in range(8): (r,_)=quiet(cv.run,part,8,60,2.,0.,tmp+'/d',None,None,stub); codes.append(r); op+=len(json.load(open(tmp+'/d/open_%d.json'%part))['open'])
+    for part in range(8): (r,_)=quiet(cv.run,part,8,60,2.,0.,tmp+'/d',None,None,stub); codes.append(r); ops.append(len(json.load(open(tmp+'/d/open_%d.json'%part))['open']))
     def load():
         R={}
         for r in c5.read(sorted(c5.glob.glob(tmp+'/d/**/closed_*.jsonl',recursive=True))): R.setdefault(tuple(r['b']),set()).add((r['t'],r.get('a')))
         return R,{k for k,v in R.items() if any(a=='S' for a,_ in v)}
-    R,V=load(); b,cnt=c5.cover(R,V,c5.all_roots(2),0); say('D: random answers: exit codes %s, open boxes %d, missing in the covering %d, %s'%(codes,op,len(b),cnt),op>0 and len(b)==op and all(codes))
+    op=sum(ops); R,V=load(); b,cnt=c5.cover(R,V,c5.all_roots(2),0); say('D: random answers: exit codes %s, open boxes of the parts %s, together %d, missing in the covering %d, %s'%(codes,ops,op,len(b),cnt),op>0 and len(b)==op and codes==[int(o>0) for o in ops])      # every part: exit code 1 exactly if it has an open box
     c2=[quiet(cv.run,p,8,60,2.,0.,tmp+'/d/r%d'%p,tmp+'/d/open_%d.json'%p,None,lambda lo,hi:dict(t='S',mode='stub',p=[]))[0] for p in range(8)]; R,V=load(); b,cnt=c5.cover(R,V,c5.all_roots(2),0); K=[k for k,v in R.items() if any(a in('X','S') for a,_ in v)]; miss=[]
     for i in rng.integers(0,len(K),20): miss.append(len(c5.cover({k:v for k,v in R.items() if k!=K[i]},V,c5.all_roots(2),0)[0]))
     say('D: after the resumed runs: exit codes %s, missing %d; one record taken away, 20 times: missing %s'%(c2,len(b),miss),not any(c2) and not b and all(m==1 for m in miss)); r,_=quiet(cv.run,3,8,0,2.,0.,tmp+'/d0'); say('D: no time: exit code %d'%r,r==1); cv.HMIN=H
