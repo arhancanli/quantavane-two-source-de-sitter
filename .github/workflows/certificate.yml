@@ -1,0 +1,41 @@
+name: certificate
+on:
+  push:
+    branches: [interval-tests-68]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: identities, self-tests and controls for every dimension
+        working-directory: programs
+        run: |
+          set -o pipefail
+          python3 check_identities.py | tee id.log; grep -q 'RESULT identities OK' id.log
+          c++ -O2 -ffp-contract=off -std=c++11 -o certify certify.cpp
+          for n in 6 7 8 9 10; do ./certify $n 0 1; ./certify $n 5 1; done
+          echo "RESULT test PASSED"
+  share:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        n: [6, 7, 8, 9, 10]
+        i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - name: one share
+        working-directory: programs
+        run: sh run_part.sh ${{ matrix.n }} ${{ matrix.i }} 10
+  all:
+    needs: share
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "RESULT certificate for n = 6 to 10 PASSED (every share closed)"
