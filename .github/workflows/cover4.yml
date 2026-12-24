@@ -1,0 +1,60 @@
+name: cover4
+on:
+  push:
+    branches: [interval-tests-58]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.4 scipy==1.18.1 cvxpy==1.9.4 clarabel==0.11.1
+      - run: cd programs && OMP_NUM_THREADS=1 python -u check_cover.py && OMP_NUM_THREADS=1 python -u scover.py test && OMP_NUM_THREADS=1 python -u cover4.py test
+  small:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.4 scipy==1.18.1 cvxpy==1.9.4 clarabel==0.11.1
+      - run: cd programs && OMP_NUM_THREADS=1 python -u cover4.py ${{ matrix.part }} 8 17500 2.0 0 out
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: small-${{ matrix.part }}
+          path: programs/out/
+  large:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.4 scipy==1.18.1 cvxpy==1.9.4 clarabel==0.11.1
+      - run: cd programs && OMP_NUM_THREADS=1 python -u cover4.py ${{ matrix.part }} 40 17500 4.0 0.02 out
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: large-${{ matrix.part }}
+          path: programs/out/
