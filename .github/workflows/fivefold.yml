@@ -1,0 +1,71 @@
+name: fivefold
+on:
+  push:
+    branches: [interval-tests-60]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.4 scipy==1.18.1
+      - run: cd programs && python -u tests.py
+      - name: every search program once, two minutes
+        run: cd programs && python -u search_g.py 0 0.03 1.0 1 quick && python -u search.py 0 0.03 q 0.9 && cat out/*.txt | head -20
+  first:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.4 scipy==1.18.1
+      - run: cd programs && mkdir -p out && python -u job1.py 2>&1 | tee out/job1.txt
+      - run: cd programs && python -u scan1.py 2>&1 | tee out/scan1.txt
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: first
+          path: programs/out/
+  search:
+    needs: test
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'search')
+    runs-on: ubuntu-latest
+    timeout-minutes: 290
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        block: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.4 scipy==1.18.1
+      # an earlier run of this branch: its files are continued (search.py counts the finished runs)
+      - continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ID=$(gh run list --workflow fivefold.yml --branch "${GITHUB_REF_NAME}" --status completed --limit 1 --json databaseId --jq '.[0].databaseId')
+          mkdir -p programs/out && [ -n "$ID" ] && gh run download "$ID" -n search-${{ matrix.block }} -D programs/out
+      - run: cd programs && python -u jobs.py ${{ matrix.block }} 4.4
+      - if: always()
+        run: cd programs && cat out/*.txt | grep -E "RUN|CHECK|RESULT" | sort -t' ' -k4 -g | head -60
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: search-${{ matrix.block }}
+          path: programs/out/
