@@ -1,0 +1,29 @@
+name: interval tests 77
+on:
+  push:
+    branches: [interval-tests-77]
+  workflow_dispatch:
+permissions:
+  contents: read
+# run_and_check.sh requires exactly one RESULT line in the whole output of the program, the line "RESULT ALL CHECKS PASSED",
+# and stops if the program ends with an error or if the word FAILED occurs. One job per program, so one failure does not hide the others.
+jobs:
+  programs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        program: [algebra.py, identities.py, lemma_f.py, modes.py, static_modes.py]
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install 'numpy<3' 'sympy==1.14.0'
+      - name: ${{ matrix.program }}
+        run: ./run_and_check.sh python3 ${{ matrix.program }}
