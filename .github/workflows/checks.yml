@@ -1,0 +1,86 @@
+name: Checks
+on:
+  push:
+    branches: [main, interval-tests-52]
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# run_and_check.sh requires exactly one RESULT line in the whole output of a program, the line "RESULT ALL CHECKS PASSED",
+# and stops if the program ends with an error or if the word FAILED occurs. So a certificate that leaves anything open ends red.
+jobs:
+  programs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install "numpy>=2,<3"
+      - name: Identities and inequalities of the proofs, exact
+        run: |
+          for seed in 11 12 13; do ./run_and_check.sh python3 check_identities.py $seed; done
+      - name: Order, harmonics, strip in D = 6 and critical charge, exact
+        run: |
+          ./run_and_check.sh python3 check_order.py
+          ./run_and_check.sh python3 check_charge.py
+      - name: Three unstable holes in D = 6, interval arithmetic
+        run: ./run_and_check.sh python3 strip_d6.py
+      - name: Linearised Einstein-Maxwell equations from the full metric
+        run: |
+          for seed in 1 2 3 4 5 6; do ./run_and_check.sh python3 check_einstein_maxwell.py $seed general; done
+          for seed in 1 2 3; do ./run_and_check.sh python3 check_einstein_maxwell.py $seed l1; done
+      - name: Growth rates
+        run: |
+          ./run_and_check.sh python3 check_growth.py rates
+          ./run_and_check.sh python3 check_growth.py threshold
+      - name: Random holes against the theorems, floating point
+        run: ./run_and_check.sh python3 random_holes.py 200
+      - name: Static solutions, about 2600 holes at two step sizes
+        run: |
+          ./run_and_check.sh python3 check_static.py full 600 0.06
+          ./run_and_check.sh python3 check_static.py full 1200 0.03
+  critical_charge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        dimension: [7, 8, 9, 10, 11]
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install "numpy>=2,<3"
+      - name: Enclosures of the critical charge, interval arithmetic
+        run: ./run_and_check.sh python3 critical_charge.py ${{ matrix.dimension }} 0.4,0.5,0.6,0.7,0.8,0.9,0.95 16000
+  boxes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install "numpy>=2,<3"
+      - name: Threshold for D = 7 on a range of A, interval arithmetic
+        run: ./run_and_check.sh python3 certify_boxes.py 5 2 480 12000
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: boxes
+          path: programs/boxes_*.csv
