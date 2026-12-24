@@ -1,0 +1,43 @@
+name: interval tests 84c
+on:
+  push:
+    branches: [interval-tests-84c]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env: { OMP_NUM_THREADS: 1, OPENBLAS_NUM_THREADS: 1, OLDRUN: '51627349463' }
+jobs:
+  share:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python3 -m pip install --quiet numpy==2.1.3
+      - run: cd programs && python3 same_path_1.py old/check2_12c_1.py old/check2_12c_2.py && python3 same_path_2.py old/check2_12c_2.py check2_12c.py && python3 check2_12c.py test check_formula.py
+      - run: mkdir -p out && cd programs && set -o pipefail && python3 check2_12c.py c1_mid 0 1 3000 | tee ../out/c1_mid_0.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'new_c1_mid_0', path: 'out/*.txt' }
+  complete:
+    # 14 shares from run OLDRUN, a3_near2 from the newest artifact new_a3_near2_0 (branch interval-tests-84b), c1_mid from this run
+    needs: share
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'out_*', merge-multiple: true, path: 'all', run-id: '${{ env.OLDRUN }}', github-token: '${{ github.token }}' }
+      - run: rm -f all/a3_near2_*.txt all/c1_mid_*.txt
+      - id: second
+        run: |
+          R=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=new_a3_near2_0" --jq '[.artifacts[] | select(.expired | not) | select(.workflow_run.head_branch == "interval-tests-84b")][0].workflow_run.id')
+          echo "a3_near2 from run $R"; test -n "$R" && test "$R" != null; echo "run=$R" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with: { name: 'new_a3_near2_0', path: 'all', run-id: '${{ steps.second.outputs.run }}', github-token: '${{ github.token }}' }
+      - uses: actions/download-artifact@v4
+        with: { name: 'new_c1_mid_0', path: 'all' }
+      - run: ls all | wc -l; python3 -I programs/complete2.py all
