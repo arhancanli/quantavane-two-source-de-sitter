@@ -1,0 +1,23 @@
+name: interval-tests-57
+on:
+  push:
+    branches: [interval-tests-57]
+  workflow_dispatch:
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install python-flint==0.8.0 sympy==1.13.3
+      - name: Positivity of the static operator, exact
+        run: python programs/l_positive.py
+      - name: Cubic coefficient, ball arithmetic
+        run: python programs/cubic_cert.py
+      - name: Cubic coefficient, own integer intervals
+        run: python programs/cubic_cert2.py
+      - name: Growth rates on the second branch, floating point
+        run: cc -O2 -o branch programs/branch.c -lm && ./branch
