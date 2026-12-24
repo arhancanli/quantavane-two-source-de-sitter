@@ -1,0 +1,52 @@
+name: interval tests 84
+on:
+  push:
+    branches: [interval-tests-84]
+  workflow_dispatch:
+permissions:
+  contents: read
+env: { OMP_NUM_THREADS: 1, OPENBLAS_NUM_THREADS: 1 }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python3 -m pip install --quiet numpy==2.1.3
+      - run: cd programs && python3 check2_12c.py test check_formula.py && python3 -I complete2.py control
+      - id: set
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'P'
+          import sys, json
+          sys.path.insert(0, 'programs')
+          import complete2
+          print('list=' + json.dumps([{'share': s, 'i': i, 'n': n} for s, n in complete2.SLICES.items() for i in range(n)]))
+          P
+    outputs:
+      list: ${{ steps.set.outputs.list }}
+  share:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: "${{ fromJSON(needs.test.outputs.list) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python3 -m pip install --quiet numpy==2.1.3
+      - run: mkdir -p out && cd programs && set -o pipefail && python3 check2_12c.py ${{ matrix.share }} ${{ matrix.i }} ${{ matrix.n }} 18000 | tee ../out/${{ matrix.share }}_${{ matrix.i }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'out_${{ matrix.share }}_${{ matrix.i }}', path: 'out/*.txt' }
+  complete:
+    needs: [test, share]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'out_*', merge-multiple: true, path: 'all' }
+      - run: python3 -I programs/complete2.py all
