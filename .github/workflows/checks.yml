@@ -1,0 +1,27 @@
+name: checks
+on:
+  push:
+    branches: [interval-tests-54]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        job:
+          - diagonal_exact.py
+          - diagonal_check.py
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: libraries
+        run: pip install numpy==2.1.3
+      - name: program
+        run: |
+          python programs/${{ matrix.job }}
