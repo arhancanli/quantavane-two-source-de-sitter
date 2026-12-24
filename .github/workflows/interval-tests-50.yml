@@ -1,0 +1,38 @@
+name: Interval tests 50 (work in progress)
+on:
+  push:
+    branches: [interval-tests-50]
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - {group: pos, shard: '0/4'}
+          - {group: pos, shard: '1/4'}
+          - {group: pos, shard: '2/4'}
+          - {group: pos, shard: '3/4'}
+          - {group: neg, shard: '0/8'}
+          - {group: neg, shard: '1/8'}
+          - {group: neg, shard: '2/8'}
+          - {group: neg, shard: '3/8'}
+          - {group: neg, shard: '4/8'}
+          - {group: neg, shard: '5/8'}
+          - {group: neg, shard: '6/8'}
+          - {group: neg, shard: '7/8'}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Controls and search
+        shell: bash
+        env:
+          GROUP: ${{ matrix.group }}
+          SHARD: ${{ matrix.shard }}
+          PYTHONUNBUFFERED: '1'
+        run: |
+          python3 -c 'import numpy' 2>/dev/null || python3 -m pip install --quiet --break-system-packages numpy || sudo apt-get install -y python3-numpy
+          python3 search/run.py 4.6 1200
