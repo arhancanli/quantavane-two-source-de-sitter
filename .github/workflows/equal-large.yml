@@ -1,0 +1,71 @@
+name: equal-large, missing part
+on:
+  push:
+    branches: [interval-tests-67]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  points:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        line: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy==2.5.5 python-flint==0.9.0
+      - name: certified values at 12 points, three for each process
+        env: {OPENBLAS_NUM_THREADS: 1, OMP_NUM_THREADS: 1}
+        run: |
+          python -I programs/points.py 100 160 14 19 1 4 | sed -n '${{ matrix.line }}p' | tr ' ' '\n' > all.txt
+          test $(wc -l < all.txt) -eq 12
+          for i in 0 1 2 3; do awk -v i=$i 'NR%4==i' all.txt | tr '\n' ' ' > l_$i.txt; done
+          for i in 0 1 2 3; do python -I -u programs/equal_large.py $(cat l_$i.txt) quiet=1 > new_${{ matrix.line }}_$i.txt 2> err_$i.txt & done; wait
+          cat err_*.txt; grep -h 'F=' new_*.txt | cut -c1-230; test $(cat new_*.txt | grep -c RESULT) -eq 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: values-new-${{ matrix.line }}
+          path: new_*.txt
+  interval:
+    needs: points
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy==2.5.5
+      - name: values of the 18 finished parts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: values-b-*
+          merge-multiple: true
+          path: values
+          run-id: 51522519560
+          github-token: ${{ github.token }}
+      - name: the unfinished part is not used
+        run: rm -f values/out_1_*.txt; ls values | wc -l; test $(ls values | wc -l) -eq 72
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: values-new-*
+          merge-multiple: true
+          path: values
+      - name: T(p,...,p) > 0 for all p in [100,160]
+        run: |
+          set -o pipefail
+          python -I programs/sampling.py 100 160 14 values/*.txt | tee result.log
+          grep -q 'RESULT equal labels: T(p,...,p) > 0 certified' result.log
+      - name: control, half of the points must not be enough
+        run: |
+          python -I programs/sampling.py 100 160 7 values/*.txt > control.log || true
+          tail -2 control.log; grep -q 'NOT certified' control.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: values-100-160
+          path: values/*.txt
