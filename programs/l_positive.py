@@ -34,8 +34,9 @@ print('Q on (e,delta):',sp.simplify(R).applyfunc(sp.factor),' det',sp.factor(sp.
 # control: the same matrix for l=0 (J=0, V=G=0) must fail to be positive at x=1
 q0=P(c,e,0,0).subs(J,0); print('control l=0, c^2 coefficient at f=0:',sp.simplify(sp.diff(q0,c,2)/2).subs(f,0))
 # ---- explicit assertions ----
-def positive_on_unit(p):
-    p=sp.Poly(sp.expand(p),f); assert p.eval(sp.Rational(1,2))>0; return sp.count_roots(p,sp.Rational(1,10**9),1-sp.Rational(1,10**9))==0
+def positive_on_unit(p):   # p must be a polynomial in f after cancellation
+    n,d=sp.fraction(sp.cancel(sp.together(p))); assert d.is_number and d>0
+    p=sp.Poly(sp.expand(n),f); assert p.eval(sp.Rational(1,2))>0; return sp.count_roots(p,sp.Rational(1,10**9),1-sp.Rational(1,10**9))==0
 ok=sp.simplify(Q*u0)==sp.zeros(3,1) and sp.simplify(X*(X-1)*D*u0.diff(X)-S*u0)==sp.zeros(3,1)
 for n in (1,2,3):
     num,den=sp.fraction(sp.factor(sp.together(M[:n,:n].det()))); assert den in (1,f)
