@@ -1,0 +1,84 @@
+name: interval tests 87
+on:
+  push:
+    branches: [interval-tests-87]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read            # to read the files of the run 86b in this repository (job join)
+jobs:
+  list:                    # the base cells are the lines of cells.txt
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs: { cells: '${{ steps.read.outputs.cells }}', run: '${{ steps.read.outputs.run }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - id: read
+        run: |
+          echo "cells=$(python3 -c "import json; print(json.dumps([int(x) for x in open('cells.txt').read().split()]))")" | tee -a "$GITHUB_OUTPUT"
+          echo "run=$(python3 -c "print(int(open('run86b.txt').read()))")" | tee -a "$GITHUB_OUTPUT"
+  test:                    # controls of both programs and of the comparison
+    runs-on: ubuntu-latest
+    timeout-minutes: 58
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python3 -m pip install --quiet numpy==2.1.3
+      - run: programs/ci.sh test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'test', path: 'out/*.txt' }
+  middle:                  # one base cell in the middle of the band first, with both programs: the others start only if it is certified
+    runs-on: ubuntu-latest
+    timeout-minutes: 58
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python3 -m pip install --quiet numpy==2.1.3
+      - run: programs/ci.sh cell 2409
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'middle', path: 'out/*_2409.txt' }
+  cell:                    # one job for each base cell, with both programs
+    needs: [list, middle]
+    runs-on: ubuntu-latest
+    timeout-minutes: 58
+    strategy: { fail-fast: false, max-parallel: 20, matrix: { n: '${{ fromJSON(needs.list.outputs.cells) }}' } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python3 -m pip install --quiet numpy==2.1.3
+      - run: programs/ci.sh cell ${{ matrix.n }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'cell_${{ matrix.n }}', path: "out/first_${{ matrix.n }}.txt\nout/second_${{ matrix.n }}.txt" }
+  verdict:                 # the listed base cells are certified by both programs without a gap
+    needs: [test, middle, cell]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'cell_*', merge-multiple: true, path: 'all87' }
+      - run: programs/ci.sh verdict ${{ needs.test.result }} ${{ needs.middle.result }} ${{ needs.cell.result }}
+  join:                    # together with the files of the run 86b, whose number is in run86b.txt (0: not yet, the job is left out)
+    needs: [list, verdict]
+    if: ${{ needs.verdict.result == 'success' && needs.list.outputs.run != '0' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'cell_*', merge-multiple: true, path: 'all87' }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'cells_*', merge-multiple: true, path: 'all86', run-id: '${{ needs.list.outputs.run }}', github-token: '${{ github.token }}' }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'second_*', merge-multiple: true, path: 'all86', run-id: '${{ needs.list.outputs.run }}', github-token: '${{ github.token }}' }
+      - run: programs/ci.sh join
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'join', path: 'out/join*.txt' }

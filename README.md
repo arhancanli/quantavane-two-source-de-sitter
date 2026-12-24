@@ -1,0 +1,18 @@
+# Interval tests 87
+Programs that check finite lists of inequalities for a system of ordinary differential equations, with exact rational or outward rounded interval arithmetic. They are tests: nothing is stated here beyond the printed inequalities. Every job prints one line that begins with RESULT and ends with exit code 1 if anything is open.
+
+**Why this run.** The run interval-tests-86b goes through the 1389 base cells [N/100, (N+1)/100], 1111 <= N < 2500, of the range 11.11 <= rho <= 25, that is 0.2 <= m r_h <= 0.3 with rho = 1/(m r_h)^2. In the first program single base cells of the band 23.9 <= rho <= 24.3 stayed open, the first one seen being 24.07 <= rho <= 24.08. This run repeats the whole band 23.9 <= rho <= 24.3 with both programs: its 40 base cells are the lines of `cells.txt`, others can be added. One base cell in the middle, 24.09 <= rho <= 24.1, runs first.
+
+**What was wrong there.** Beside the strip that contains the black hole, the first program covers the other values of the second parameter with boxes, and halves a box that it cannot decide. It gave up after 12 halvings. The box that contains eta = 1/rho (the Schwarzschild solution) has to be small, because perturbations of it grow with the radius; in the cell 24.07, 24.08 its width after 12 halvings, 3.4e-4, was just too large, by less than a factor 2. Nothing was refuted, and the strip had passed.
+
+**What is changed.** One number of `first.cpp`: a box may be halved 20 times instead of 12 times (`DEPTH`). It only says when the search gives up; every box must still pass the same tests, and a box that never passes is still reported as open. All other lines of `first.cpp`, and all of `second.py`, are those of 86b; `same.py` checks this with the SHA-256 of the files. The meaning of a certified cell is the one given in version 2.2 of the public repository of the paper (folder `programs/uniqueness`).
+
+- `cells.txt`: the base cells. `run86b.txt`: the number of the run of interval-tests-86b on GitHub whose files are joined with those of this run; 0 = not yet.
+- `programs/ci.sh test | cell N | verdict RESULTS... | join`: the jobs of the workflow.
+- `programs/first.cpp` (C++17, no libraries) and `programs/second.py` (numpy only, other unknowns, own arithmetic): the two programs. The second one reads the centre line, the width of the strip and the radius from the CELL lines of the first one and proves everything again.
+- `programs/arithmetic.cpp`, `programs/arithmetic.py`, `programs/identities.py`: operations of both programs against exact rational numbers; exact check of the identities.
+- `programs/complete_all.py`: compares the lists of cells. `some`: the base cells of `cells.txt` are certified by both programs. `join`: together with the files of the run 86b the whole range is covered by both programs. A piece counts only if both programs certified it with the same end points, compared with 17 digits and without any tolerance; the end points 1/0.3^2 and 1/0.2^2 are compared as rational numbers; whatever was left open in 86b must lie in a base cell that was repeated here. `open`: prints the base cells that the files of 86b leave open.
+
+Controls that must be rejected are part of the job test: boxes and strips that contain a black hole or are too wide, artificial lists with one fault each, and the first program with the old limit 12, which must leave the box of the cell 24.07, 24.08 undecided again.
+
+To join by hand: download the files `cells_*` and `second_*` of the run 86b into `all86` and the files `cell_*` of this run into `all87`, then `python3 programs/complete_all.py join all86 all87 cells.txt`.
