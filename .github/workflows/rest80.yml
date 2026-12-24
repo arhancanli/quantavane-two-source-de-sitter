@@ -1,0 +1,481 @@
+name: interval-tests
+on:
+  push:
+    branches: [interval-tests-80d]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.4 scipy==1.18.1 cvxpy==1.9.4 clarabel==0.11.1 python-flint==0.9.0
+      - run: git fetch --depth 1 origin 1a91bdb5f9e8fee6001c93519b5b9731f783e7e4 && git show FETCH_HEAD:programs/check5.py > old_check5.txt && python programs/same.py old_check5.txt programs/check5.py
+      - run: cd programs && python -u check5.py test && python -u check_cover.py && python -u scover.py test && python -u cross5.py && python -u rest80.py test
+  probe:
+    needs: [test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.4 scipy==1.18.1 cvxpy==1.9.4 clarabel==0.11.1 python-flint==0.9.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: small-6
+          path: all/small-6
+          run-id: 51564013625
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: large-*
+          path: all
+          run-id: 51564013625
+          github-token: ${{ github.token }}
+      - run: python -u programs/probe80.py all 4200 probe.jsonl
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: probe
+          path: probe.jsonl
+  plan_small_1:
+    needs: [test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.4 scipy==1.18.1 cvxpy==1.9.4 clarabel==0.11.1 python-flint==0.9.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: small-*
+          path: all/old/certs
+          run-id: 51564013625
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: valid-small-*
+          path: all/old/valid
+          run-id: 51564013625
+          github-token: ${{ github.token }}
+      - run: python -u programs/rest80.py plan 2 0 all plan 14 1
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-small-plan-1
+          path: plan/
+  rest_small_1:
+    needs: [plan_small_1]
+    if: ${{ !cancelled() && needs.plan_small_1.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        share: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.4 scipy==1.18.1 cvxpy==1.9.4 clarabel==0.11.1 python-flint==0.9.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: new-small-plan-1
+          path: plan
+      - run: python -u programs/rest80.py run plan/share_${{ matrix.share }}.json 3900 2 0 out r1_${{ matrix.share }} 0.00002
+      - if: always()
+        run: python -u programs/check5.py certs out out/valid_r1_${{ matrix.share }}.jsonl 900 || echo "not all valid, or no certificates in this share"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-small-1-${{ matrix.share }}
+          path: out/
+  plan_small_2:
+    needs: [plan_small_1, rest_small_1]
+    if: ${{ !cancelled() && needs.plan_small_1.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.4 scipy==1.18.1 cvxpy==1.9.4 clarabel==0.11.1 python-flint==0.9.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: small-*
+          path: all/old/certs
+          run-id: 51564013625
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: valid-small-*
+          path: all/old/valid
+          run-id: 51564013625
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: new-small-*
+          path: all/new
+      - run: python -u programs/rest80.py plan 2 0 all plan 14 2
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-small-plan-2
+          path: plan/
+  rest_small_2:
+    needs: [plan_small_2]
+    if: ${{ !cancelled() && needs.plan_small_2.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        share: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.4 scipy==1.18.1 cvxpy==1.9.4 clarabel==0.11.1 python-flint==0.9.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: new-small-plan-2
+          path: plan
+      - run: python -u programs/rest80.py run plan/share_${{ matrix.share }}.json 3900 2 0 out r2_${{ matrix.share }} 0.00002
+      - if: always()
+        run: python -u programs/check5.py certs out out/valid_r2_${{ matrix.share }}.jsonl 900 || echo "not all valid, or no certificates in this share"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-small-2-${{ matrix.share }}
+          path: out/
+  plan_small_3:
+    needs: [plan_small_2, rest_small_2]
+    if: ${{ !cancelled() && needs.plan_small_2.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.4 scipy==1.18.1 cvxpy==1.9.4 clarabel==0.11.1 python-flint==0.9.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: small-*
+          path: all/old/certs
+          run-id: 51564013625
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: valid-small-*
+          path: all/old/valid
+          run-id: 51564013625
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: new-small-*
+          path: all/new
+      - run: python -u programs/rest80.py plan 2 0 all plan 14 3
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-small-plan-3
+          path: plan/
+  rest_small_3:
+    needs: [plan_small_3]
+    if: ${{ !cancelled() && needs.plan_small_3.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        share: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.4 scipy==1.18.1 cvxpy==1.9.4 clarabel==0.11.1 python-flint==0.9.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: new-small-plan-3
+          path: plan
+      - run: python -u programs/rest80.py run plan/share_${{ matrix.share }}.json 3900 2 0 out r3_${{ matrix.share }} 0.00002
+      - if: always()
+        run: python -u programs/check5.py certs out out/valid_r3_${{ matrix.share }}.jsonl 900 || echo "not all valid, or no certificates in this share"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-small-3-${{ matrix.share }}
+          path: out/
+  covering_small:
+    needs: [test, plan_small_3, rest_small_3]
+    if: ${{ !cancelled() && needs.test.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.4 scipy==1.18.1 cvxpy==1.9.4 clarabel==0.11.1 python-flint==0.9.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: small-*
+          path: all/old/certs
+          run-id: 51564013625
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: valid-small-*
+          path: all/old/valid
+          run-id: 51564013625
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: new-small-*
+          path: all/new
+      - run: python -u programs/rest80.py again 2 0 all all/last 1500
+      - run: python -u programs/check5.py cover 2 0 all all
+      - if: always()
+        run: |
+          python -u programs/check5.py cover 2 0 all all T || true
+          python -u programs/check5.py off 2 0 all all
+      - if: always()
+        run: python -u programs/rest80.py control 2 0 all minus
+      - if: always()
+        run: python -u programs/rest80.py left 2 0 all
+  plan_large_1:
+    needs: [test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.4 scipy==1.18.1 cvxpy==1.9.4 clarabel==0.11.1 python-flint==0.9.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: large-*
+          path: all/old/certs
+          run-id: 51564013625
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: valid-large-*
+          path: all/old/valid
+          run-id: 51564013625
+          github-token: ${{ github.token }}
+      - run: python -u programs/rest80.py plan 2:4 0.02 all plan 20 1
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-large-plan-1
+          path: plan/
+  rest_large_1:
+    needs: [plan_large_1]
+    if: ${{ !cancelled() && needs.plan_large_1.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 11
+      matrix:
+        share: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.4 scipy==1.18.1 cvxpy==1.9.4 clarabel==0.11.1 python-flint==0.9.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: new-large-plan-1
+          path: plan
+      - run: python -u programs/rest80.py run plan/share_${{ matrix.share }}.json 3900 2:4 0.02 out r1_${{ matrix.share }} 0.00005
+      - if: always()
+        run: python -u programs/check5.py certs out out/valid_r1_${{ matrix.share }}.jsonl 900 || echo "not all valid, or no certificates in this share"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-large-1-${{ matrix.share }}
+          path: out/
+  plan_large_2:
+    needs: [plan_large_1, rest_large_1]
+    if: ${{ !cancelled() && needs.plan_large_1.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.4 scipy==1.18.1 cvxpy==1.9.4 clarabel==0.11.1 python-flint==0.9.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: large-*
+          path: all/old/certs
+          run-id: 51564013625
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: valid-large-*
+          path: all/old/valid
+          run-id: 51564013625
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: new-large-*
+          path: all/new
+      - run: python -u programs/rest80.py plan 2:4 0.02 all plan 20 2
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-large-plan-2
+          path: plan/
+  rest_large_2:
+    needs: [plan_large_2]
+    if: ${{ !cancelled() && needs.plan_large_2.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 11
+      matrix:
+        share: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.4 scipy==1.18.1 cvxpy==1.9.4 clarabel==0.11.1 python-flint==0.9.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: new-large-plan-2
+          path: plan
+      - run: python -u programs/rest80.py run plan/share_${{ matrix.share }}.json 3900 2:4 0.02 out r2_${{ matrix.share }} 0.00005
+      - if: always()
+        run: python -u programs/check5.py certs out out/valid_r2_${{ matrix.share }}.jsonl 900 || echo "not all valid, or no certificates in this share"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-large-2-${{ matrix.share }}
+          path: out/
+  plan_large_3:
+    needs: [plan_large_2, rest_large_2]
+    if: ${{ !cancelled() && needs.plan_large_2.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.4 scipy==1.18.1 cvxpy==1.9.4 clarabel==0.11.1 python-flint==0.9.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: large-*
+          path: all/old/certs
+          run-id: 51564013625
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: valid-large-*
+          path: all/old/valid
+          run-id: 51564013625
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: new-large-*
+          path: all/new
+      - run: python -u programs/rest80.py plan 2:4 0.02 all plan 20 3
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-large-plan-3
+          path: plan/
+  rest_large_3:
+    needs: [plan_large_3]
+    if: ${{ !cancelled() && needs.plan_large_3.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 11
+      matrix:
+        share: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.4 scipy==1.18.1 cvxpy==1.9.4 clarabel==0.11.1 python-flint==0.9.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: new-large-plan-3
+          path: plan
+      - run: python -u programs/rest80.py run plan/share_${{ matrix.share }}.json 3900 2:4 0.02 out r3_${{ matrix.share }} 0.00005
+      - if: always()
+        run: python -u programs/check5.py certs out out/valid_r3_${{ matrix.share }}.jsonl 900 || echo "not all valid, or no certificates in this share"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-large-3-${{ matrix.share }}
+          path: out/
+  covering_large:
+    needs: [test, plan_large_3, rest_large_3]
+    if: ${{ !cancelled() && needs.test.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.4 scipy==1.18.1 cvxpy==1.9.4 clarabel==0.11.1 python-flint==0.9.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: large-*
+          path: all/old/certs
+          run-id: 51564013625
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: valid-large-*
+          path: all/old/valid
+          run-id: 51564013625
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: new-large-*
+          path: all/new
+      - run: python -u programs/rest80.py again 2:4 0.02 all all/last 1500
+      - run: python -u programs/check5.py cover 2:4 0.02 all all
+      - if: always()
+        run: |
+          python -u programs/check5.py cover 2:4 0.02 all all T || true
+          python -u programs/check5.py off 2:4 0.02 all all
+      - if: always()
+        run: python -u programs/rest80.py control 2:4 0.02 all minus
+      - if: always()
+        run: python -u programs/rest80.py left 2:4 0.02 all
