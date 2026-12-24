@@ -68,7 +68,7 @@ def plan(P):                                                                    
     LL=[]; LA=[]; TT=[]
     for j in range(n1):
         sj=s[j]; k=np.arange(LamT+1,LamT+801.); b=(2*k+1)*np.exp(k*math.log(math.tanh(sj/2))+lg[LamT+1:]); assert b[-1]<.95*b[-2] or b[-1]<1e-300
-        T=np.cumsum(((2*np.arange(LamT+1)+1)*np.abs(fs[:,j]))[::-1])[::-1]; T=np.append(T[1:],0)+b.sum()+21*b[-1]+1e-36*LamT**2+(0 if rhos[LamT,j]<1.2e-38 else 0); lam=int(np.argmax(T<1e-19)); assert T[lam]<1e-19,('Lambda',j)
+        T=np.cumsum(((2*np.arange(LamT+1)+1)*np.abs(fs[:,j]))[::-1])[::-1]; T=np.append(T[1:],0)+b.sum()+21*b[-1]+1e-20*(LamT+1); lam=int(np.argmax(T<1e-17)); assert T[lam]<1e-17,('Lambda',j)
         L=int(BE*p+AL*p*math.sinh(sj)+20); LL.append(L); LA.append(lam); TT.append(T[lam])
     return LL,LA,TT,s
 def certify(P):
