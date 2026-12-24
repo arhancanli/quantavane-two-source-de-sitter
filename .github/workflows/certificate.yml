@@ -1,0 +1,23 @@
+name: certificate
+on:
+  push:
+    branches: [interval-tests-75]
+permissions:
+  contents: read
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        program: [run_share.sh, run_second.sh]
+        i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - name: identities and one share of n = 16 to 98
+        working-directory: programs
+        run: |
+          python3 check_identities.py
+          sh ${{ matrix.program }} ${{ matrix.i }} 10 16 98
