@@ -1,7 +1,7 @@
 """Second program for the constants, no shared code with constants_arb.py: rational arithmetic (fractions) and mpmath intervals (iv, 40 digits).
 The r_c axis is cut into 39 pieces instead of 7, and rho, r_b, q are bounded on each piece separately."""
 from fractions import Fraction as Fr
-import math
+import math, sys
 
 def lower_bound(a, c, m):
     """right side of (2) with N = 3, floating point, r_+ = 1"""
@@ -10,7 +10,7 @@ def lower_bound(a, c, m):
     B = 1-.9*math.sqrt(2*math.pi*m*(c-1)/kc)
     return ((2*c/(1+c*c))**2*(B*kc*kc-kp*kp)-10*km*km)/12/(16*math.pi**2*a*a)
 
-if __name__ == '__main__':
+def main():
     from mpmath import iv
     iv.dps = 40; R = lambda x: iv.mpf(x.numerator)/x.denominator
     def ach(x): return iv.log(x+iv.sqrt(x*x-1))
@@ -48,4 +48,9 @@ if __name__ == '__main__':
         tot += iv.exp(-60)                                     # l >= 120: terms below 1000 l^4 exp(-l)
         worst = max(worst, float(tot.b))
     print('pieces', len(pieces), ' largest sum over l >= 3 in units k_-^2/12: %.4f' % worst); assert worst < 1
-    print('RESULT constants_plain: passed')
+
+if __name__ == '__main__':
+    import traceback
+    try: main(); ok, msg = True, 'all inequalities hold'
+    except BaseException as e: traceback.print_exc(); ok, msg = False, repr(e)
+    print('RESULT constants_plain:', 'PASS' if ok else 'FAIL', msg); sys.exit(0 if ok else 1)

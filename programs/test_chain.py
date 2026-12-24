@@ -1,46 +1,37 @@
-"""Floating point test of the steps in the proof of Theorem 1 (units r_+ = 1), l = 3 and 5, lambda up to 1/2. Not a proof.
-Tested at each point: b(r_b) <= 0 (step R), |b(r_a)| against its bound (step L), w(|J^U|+|J^D|) against its bound (step E)."""
-import sys, math, cmath, time
-from radial import *
-t0 = time.time(); BAD = []
+"""Numerical test (high precision floating point, not a proof) of the steps in the proof of Theorem 1, units r_+ = 1, l = 3 and 5, lambda up to 1/2.
+Tested: b(r_b) <= 0 (step 2), |b(r_a)| against (7), w(|J^U|+|J^D|) against (8), with S from its closed form. Every point is computed twice
+(560 bits, 140 terms; 760 bits, 180 terms). Control: bound (7) times exp(-S) must fail somewhere."""
+import sys, math, time, traceback
+from radial_hp import *
+HOLES = [(.95, 1., 2., 0.), (.95, 1., 2., .5), (.98, 1., 1.15, 0.), (.985, 1., 5., .05), (.945, 1., 1.6, 0.), (.999, 1., 1.2, 1.), (.9995, 1., 20., .005)]
 
-def geo(b):
-    a, c = b.rm, b.rc; x0 = (1+a)/2; q = (1-a)/2; d = c-x0; P0 = (4*x0+d)*d*b.Lam/3
-    rho = min(d, 1)/4; wb = math.acosh(rho/q)
-    return dict(x0=x0, q=q, d=d, P0=P0, rho=rho, wb=wb, wa=wb-.25, k0=P0*q, rb=x0+rho, mu=math.sqrt(4/3)*(x0+rho)**2)
+def point(b, l, m, lam, prec, NT):
+    ctx.prec = prec; wb = math.acosh(b.rho/b.q); wa = wb-.25; rb, ra = b.x0+b.q*math.cosh(wb), b.x0+b.q*math.cosh(wa)
+    mu = math.sqrt(4/3)*rb**2; k0 = b.P0*b.q; n = math.sqrt((l*(l+1)+m*b.x0**2)/b.P0); nu = lam*n/mu; w = nu*k0
+    s = Solver(b, w, l, m, NT); T, R, ((yb, db), (ya, da)) = s.exterior((rb, ra))
+    bh = lambda y, d, r: (y.conjugate()*d).real*b.F(arb(r))
+    J = s.fluxes(yb, db, wb); val = [abs(T)**2, bh(yb, db, rb), bh(ya, da, ra), abs(J[0])+abs(J[1])]
+    if not all(x.is_finite() for x in val): raise ArithmeticError('not finite')
+    sa = math.sinh(wa); S = n*(math.acosh(math.cosh(wa)/math.sqrt(1+lam*lam))-lam*math.atan(math.sqrt(sa**2-lam*lam)/(lam*math.cosh(wa))))
+    h = b.rho*(4*b.x0+b.rho)/(b.d*(4*b.x0+b.d)); de = h/(1-h)+m*b.rho*(2*b.x0+b.rho)/(l*(l+1)+m*b.x0**2); eta = (lam/sa)**2
+    b7 = 8*math.e**2*rb**4*w*nu*math.exp(-2*S); b8 = lambda x: 4/(1-eta)/n/math.tanh(wa)**2*math.exp(math.pi*n*(de+eta))*x
+    return val, b7, b8, S, nu, n, n*(wa-math.pi/2*lam)
 
-def psi(b, w, l, m):
-    th = theta(b, w); do, dc = th*min(b.rp-b.rm, b.rc-b.rp), th*min(b.rc-b.rp, b.rc)
-    y, dy = series(b, w, l, m, b.rc, +1, -dc); start = b.rc-dc
-    z, dz = go(b, w, l, m, [start, b.rp+do], y, dy); cp, cm = split(b, w, l, m, b.rp, do, z, dz)
-    return start, y/cp, dy/cp, 1/cp
+def main():
+    t0 = time.time(); bad = pts = control = 0; drift = 0; r7 = []; r8 = []
+    for a, p, c, m in HOLES:
+        ctx.prec = 760; b = Hole(a, p, c); print('hole', a, p, c, 'm', m, 'k_c/k_-/(c+1/c) = %.3f (hypothesis: >= 2)' % (b.kc/b.km/(c+1/c)), flush=True)
+        for l in (3, 5):
+            for lam in (.02, .1, .25, .5):
+                v0 = point(b, l, m, lam, 560, 140)[0]; ctx.prec = 760; v, b7, b8, S, nu, n, S6 = point(b, l, m, lam, 760, 180)
+                dr = max(f(abs(x-y)/abs(y)) for x, y in zip(v0, v)); drift = max(drift, dr)
+                tau, Bb, Ba, Js = map(f, v); ok = Bb <= 0 and Ba <= 0 and -Ba <= b7 and Js <= b8(-Ba) and S >= S6-1e-9 and dr < 1e-6
+                bad += not ok; pts += 1; control += -Ba > b7*math.exp(-S); r7.append(-b7/Ba); r8.append(b8(-Ba)/Js)
+                print('  l %d lam %.2f n %.1f tau %.2e b(r_b) %.2e |b(r_a)| %.2e (7) %.2e  w(|JU|+|JD|) %.2e (8) %.2e  drift %.0e %s' % (l, lam, n, tau, Bb, -Ba, b7, Js, b8(-Ba), dr, 'ok' if ok else 'VIOLATION'), flush=True)
+    print('points %d, violations %d, control failures (wanted > 0) %d, bound/value: (7) %.1f to %.1e, (8) %.1e to %.1e, largest drift %.0e, %.0f s' % (pts, bad, control, min(r7), max(r7), min(r8), max(r8), drift, time.time()-t0))
+    return bad == 0 and control > 0, '%d points, %d violations, control %s' % (pts, bad, 'failed as it should' if control else 'DID NOT FAIL')
 
-def bh(b, r, y, dy): return (y.conjugate()*dy).real*b.F(r)
-
-def test(b, l, m, lams):
-    g = geo(b); LL = l*(l+1); n = math.sqrt((LL+m*g['x0']**2)/g['P0']); assert b.kp < g['k0'] < b.km
-    for lam in lams:
-        nu = lam*n/g['mu']; w = nu*g['k0']; st, y, dy, Tr = psi(b, w, l, m)
-        ra, rb = g['x0']+g['q']*math.cosh(g['wa']), g['rb']
-        yb, dyb = go(b, w, l, m, [st, rb], y, dy); ya, dya = go(b, w, l, m, [rb, ra], yb, dyb)
-        Bb, Ba = bh(b, rb, yb, dyb), bh(b, ra, ya, dya); sa = math.sinh(g['wa'])
-        S = n*(math.acosh(math.cosh(g['wa'])/math.sqrt(1+lam*lam))-lam*math.atan(math.sqrt(sa**2-lam*lam)/(lam*math.cosh(g['wa']))))
-        assert S >= n*(g['wa']-math.pi/2*lam)-1e-9
-        bnd = 8*math.e**2*g['rb']**4*w*nu*math.exp(-2*S); J = []
-        for s in (1, -1):
-            path = [g['x0']+g['q']*cmath.cosh(g['wb']+1j*s*math.pi*k/12) for k in range(13)]
-            path[0], path[-1] = complex(rb), complex(g['x0']-g['rho'])
-            z, dz = go(b, w, l, m, path, yb, dyb); J.append((z.conjugate()*dz).imag*b.F(path[-1].real)/w)
-        h = g['rho']*(4*g['x0']+g['rho'])/(g['d']*(4*g['x0']+g['d']))
-        de = h/(1-h)+m*g['rho']*(2*g['x0']+g['rho'])/(LL+m*g['x0']**2); eta = (lam/sa)**2
-        Jb = 1/n/math.tanh(g['wa'])**2*math.exp(math.pi*n*(de+lam**2/sa**2))*4/(1-eta)*bnd
-        Js = w*(abs(J[0])+abs(J[1])); ok = Bb <= 0 and Ba <= 0 and -Ba <= bnd and Js <= Jb
-        print('  l %d lam %.3f nu %.3f tau %.1e  b(r_b) %.2e  |b(r_a)| %.2e <= %.2e  w(|JU|+|JD|) %.2e <= %.2e %s' % (l, lam, nu, abs(Tr)**2, Bb, -Ba, bnd, Js, Jb, 'ok' if ok else 'VIOLATION'))
-        if not ok: BAD.append(1)
-
-holes = [(.95, 1., 2., 0.), (.95, 1., 2., .5), (.98, 1., 1.15, 0.), (.985, 1., 5., .05), (.945, 1., 1.6, 0.), (.999, 1., 1.2, 1.), (.9995, 1., 20., .005)]
-for a, p, c, m in holes:
-    b = Hole(a, p, c); print('hole', a, p, c, 'm', m, 'k_c/k_-/(c+1/c) = %.3f (hypothesis: >= 2)' % (b.kc/b.km/(c+1/c)))
-    for l in (3, 5): test(b, l, m, [.02, .1, .25, .5])
-print('RESULT test_chain:', 'VIOLATION' if BAD else 'every inequality holds at the sampled points', '%.1f s' % (time.time()-t0))
-sys.exit(len(BAD) > 0)
+if __name__ == '__main__':
+    try: ok, msg = main()
+    except BaseException as e: traceback.print_exc(); ok, msg = False, repr(e)
+    print('RESULT test_chain:', 'PASS' if ok else 'FAIL', msg); sys.exit(0 if ok else 1)
