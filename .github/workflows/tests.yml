@@ -1,0 +1,36 @@
+name: interval tests 84b
+on:
+  push:
+    branches: [interval-tests-84b]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env: { OMP_NUM_THREADS: 1, OPENBLAS_NUM_THREADS: 1, OLDRUN: '51627349463' }
+jobs:
+  share:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python3 -m pip install --quiet numpy==2.1.3
+      - run: cd programs && python3 same_path.py old/check2_12c.py check2_12c.py && python3 check2_12c.py test check_formula.py
+      - run: mkdir -p out && cd programs && set -o pipefail && python3 check2_12c.py a3_near2 0 1 18000 | tee ../out/a3_near2_0.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'new_a3_near2_0', path: 'out/*.txt' }
+  complete:
+    # start this job again by hand if run OLDRUN was not finished when it ran the first time
+    needs: share
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'out_*', merge-multiple: true, path: 'all', run-id: '${{ env.OLDRUN }}', github-token: '${{ github.token }}' }
+      - run: rm all/a3_near2_0.txt
+      - uses: actions/download-artifact@v4
+        with: { name: 'new_a3_near2_0', path: 'all' }
+      - run: python3 -I programs/complete2.py all
