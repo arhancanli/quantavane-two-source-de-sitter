@@ -1,0 +1,64 @@
+name: boxes
+on:
+  push:
+    branches: [interval-tests-85]
+permissions:
+  contents: read
+env:
+  NMIN: 15
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: tests and controls
+        working-directory: programs
+        run: |
+          set -e -o pipefail
+          c++ -std=c++11 -O2 -mfma -frounding-math -ffp-contract=off -Wall -o boxes boxes.cpp
+          ./boxes control
+          for s in 1 2 3 4 5 6 7 8; do ./boxes points 4000 $s | python3 points.py; done
+          for s in 1 2 3 4; do ./boxes sample 3000 $s > s.txt; python3 rules.py < s.txt; done
+          echo "RESULT tests and controls PASSED"
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        s: ["1 0 16", "1 1 16", "1 2 16", "1 3 16", "1 4 16", "1 5 16", "1 6 16", "1 7 16", "1 8 16", "1 9 16", "1 10 16", "1 11 16", "1 12 16", "1 13 16", "1 14 16", "1 15 16", "2 0 1"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: one share
+        working-directory: programs
+        run: |
+          set -o pipefail
+          c++ -std=c++11 -O2 -mfma -frounding-math -ffp-contract=off -o boxes boxes.cpp
+          code=0
+          ./boxes cover ${{ matrix.s }} > out.txt || code=$?
+          grep -v "^ROOT" out.txt | tail -40
+          mv out.txt "out_$(echo ${{ matrix.s }} | tr ' ' '_').txt"
+          exit $code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out-${{ strategy.job-index }}
+          path: programs/out_*.txt
+  complete:
+    needs: [test, cover]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: results
+          merge-multiple: true
+      - run: |
+          set -e
+          python3 programs/coverage.py $NMIN results/out_*.txt
+          test "${{ needs.test.result }}" = success
+          test "${{ needs.cover.result }}" = success
