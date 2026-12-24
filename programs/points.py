@@ -26,7 +26,7 @@ for line in sys.stdin:
     else: s=1-K*pos/(1-pos)
     if s<D('1e-140'): skip+=1; continue
     L=la*(-(2/N)*s.ln()).exp(); f=1-L-X*s+q*s*s
-    if L>=1 or f<=0 or (k==2 and L>D('0.0625')) or (k==3 and s>D('0.125')) or (k<=2 and nu/(nu+s)<D('0.9700000001')): skip+=1; continue
+    if L>=1 or f<=0 or (k==2 and L>D('0.0625')) or (k==3 and s>D('0.03125')) or (k<=2 and nu/(nu+s)<D('0.9700000001')): skip+=1; continue
     if out: bad+=1; print('point called outside',line[:90]); continue
     v=1-s; ns=nu+s; root=(1+e*ga).sqrt() if ga>0 else D(1); bh=1/root; sg=1+B*s; g=bh/sg
     S2=lambda p:(g*((n+1)**2*(1-p)-N/sg*p*(n+1-n*p)+2*(n+1)*p*p/f)-(n+3)*p*p/f)/(bh*n)

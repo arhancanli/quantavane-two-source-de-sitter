@@ -1,7 +1,7 @@
 # usage: python3 coverage.py NMIN files... : reads the lines ROOT and RESULT of all shares and checks with exact fractions that the closed root boxes tile the whole parameter range of each chart.
 import sys
 from fractions import Fraction as Fr
-RANGE={1:((0,1),(-2,16),(0,1)),2:((0,1),(Fr(0),Fr(1,16)),(0,1))}; SHARES={1:16,2:1}
+RANGE={1:((0,1),(-2,16),(0,1)),2:((0,1),(Fr(0),Fr(1,16)),(0,1))}; SHARES={1:19,2:1}
 def tiles(boxes,rng):
     """boxes: list of 6-tuples; true if they are the cells of a product grid, each once, and the grid runs over rng without a gap"""
     if len(set(boxes))!=len(boxes): return 'a root box appears twice'

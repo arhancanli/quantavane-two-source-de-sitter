@@ -21,7 +21,7 @@ Why this is everything: K = 2(1-nu-G(1+nu))/(1-mu) >= 0 gives G <= 1. q > 0 give
 Useful forms: la = e l, l = e+G be(1+th); (1-la)/be = 1+e-e G(1+th); q/be = be+e G; c/be = (y0/D)(be(2nu+(1-mu)a)-th e G) with a = (1-la)/be, D = a+nu, y0 = a+th la.
 
 ## Position
-From the outer end inwards: u = (2nu/(1-mu)) ln(1/s) (or L, and L/(e+L), if la is small) while m0 = nu/(nu+s) >= 0.97; m0 down to s = 1/8; s up to 1/2; v = 1-s down to 0.046875; then v/(K+v) down to 0.
+From the outer end inwards: u = (2nu/(1-mu)) ln(1/s) (or L, and L/(e+L), if la is small) while m0 = nu/(nu+s) >= 0.97; m0 down to s = 1/32; s up to 1/2; v = 1-s down to 0.046875; then v/(K+v) down to 0.
 The functions are multiplied by positive factors only (powers of z, f, be, 1/e, 1/(e+L), 1/(K+v), 1/(nu+s)); nothing is divided by z or f. In the first part s/nu <= max exp(-k/nu)/nu with k = (1-mu)u/2.
 
 ## Arithmetic

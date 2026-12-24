@@ -46,7 +46,7 @@ static double PK[4096];static I PV[4096];
 static I P2(double v){uint64_t q;memcpy(&q,&v,8);unsigned i=(unsigned)((q*0x9E3779B97F4A7C15ull)>>52);if(PK[i]!=v){I X(v),S(0);for(int j=54;j>=0;j--)S=RC[j+2]+X*S;S.h=addh(S.h,1e-17);PV[i]=S;PK[i]=v;}return PV[i];} // (-ln(1-v)-v)/v^2 = sum v^j/(j+2), v <= 1/2
 static I Rend(double v,double z){I p=P2(v),yv=I(1)+I(v)*p,x=I(z)*I(v)*yv;return p*Phi1(x)+I(z)*yv*I(ph2(max(x.l,0.0)).l,ph2(x.h).h);} // ((1-v)^-z - 1 - z v)/(z v^2); grows with v and with z
 // ---------- constants of the subdivision
-static int NMIN=15;static double MU0=1;static const double MA=0.97,S1=0.125,L1=0.0625,V0=0.046875;static double RMA=0;
+static int NMIN=15;static double MU0=1;static const double MA=0.97,S1=0.03125,L1=0.0625,V0=0.046875;static double RMA=0;
 // ---------- one box: chart 1 (be, ga, nu), chart 2 (G, j, nu) with G = be ga, j = 1/ga
 struct Par{int ch;I be,e,nu,mu,ga,G,j,th,eta,z,K,l,la,a,Q,qh,xh,D,yD,y0,c,cc,c1,zt,B0,b,gp,rt,i0,ip,g1,gr,th1,p1,p3,p4,m1,m2,cp,ep,ca,cb;double w;};
 static bool setpar(int ch,I u,I v,I w,Par&o){I E(1);o.ch=ch;I nu=w,be,ga,G;
