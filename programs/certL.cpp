@@ -175,7 +175,7 @@ static int selftest(){int bad=0;long tests=0;for(int it=0;it<4000;it++){double e
      if(!k){double hs=f-v*v*fmax(q,be*be);tests++;if((R_.sah.l>1e-9&&hs<-1e-9)||(R_.sah.h<-1e-9&&hs>1e-9)){if(bad++<5)printf("SAh near%d\n",nr);}}}}
   printf("n %d self-test: %ld comparisons, %d failed\n",n,tests,bad);return bad;}
 static long grown=0,stable=0,flat=0;
-static double WS[]={.6,.5,.2,-.5,-1.,.8};
+static double WS[]={.6,.5,.2,-.5,-3.,.8};
 static int close1(I e,I K,double&bad){if(e.l>.25&&e.h-e.l<.03)for(double w:{1.5,1.,2.5,.8,.65,.5}){Q o=mk(e,K,w);if(o.skip||noU(o))return 1;double b2;if(whole(o,b2,2)){stable++;return 1;}} // W >= 0 everywhere
   if(e.l>.25&&e.h-e.l<.02)for(double z:{.1,.17,.06}){Q o=mkflat(e,K,z);double b2;if(whole(o,b2,1)||whole(o,b2,2)){flat++;return 1;}} // c' = 0 first in small boxes
   for(int i=0;i<6;i++){Q o=mk(e,K,WS[i]);if(o.skip)return 1;if(i==0&&noU(o))return 1;if(whole(o,bad))return 1;if(i==1&&(e.h-e.l)>.02)break;}
