@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Charged hole of cubic Lovelock gravity, D=7 (n=5), K=1, asymptotically flat, W = psi + (7/10) psi^2 - (1/2) psi^3, r_h=1, extremal: Q^2=27/20, M=51/20.
-1. exact fractions: f(1)=f'(1)=0, k=f''/2>0, and det(U_h + k/4) < 0 for l=2, so the smaller eigenvalue of (4) is below -k/4.
+"""Theorem 8. Charged hole of cubic Lovelock gravity, D=7 (n=5), K=1, asymptotically flat, W = psi + (7/10) psi^2 - (1/2) psi^3, r_h=1, extremal: Q^2=27/20, M=51/20.
+1. exact fractions: f(1)=f'(1)=0, k=f''/2>0, and det(U_h + k/4) < 0 for l=2, so the smaller eigenvalue of U in (4) is below -k/4.
 2. intervals: W'>0, tau>0, 0 < rho < 2 tau (1/T and T convex) at every r>=1, and f>0 for r>1.   Variable z=1/r^2 in [0,1]."""
 from fractions import Fraction as F
 from check_certificates import I

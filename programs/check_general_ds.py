@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Exact checks (fractions). 1. General S-deformation: for an arbitrary function s(r), theta = 2 gamma tau X/(n N), N = H Z + 2 tau X f, Z = r f' + s:
+"""Theorem 9 (ii), exact fractions (here also for K=0, -1). 1. General S-deformation: for an arbitrary function s(r), theta = 2 gamma tau X/(n N), N = H Z + 2 tau X f, Z = r f' + s:
    V + f S' - S^2 = (f/r^2) (2 gamma tau X H/n) [ J H Z^2/(2X) - s^2 - d s - f (r s' + tau X s/H) ] / N^2,  S = f (ln h)' + f theta/r.
-2. The polynomial G(t) of the Gauss-Bonnet case (property (S)): exact signs on 0 <= t <= min(t*, (n+1)/2) and on the whole range.
-3. The threshold polynomial at a degenerate horizon."""
+2. The polynomial in Section 5 (c), r(J-2X/H)' = G/tau^3: exact signs at sample points of 0 <= t <= min(t*, (n+1)/2) and on the whole range.
+3. The polynomial behind t_c at a double horizon."""
 from fractions import Fraction as F
 import random, sys
 from check_identity_ds import O, mul, inv, add, sc, d, con, background

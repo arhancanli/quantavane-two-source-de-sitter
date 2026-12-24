@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Identity (A) of the paper: the S-deformation that works for every sign of the cosmological constant.
+"""Theorem 9 (i): the S-deformation that works for every sign of the cosmological constant (here also for K=0, -1).
 
 Part 1 starts from the scalar potential (6.19) of Takahashi and Soda, arXiv:1008.1385, typed term by term, on random Lovelock
 backgrounds (W of degree 1 to 5, K = 1, 0, -1, both signs of mu), truncated Taylor series, exact fractions:

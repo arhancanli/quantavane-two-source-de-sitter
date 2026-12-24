@@ -5,10 +5,11 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# run_and_check.sh succeeds only if a program ends without an error and prints exactly one RESULT line, "RESULT ALL CHECKS PASSED".
 jobs:
   exact:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     defaults:
       run:
         shell: bash -eo pipefail {0}
@@ -18,25 +19,29 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Identities, exact fractions
+      - name: Identities of the S-deformation
         run: |
-          for s in 1 2 3; do python3 check_identity_ds.py $s 150 | tee out.txt; grep -qx 'RESULT ALL CHECKS PASSED' out.txt; python3 check_general_ds.py $s | tee out.txt; grep -qx 'RESULT ALL CHECKS PASSED' out.txt; done
-      - name: Double horizons, computer algebra
+          chmod +x run_and_check.sh
+          for s in 1 2 3; do ./run_and_check.sh python3 check_identity_ds.py $s 150; ./run_and_check.sh python3 check_general_ds.py $s; done
+      - name: D=7, l=3, and the tensor lemma
+        run: |
+          ./run_and_check.sh python3 check_d7_l3.py
+          ./run_and_check.sh python3 check_tensor_lemma.py
+      - name: Double and triple horizons
         run: |
           python3 -m pip install --quiet sympy==1.14.0
-          python3 check_extremal.py | tee out.txt; grep -qx 'RESULT ALL CHECKS PASSED' out.txt
-      - name: Charged cubic counterexample, exact and intervals
+          ./run_and_check.sh python3 check_extremal.py
+          ./run_and_check.sh python3 check_corner.py
+          ./run_and_check.sh python3 check_counterexample.py
+          for s in 1 2 3; do ./run_and_check.sh python3 check_charged_system.py $s; done
+      - name: Equations in the full linearised field equations
         run: |
-          python3 corner_signs.py
-          python3 check_counterexample.py | tee out.txt; grep -qx 'RESULT ALL CHECKS PASSED' out.txt
-          for s in 1 2 3; do python3 check_charged_system.py $s | tee out.txt; grep -qx 'RESULT ALL CHECKS PASSED' out.txt; done
-      - name: Floating point illustrations
-        run: |
-          for p in thresholds_ds family_c family_ck rate_ds small_holes charged_modes charged_general cubic_modes; do gcc -O2 -w -o $p $p.c -lm; echo "== $p"; timeout 600 ./$p | tail -40; done
-          python3 extremal_charged.py | cut -c1-300
+          ./run_and_check.sh python3 field_equations_charged.py
+          ./run_and_check.sh python3 field_equations_neutral.py
+          ./run_and_check.sh python3 horizon_regularity.py
   certificates:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 60
     defaults:
       run:
         shell: bash -eo pipefail {0}
@@ -48,4 +53,17 @@ jobs:
           python-version: '3.12'
       - name: Two-sided bounds, interval arithmetic
         run: |
-          python3 -u check_certificates.py certificates.json | tee out.txt; grep -qx 'RESULT ALL CHECKS PASSED' out.txt
+          chmod +x run_and_check.sh
+          ./run_and_check.sh python3 -u check_certificates.py certificates.json
+  illustrations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - name: Floating point, no proof
+        run: |
+          for p in thresholds_ds rate_ds small_holes charged_modes cubic_modes family_c family_ck charged_general; do gcc -O2 -w -o "$p.out" "$p.c" -lm; echo "== $p"; "./$p.out" > "$p.txt"; tail -n 40 "$p.txt"; done

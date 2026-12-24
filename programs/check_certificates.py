@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Interval proof of two-sided bounds for Gauss-Bonnet-de Sitter holes, K = 1, r_h = 1, r_c = 1/q, W = psi + a psi^2 - lam (standard library only).
+"""Section 7. Interval proof of two-sided bounds for Gauss-Bonnet-de Sitter holes, K = 1, r_h = 1, r_c = 1/q, W = psi + a psi^2 - lam (standard library only).
 For a polynomial u on [1, R] let  Res = (gamma/n)(rho - 2 tau X/H) u - [ (r f' + f (2 - rho + 2 tau X/H)) r u' + f r^2 u'' ],  gamma = 2(n+1).
 STABLE at a = am:  u > 0, u' <= 0, Res >= 0, rho >= 0, gamma - n f theta > 0 and n theta H r f' <= 2 tau X (gamma - n f theta), theta = -r u'/u,
                    at every r: no growing scalar mode for any l >= 2.   T'' >= 0 is checked too (tensor modes).
@@ -83,4 +83,5 @@ if __name__ == '__main__':
         s = verify(w['n'], w['q'], w['am'], w['stable'], 'stable'); u = verify(w['n'], w['q'], w['ap'], w['unstable'], 'unstable'); good += s[0] == u[0] == 'proved'; k = 2 / ((w['n'] - 1) * (w['n'] - 2))
         print('D=%d rh/rc=%s: no growing mode at a=%s (%s, %d boxes); growing l=2 mode at a=%s (%s, %d)  [%.4f, %.4f]' % (w['n'] + 2, w['q'], w['am'], s[0], s[1], w['ap'], u[0], u[1], float(w['am']) * k, float(w['ap']) * k))
     x = rows[0]; bad = [verify(x['n'], x['q'], x['ap'], x['unstable'], 'stable', 2000)[0], verify(x['n'], x['q'], x['am'], x['stable'], 'unstable', 2000)[0]]
-    print('controls (sides exchanged):', bad, '; rows proved:', good, 'of', len(rows)); assert good == len(rows) and 'proved' not in bad; print('RESULT ALL CHECKS PASSED')
+    for x in rows[1::5]: bad += [verify(x['n'], x['q'], repr(1.01 * float(x['ap'])), x['stable'], 'stable', 3000)[0], verify(x['n'], x['q'], repr(0.99 * float(x['am'])), x['unstable'], 'unstable', 3000)[0]]
+    print('controls (sides exchanged; coupling moved by one per cent across the threshold):', [b.split(' near')[0] for b in bad], '; rows proved:', good, 'of', len(rows)); assert good == len(rows) and 'proved' not in bad; print('RESULT ALL CHECKS PASSED')

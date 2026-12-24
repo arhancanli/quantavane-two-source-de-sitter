@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact algebra for a double zero of f at r=1, K=1, charged Gauss-Bonnet gravity W = psi + a psi^2 - lam (sympy).
+"""Theorem 5, Theorem 6 (a) and Theorem 7. Exact algebra for a double zero of f at r=1, charged Gauss-Bonnet gravity W = psi + a psi^2 - lam (sympy).
 A. The closed 2x2 matrix U_h against the printed potential (72) of arXiv:1209.2867 at leading order in f.
 B. lam = -L <= 0, a >= 0: the Breitenlohner-Freedman determinant as a polynomial in a, L, g (gamma = 2(n+1)+g) and nu = n-3: sign of all coefficients.
 C. Tensor threshold T'' = 0.   D. Neutral limit: threshold polynomial of the near-Nariai hole."""
