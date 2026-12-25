@@ -60,10 +60,10 @@ __attribute__((noinline)) static bool prim(const R*v,const double*c,Prim&p){ Lin
   put(6,R1,s1); put(7,R2,sm); p.W[8]=p.C[8]=R(0.); p.ind[8]=false; for(auto&s:p.sl[8]) s=R(0.);
   if(ch==11||ch==12){ Lin sg=ch==11?mulL(x[2],powL(x[0],2)):powL(x[2],2); Lin t=mulL(x[1],x[4]); Lin nu=addL(addL(powL(sg,2),scL(-4,x[4])),scL(4,powL(t,2))); if(s1&&R1.w.lo()>0){ Lin X=mulL(nu,invL(powL(R1,2))); put(9,X,true); } else { R w=cut(R1.w,R(.69,1.)); if(empty(w)) return false; p.W[9]=nu.w*inv(sqr(w)); p.C[9]=R(mid(p.W[9])); p.ind[9]=true; for(auto&q:p.sl[9]) q=R(0.); } } else { p.W[9]=p.C[9]=R(0.); p.ind[9]=false; for(auto&s:p.sl[9]) s=R(0.); }
   p.W[10]=p.C[10]=R(0.); p.ind[10]=false; for(auto&s:p.sl[10]) s=R(0.);
-  if(ch>=9&&ch<=12){
-    auto K=[&](double q){ Lin h; h.w=h.at=R(q); for(auto&s:h.sl) s=R(0.); return h; }; bool good=s1&&lin2&&!(p.ind[9]&&ch>=11); Lin a2=powL(ch==11?x[0]:ch==12?mulL(x[0],x[2]):mulL(mulL(x[0],x[1]),x[4]),2),mu2=powL(x[3],2),l2=ch==9?powL(mulL(x[1],x[4]),2):powL(x[1],2),am=mulL(a2,mu2);
+  if(ch>=8&&ch<=12){
+    auto K=[&](double q){ Lin h; h.w=h.at=R(q); for(auto&s:h.sl) s=R(0.); return h; }; bool good=s1&&lin2&&!(p.ind[9]&&ch>=11); Lin a2=powL(ch==11?x[0]:ch==12?mulL(x[0],x[2]):ch==8?mulL(x[0],x[1]):mulL(mulL(x[0],x[1]),x[4]),2),mu2=powL(x[3],2),l2=ch==9?powL(mulL(x[1],x[4]),2):powL(x[1],2),am=mulL(a2,mu2);
     Lin c2; if(lin2) c2=powL(A2,2); else c2=K(0.); c2.w=cut(sqr(p.A2w),R(0.,1.)); Lin s2_=addL(K(1.),scL(-1,c2)); Lin nu=addL(addL(scL(2,mulL(am,s2_)),scL(4,mu2)),scL(-1,am));
-    if(ch<=10){ Lin om=ch==9?x[0]:mulL(x[0],x[4]),X; if(s1) X=mulL(mulL(x[2],om),invL(R1)); else { X=K(0.); X.w=x[2].w*om.w*inv(R1.w); } nu=addL(nu,addL(scL(2,powL(X,2)),scL(-.5,powL(om,2)))); } else { Lin X=K(0.); X.w=p.W[9]; X.at=p.C[9]; for(int k=0;k<6;k++) X.sl[k]=p.sl[9][k]; nu=addL(nu,scL(.5,X)); }
+    if(ch<=10){ Lin om=ch<=9?x[0]:mulL(x[0],x[4]),X; if(s1) X=mulL(mulL(x[2],om),invL(R1)); else { X=K(0.); X.w=x[2].w*om.w*inv(R1.w); } nu=addL(nu,addL(scL(2,powL(X,2)),scL(-.5,powL(om,2)))); } else { Lin X=K(0.); X.w=p.W[9]; X.at=p.C[9]; for(int k=0;k<6;k++) X.sl[k]=p.sl[9][k]; nu=addL(nu,scL(.5,X)); }
     Lin de=addL(K(1.),scL(-1,mulL(a2,mulL(ch>=11?mulL(a2,l2):l2,mu2)))); if(de.w.lo()<.5) de.w=cut(de.w,R(.9,1.)); if(empty(de.w)) return false; if(de.at.lo()<.5) good=false; if(good) put(10,mulL(nu,invL(de)),true); else { p.W[10]=nu.w*inv(de.w); p.C[10]=R(mid(p.W[10])); p.ind[10]=true; } }
   return true; }
 struct Tab{ R p[NP][MX],d[NP][MX]; }; __attribute__((noinline)) static void tab(const R*w,Tab&t,bool der){ for(int i=0;i<NP;i++) for(int e=0;e<MX;e++){ t.p[i][e]=ipow(w[i],e); if(der&&e) t.d[i][e]=R(double(e))*t.p[i][e-1]; } }
@@ -81,7 +81,7 @@ static const int MA[13+1][5]={{1},{1},{1,0,0,0,1},{1},{1,0,0,0,1},{1,1},{1,1},{1
 static double qlim(double q){ static const double A[9]={3,1,.3,.1,.03,.01,.003,.001,-1e300},B[9]={44,48,57,73,100,137,197,279,400}; int i=0; while(q<A[i]) i++; return B[i]; }
 static R monR(const R*w,const int*sh,int sign){ R r(1.); for(int i=0;i<NP;i++){ int e=sh[i]*sign; if(e>0) r=r*ipow(w[i],e); } return r; }
 static int OPT=0; static bool DBG=false; static R RG[NF3]; static bool RGok[NF3]; static LF RL[NF3]; static R DJ;
-static int NOT_T=0;
+static int NOT_T=0; static bool NOPI=false;
 static void join(const LF&a,const LF&b,R rs,const R*rg,R rr,R rw,const R*dx,LF&o){
   R e(ee); o.at=a.at+e*rs*b.at; o.s=a.s+e*(rr*b.w+rs*b.s); R c=o.at+o.s; for(int k=0;k<6;k++){ o.g[k]=a.g[k]+e*(rg[k]*b.w+rs*b.g[k]); c=c+o.g[k]*dx[k]; } o.w=cut(a.w+e*rw*b.w,c); }
 static void prodL(const LF&a,const LF&b,const R*dx,LF&o){ LF r; r.at=a.at*b.at; r.s=a.s*b.w+a.at*b.s; R c=r.at+r.s; for(int k=0;k<6;k++){ r.g[k]=a.g[k]*b.w+a.at*b.g[k]; c=c+r.g[k]*dx[k]; } r.w=cut(a.w*b.w,c); o=r; }
@@ -99,7 +99,7 @@ __attribute__((noinline)) static int test(Box&b,int&sv){
     if(ch>=5){ R q=evl(fn[QH].a,B),dn=monR(p.W,fn[QH].sh,-1); double lo=dn.lo()>0?(q*inv(dn)).lo():-1; if(lo>0){ double m=95; if(ch>=11&&ch<=13) m=ee>0?31:qlim((R(lo)*sqr(R(v[1].lo()))).lo()); if(lo>m) return 13; } }
     LF f[NF],g[NF]; Aux ax; auto one=[&](int k){ lfF(k,p,B,C,dx,f[k],ax); };
     if(DBG){ for(int k=0;k<NF;k++) RGok[k]=false; for(int k:{PI,Y1,E0,FD,RR,II,RI,RO}){ one(k); RG[k]=f[k].w; RGok[k]=true; } }
-    if(!DBG){ one(PI); if(f[PI].w.h<0) return 11; one(Y1); if(f[Y1].w.h<0) return 11; one(E0); if(no0(f[E0].w)) return 1; one(RO); if(NOT_T!=3&&f[RO].w.h<0) return 4; one(FD); if(f[FD].w.h<0) return 10; one(RR); if(NOT_T!=3&&f[RR].w.h<0) return 7; one(II); if(NOT_T!=3&&f[II].w.h<0) return 6; one(RI);
+    if(!DBG){ one(PI); if(!NOPI&&f[PI].w.h<0) return 11; one(Y1); if(f[Y1].w.h<0) return 11; one(E0); if(no0(f[E0].w)) return 1; one(RO); if(NOT_T!=3&&f[RO].w.h<0) return 4; one(FD); if(f[FD].w.h<0) return 10; one(RR); if(NOT_T!=3&&f[RR].w.h<0) return 7; one(II); if(NOT_T!=3&&f[II].w.h<0) return 6; one(RI);
     } LF DT; detF(p,f[RR],f[II],f[RI],dx,DT); if(!DBG&&NOT_T!=3&&DT.w.h<0) return 8;
     static const int KR[4]={GR,GI,FV,FT}; for(int k:KR){ one(k); lf(fn[k].b,p,B,C,dx,g[k]); }
     R rw=rt(f[FD].w); LF F[4]; bool smooth=f[FD].at.lo()>0; auto shut=[&](){ if(no0(F[0].w)) return 2; if(no0(F[1].w)) return 3; if(NOT_T!=4&&(ee>0?F[2].w.h<0:F[2].w.lo()>0)) return 5; if((NOT_T==0||NOT_T==5)&&F[3].w.lo()>0) return 9; if(NOT_T==2&&F[3].w.h<0) return 9; return -1; };
@@ -168,6 +168,9 @@ int main(int ac,char**av){ std::string M=ac>1?av[1]:""; if(getenv("OPT")) OPT=at
       for(long t=0;t<tot;t++){ if((unsigned long)((t*2654435761UL+(k+1)*40503UL)%4294967296UL)*(unsigned long)M0/4294967296UL!=(unsigned long)I0) continue; nc++; bool ok=false; if(now()<all){ fesetround(FE_UPWARD); nb+=run(cell(t,l.G),400000000L,std::min(each,all-now()),ok); fesetround(FE_TONEAREST); } if(!ok){ no++; printf("TODO %zu %ld\n",k+1,t); } }
       printf("LINE %zu %d %g %g %g %d %g %d cells %ld todo %ld boxes %ld\n",k+1,l.c,l.p,l.q,l.e,l.z,l.d,l.G,nc,no,nb); fflush(stdout); Tc+=nc; To+=no; Tb+=nb; }
     printf("RESULT share %ld of %ld DONE: %zu lines, %ld cells, %ld todo, %ld boxes, %.0f s\n",I0,M0,L.size(),Tc,To,Tb,now()); return 0; }
+  if(M=="some"&&ac>6){ long I0=atol(av[2]),M0=atol(av[3]); std::vector<Line> L=lines(av[4]); double each=atof(av[6]); if(ac>7){ NOT_T=atoi(av[7]); if(NOT_T==6){ NOT_T=3; NOPI=true; } } FILE*f=fopen(av[5],"r"); if(!f||L.empty()||M0<1) return 2; long k,t,i,n=0,np=0,no=0,Tb=0;
+    while(fscanf(f,"%ld %ld %ld",&k,&t,&i)==3){ if(n++%M0!=I0) continue; np++; const Line&l=L.at(k-1); setchart(l.c,l.p,l.q,l.e,l.z,l.d); fesetround(FE_UPWARD); Box b=cell(t,l.G); for(int j=0;j<6;j++){ double c=.5*(b.l[j]+b.h[j]); if((i>>j)&1) b.l[j]=c; else b.h[j]=c; } bool ok=false; double t0=now(); long nb=run(b,4000000000L,each,ok); fesetround(FE_TONEAREST); Tb+=nb; if(!ok) no++; printf("%s %ld %ld %ld boxes %ld %.2f s\n",ok?"PIECE":"OPEN",k,t,i,nb,now()-t0); fflush(stdout); }
+    printf("RESULT some %ld of %ld %s: %ld pieces, %ld open, %ld boxes, %.0f s; codes",I0,M0,no?"OPEN":"PASSED",np,no,Tb,now()); for(int c=0;c<32;c++) if(cnt[c]) printf(" %d:%ld",c,cnt[c]); printf("\n"); return no?1:0; }
   if(M=="pieces"&&ac>6){ long I0=atol(av[2]),M0=atol(av[3]); std::vector<Line> L=lines(av[4]); double all=atof(av[6]); FILE*f=fopen(av[5],"r"); if(!f||L.empty()||M0<1) return 2; long k,t,n=0,np=0,no=0,Tb=0;
     while(fscanf(f,"%ld %ld",&k,&t)==2) for(int i=0;i<64;i++,n++){ if(n%M0!=I0) continue; np++; const Line&l=L.at(k-1); setchart(l.c,l.p,l.q,l.e,l.z,l.d); fesetround(FE_UPWARD); Box b=cell(t,l.G); for(int j=0;j<6;j++){ double c=.5*(b.l[j]+b.h[j]); if((i>>j)&1) b.l[j]=c; else b.h[j]=c; } long nb=0; bool ok=false; if(now()<all) nb=run(b,4000000000L,all-now(),ok); fesetround(FE_TONEAREST); Tb+=nb; if(!ok) no++; printf("%s %ld %ld %d boxes %ld\n",ok?"PIECE":"OPEN",k,t,i,nb); fflush(stdout); }
     printf("RESULT pieces %ld of %ld %s: %ld pieces, %ld open, %ld boxes, %.0f s\n",I0,M0,no?"OPEN":"PASSED",np,no,Tb,now()); return no?1:0; }
