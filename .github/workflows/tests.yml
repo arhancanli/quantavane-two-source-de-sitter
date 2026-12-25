@@ -19,12 +19,9 @@ jobs:
       - run: programs/pass.sh same
       - run: programs/ci.sh test
       - run: programs/pass.sh test
-      - uses: actions/download-artifact@v4
-        with: { pattern: 'share_*', merge-multiple: true, path: 'all', run-id: '${{ env.EARLIER }}', github-token: '${{ github.token }}' }
-      - uses: actions/download-artifact@v4
-        with: { pattern: 'pieces_*', merge-multiple: true, path: 'all', run-id: '${{ env.EARLIER }}', github-token: '${{ github.token }}' }
-      - uses: actions/download-artifact@v4
-        with: { name: 'todo', path: 'all', run-id: '${{ env.EARLIER }}', github-token: '${{ github.token }}' }
+      - run: |     # the earlier run has 157 artifacts; download-artifact@v4 sees only 100 of another run, gh sees all
+          for k in 1 2 3; do rm -rf raw; mkdir raw; gh run download "$EARLIER" -R "$GITHUB_REPOSITORY" -p 'share_*' -p 'pieces_*' -p todo -D raw && break; sleep 20; done
+          mkdir -p all; cp raw/*/* all/; echo "artifacts $(ls raw | wc -l), files $(ls all | wc -l)"
       - run: programs/pass.sh open all
       - id: j
         run: |
@@ -83,12 +80,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: { pattern: 'share_*', merge-multiple: true, path: 'all', run-id: '${{ env.EARLIER }}', github-token: '${{ github.token }}' }
-      - uses: actions/download-artifact@v4
-        with: { pattern: 'pieces_*', merge-multiple: true, path: 'all', run-id: '${{ env.EARLIER }}', github-token: '${{ github.token }}' }
-      - uses: actions/download-artifact@v4
-        with: { name: 'todo', path: 'all', run-id: '${{ env.EARLIER }}', github-token: '${{ github.token }}' }
+      - run: |     # the earlier run has 157 artifacts; download-artifact@v4 sees only 100 of another run, gh sees all
+          for k in 1 2 3; do rm -rf raw; mkdir raw; gh run download "$EARLIER" -R "$GITHUB_REPOSITORY" -p 'share_*' -p 'pieces_*' -p todo -D raw && break; sleep 20; done
+          mkdir -p all; cp raw/*/* all/; echo "artifacts $(ls raw | wc -l), files $(ls all | wc -l)"
       - uses: actions/download-artifact@v4
         with: { pattern: 'third_*', merge-multiple: true, path: 'third' }
       - uses: actions/download-artifact@v4
